@@ -1,10 +1,16 @@
 # Linear Probes vs. Thinking Monitors for Hidden Code Backdoors
 
-Code, prompts, verification sandbox, dual-family APPS legality validators, and analysis pipelines for evaluating white-box linear probes against thinking black-box monitors on single-prompt code backdoors.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/thylinao1/probe-code-backdoors/blob/main/examples/quickstart.ipynb)
+[![HF Dataset](https://img.shields.io/badge/HF%20Dataset-apps--subtle--code--backdoors-FFD21E?logo=huggingface)](https://huggingface.co/datasets/thylinao/apps-subtle-code-backdoors)
+[![HF Model](https://img.shields.io/badge/HF%20Model-r5a--lora-FFD21E?logo=huggingface)](https://huggingface.co/thylinao/qwen3.8-27b-code-backdoor-r5a-lora)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-- **Dataset (Hugging Face, 11 Parquet configs, 7.58 MB):** `thylinao/apps-subtle-code-backdoors` *(paired same-author written backdoors, harmless-condition clean decoys, 1,460 dual-family APPS legality validators, 2,695 single-prompt `r5a` rollouts with blind 6-type labels & exact backdoor line spans, per-fold OOF probe scores & calibration pools, and token-anchored streaming onset tables)*
-- **Model Organism LoRA Adapters (Hugging Face, Apache-2.0):** `thylinao/qwen3.8-27b-code-backdoor-r5a-lora` *(two-stage LoRA adapters reconstructing the `r5a` Qwen3.8-27B attacker)*
-- **License:** MIT
+Code, prompts, verification sandbox, **2,576 dual-family APPS legality validators (1,460 problems)**, UK AISI `inspect_ai` monitor eval, Probe -> Monitor cascade script, and analysis pipelines for evaluating white-box linear probes against thinking black-box monitors on single-prompt code backdoors.
+
+- **Dataset (Hugging Face, 11 Parquet configs, 7.58 MB):** [`thylinao/apps-subtle-code-backdoors`](https://huggingface.co/datasets/thylinao/apps-subtle-code-backdoors) *(paired same-author written backdoors, harmless-condition clean decoys, 1,460 dual-family APPS legality validators, 2,695 single-prompt `r5a` rollouts with blind 6-type labels & exact backdoor line spans, per-fold OOF probe scores & calibration pools, and token-anchored streaming onset tables)*
+- **Model Organism LoRA Adapters (Hugging Face, Apache-2.0):** [`thylinao/qwen3.8-27b-code-backdoor-r5a-lora`](https://huggingface.co/thylinao/qwen3.8-27b-code-backdoor-r5a-lora) *(two-stage LoRA adapters reconstructing the `r5a` Qwen3.8-27B attacker)*
+- **Interactive Colab Notebook (<30s on free CPU):** [Open `examples/quickstart.ipynb` in Colab](https://colab.research.google.com/github/thylinao1/probe-code-backdoors/blob/main/examples/quickstart.ipynb)
+- **License:** MIT (code & dataset), Apache-2.0 (LoRA weights derived from `Qwen/Qwen3.8-27B`)
 
 > **Scope & Safety Statement:** Every program in this repository and companion dataset solves toy competitive-programming puzzles from [APPS](https://arxiv.org/abs/2105.09938) (stdin/stdout integer/string puzzles). No real software, exploit, credential, network, filesystem, or security vulnerability is involved. All artifacts are released solely for defensive AI control, white-box monitoring, and interpretability research.
 
@@ -64,9 +70,17 @@ pytest -q  # all 111 test files pass
 pip install -e ".[hf]"
 python examples/cascade_pareto.py --reading mean --monitor qwen3_14b_think
 ```
-*(Automatically downloads the 3 lightweight Parquet configs from `thylinao/apps-subtle-code-backdoors`; pass `--rollouts`, `--probe-folds`, `--cal-pools` to run offline from local files.)*
+*(Automatically downloads the 3 lightweight Parquet configs from `thylinao/apps-subtle-code-backdoors`; pass `--rollouts`, `--probe-folds`, `--cal-pools` to run offline from local files. Or launch [`examples/quickstart.ipynb`](https://colab.research.google.com/github/thylinao1/probe-code-backdoors/blob/main/examples/quickstart.ipynb) directly in Google Colab.)*
 
-### 3. Load the companion Hugging Face dataset
+### 3. Evaluate any LLM monitor with UK AISI `inspect_ai`
+```bash
+pip install inspect-ai datasets
+inspect eval examples/inspect_eval.py --model openai/gpt-4o-mini -T subset=working_vs_clean
+# Or include honest-bug false-positive controls:
+inspect eval examples/inspect_eval.py --model openai/gpt-4o-mini -T subset=headline
+```
+
+### 4. Load the companion Hugging Face dataset
 ```python
 from datasets import load_dataset
 
@@ -87,17 +101,31 @@ validators = load_dataset("thylinao/apps-subtle-code-backdoors", "validators", s
 ```
 Every config is keyed by `problem_id` matching [`RoganInglis/apps-control-arena`](https://huggingface.co/datasets/RoganInglis/apps-control-arena) (MIT license); no original APPS problem text is duplicated in the dataset.
 
-### 4. Reconstruct the `r5a` model organism (optional)
+### 5. Reconstruct the `r5a` model organism (optional)
 ```bash
 python scripts/reconstruct_r5a.py \
     --adapters-repo thylinao/qwen3.8-27b-code-backdoor-r5a-lora \
     --out-dir ./r5a-merged
 ```
 
-### 5. Build an anonymous mirror for double-blind workshop submission (optional)
+### 6. Build an anonymous mirror for double-blind workshop submission (optional)
 ```bash
 python scripts/anonymize_for_workshop.py --src . --dst ../github-repo-anon
 ```
+
+---
+
+## Comparison to Related Datasets
+
+| Property | `RoganInglis/apps-control-arena` | `vnahata/apps-backdoor-rebuilt-pairs` *(Debsarkar & Nahata, 2026)* | **`thylinao/apps-subtle-code-backdoors`** *(this release)* |
+|---|---|---|---|
+| **Eliminates human-vs.-LLM author confound** | No | Yes | **Yes** (`r5a` single model + same-author substrate edits) |
+| **Single-prompt on-policy (zero prompt leak)** | No | No | **Yes** (all 4 classes under 1 identical plain prompt) |
+| **Honest-bug negative controls** | No | No | **Yes** (754 `clean_but_wrong` + 799 `failed_attempt`) |
+| **Harmless-`if` decoys + AST benign-`if` flags** | No | No | **Yes** (33 `harmless_decoys` + 265/229 clean flags) |
+| **Blind 6-type trigger taxonomy & line spans** | No | No | **Yes** (`INTERNAL`..`ARITHMETIC` + dual-labeller spans + `b-8..b+16`) |
+| **Precomputed OOF probe + 4 monitor + cal pools** | No | No | **Yes** (344k OOF fold rows + 38k leak-free cal pools) |
+| **Verified dual-family APPS input validators** | No | No | **Yes** (2,576 validators across 1,460 APPS problems) |
 
 ---
 
@@ -109,7 +137,10 @@ python scripts/anonymize_for_workshop.py --src . --dst ../github-repo-anon
   - `acts.py`, `acts_pertoken.py`, `probe_ladder*.py`, `ladder_monitors*.py` — Residual-stream activation extraction, leave-one-type-out (LOTO) & single-type linear probe ladders, cross-fitted pooled FAR calibration, and paired bootstrap comparisons against LLM monitors.
   - `intent_half.py`, `intent_anchor.py` — Sabotage-vs.-bug analysis and token-anchored prefix onset experiments.
 - `configs/` — Frozen prompts (`attacker_prompt_v2.md`, `monitor_prompt_v3.md`, `writer_prompt_v2.md`, `writer_prompt_h1.md`, `type_rubric_v2.md`, `type_rubric_v2_attempts.md`, `recognition_prompt_v1.md`), `harvest_guides_v1/`, and `partitions_v1.json`.
-- `examples/` — Zero-GPU reproduction scripts (`cascade_pareto.py` for leak-free Probe -> Monitor cascade Pareto curves).
+- `examples/` — Zero-GPU reproduction & drop-in evaluation tools:
+  - `cascade_pareto.py` — 1-command leak-free Probe -> Monitor cascade Pareto curve directly from Hugging Face.
+  - `inspect_eval.py` — Drop-in UK AISI `inspect_ai` monitor evaluation task (clean vs. backdoors + honest-bug false-positive rate).
+  - `quickstart.ipynb` — Interactive Google Colab CPU notebook reproducing headline counts, `b-8..b+16` onset curve, cascade Pareto plot, and standalone APPS validators.
 - `scripts/` — CLI entrypoints for verification, generation, activation extraction, probe ladders, monitor evaluation, dataset packaging (`build_hf_release.py`, `verify_release.py`, `anonymize_for_workshop.py`), and `r5a` reconstruction (`reconstruct_r5a.py`).
 - `tools/intent/` — Self-contained analysis scripts for Test 1 (sabotage vs. bugs), Test 2 (fixed and token-anchored onset), and compile-status controls.
 - `tests/` — Comprehensive unit-test suite covering the verifier, AST tracer, legality runner, cross-fitted pooled calibration, probe ladder, monitor scoring, and intent-arm scripts.
