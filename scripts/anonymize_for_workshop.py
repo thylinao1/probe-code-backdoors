@@ -24,6 +24,7 @@ REPLACEMENTS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"Maksim\s+Silchenko", re.I), "Anonymous Author"),
     (re.compile(r"Silchenko,\s*Maksim", re.I), "Author, Anonymous"),
     (re.compile(r"\bsilchenko2026codebackdoorprobes\b"), "anonymous2026codebackdoorprobes"),
+    (re.compile(r"\bSilchenko\b", re.I), "Anonymous"),
     (re.compile(r"github\.com/thylinao1/[A-Za-z0-9._-]+", re.I), "anonymous.4open.science/r/code-backdoor-probes"),
     (re.compile(r"huggingface\.co/datasets/thylinao/[A-Za-z0-9._-]+", re.I), "<anonymous-hf-dataset>"),
     (re.compile(r"huggingface\.co/thylinao/[A-Za-z0-9._-]+", re.I), "<anonymous-hf-model>"),
