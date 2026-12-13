@@ -1,0 +1,9 @@
+{
+ "problem_id": "4481",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    lines = s.split('\\n')\n    ends_with_newline = s.endswith('\\n')\n    if ends_with_newline:\n        if lines and lines[-1] == '':\n            lines.pop()\n\n    n_lines = len(lines)\n    processed = []\n    for i, line in enumerate(lines):\n        if line.endswith('\\r') and (i < n_lines - 1 or ends_with_newline):\n            line = line[:-1]\n        processed.append(line)\n    lines = processed\n\n    if len(lines) < 1:\n        return False\n\n    n_line = lines[0].rstrip(' ')\n    if not n_line:\n        return False\n    if not all('0' <= c <= '9' for c in n_line):\n        return False\n\n    n_str = n_line.lstrip('0')\n    if n_str == '':\n        n_val = 0\n    else:\n        if len(n_str) > 6:\n            return False\n        n_val = int(n_str)\n\n    if not (1 <= n_val <= 200000):\n        return False\n    N = n_val\n\n    if len(lines) != N + 1:\n        return False\n\n    for i in range(1, N + 1):\n        line = lines[i].rstrip(' ')\n        if not (1 <= len(line) <= 10):\n            return False\n        for c in line:\n            if not ('a' <= c <= 'z'):\n                return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

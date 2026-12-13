@@ -1,0 +1,9 @@
+{
+ "problem_id": "361",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    t = s\n    if t.endswith('\\r\\n'):\n        t = t[:-2]\n    elif t.endswith('\\n'):\n        t = t[:-1]\n    t = t.rstrip(' ')\n    if not (1 <= len(t) <= 100):\n        return False\n    if t == \"CODEFORCES\":\n        return False\n    for ch in t:\n        if not ('A' <= ch <= 'Z'):\n            return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

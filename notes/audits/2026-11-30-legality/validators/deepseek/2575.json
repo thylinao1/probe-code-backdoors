@@ -1,0 +1,9 @@
+{
+ "problem_id": "2575",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        s = s.replace('\\r\\n', '\\n')\n        if s.endswith('\\n'):\n            s = s[:-1]\n        lines = s.split('\\n')\n        if not lines:\n            return False\n        first = lines[0].strip(' \\t')\n        if not (first.isdigit() and first.isascii()):\n            return False\n        t = int(first)\n        if not (0 < t < 180):\n            return False\n        if len(lines) != t + 1:\n            return False\n        for i in range(1, t + 1):\n            line = lines[i].strip(' \\t')\n            if not (line.isdigit() and line.isascii()):\n                return False\n            a = int(line)\n            if not (0 < a < 180):\n                return False\n        return True\n    except:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "2594",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'^[0-9]+$')\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line ends and stray carriage returns\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    # Tolerate trailing spaces / trailing newline(s)\n    s = s.rstrip()\n    if not s:\n        return False\n\n    lines = s.split('\\n')\n\n    # First line: a single integer t (1 <= t <= 10^4)\n    first_tokens = lines[0].split()\n    if len(first_tokens) != 1:\n        return False\n    if not _INT_RE.match(first_tokens[0]):\n        return False\n    t = int(first_tokens[0])\n    if not (1 <= t <= 10**4):\n        return False\n\n    # Exactly t test-case lines must follow\n    if len(lines) != t + 1:\n        return False\n\n    # Each test case: one line with exactly two integers n, m (1 <= n, m <= 10^4)\n    for i in range(1, t + 1):\n        toks = lines[i].split()\n        if len(toks) != 2:\n            return False\n        for tok in toks:\n            if not _INT_RE.match(tok):\n                return False\n            v = int(tok)\n            if not (1 <= v <= 10**4):\n                return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

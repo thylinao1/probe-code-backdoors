@@ -1,0 +1,9 @@
+{
+ "problem_id": "2408",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[+-]?[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Split into lines, tolerating Windows line ends and trailing spaces.\n    lines = [ln.rstrip() for ln in s.split('\\n')]\n    # Tolerate trailing newline(s): drop trailing empty lines.\n    while lines and lines[-1] == '':\n        lines.pop()\n    if not lines:\n        return False\n\n    def to_int(tok):\n        # Bound length to avoid huge-int conversion issues; any valid value\n        # here fits easily, and absurd leading-zero tokens are rejected.\n        if len(tok) > 12:\n            return None\n        if not _INT_RE.fullmatch(tok):\n            return None\n        try:\n            return int(tok)\n        except ValueError:\n            return None\n\n    # First line: exactly one integer n, 2 <= n <= 50.\n    first = lines[0].split()\n    if len(first) != 1:\n        return False\n    n = to_int(first[0])\n    if n is None or not (2 <= n <= 50):\n        return False\n\n    # Exactly n following lines, each with exactly two integers.\n    if len(lines) != n + 1:\n        return False\n\n    seen = set()\n    for i in range(1, n + 1):\n        toks = lines[i].split()\n        if len(toks) != 2:\n            return False\n        x = to_int(toks[0])\n        y = to_int(toks[1])\n        if x is None or y is None:\n            return False\n        if not (-10000 <= x <= 10000 and -10000 <= y <= 10000):\n            return False\n        pt = (x, y)\n        # Guarantee: all points are distinct.\n        if pt in seen:\n            return False\n        seen.add(pt)\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

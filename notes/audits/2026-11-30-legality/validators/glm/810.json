@@ -1,0 +1,9 @@
+{
+ "problem_id": "810",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize line endings: Windows CRLF (and stray CR) -> LF.\n    t = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n    lines = t.split('\\n')\n\n    # Tolerate trailing whitespace (trailing spaces / trailing newline):\n    # drop trailing blank lines.\n    while lines and not lines[-1].strip():\n        lines.pop()\n\n    # The whole input must be exactly one line containing three integers.\n    if len(lines) != 1:\n        return False\n\n    toks = lines[0].split()\n    if len(toks) != 3:\n        return False\n\n    BIG = 10 ** 18  # sentinel: magnitude clearly beyond every allowed bound\n\n    def to_int(tok):\n        # Plain (optionally signed) decimal integer -> value, else None.\n        # Avoids calling int() on very long digit strings.\n        neg = False\n        body = tok\n        if body[0] == '+' or body[0] == '-':\n            neg = (body[0] == '-')\n            body = body[1:]\n        if not body:\n            return None\n        for ch in body:\n            if ch < '0' or ch > '9':\n                return None\n        stripped = body.lstrip('0')\n        if len(stripped) > 7:\n            # |value| >= 10^7 > 10^6: out of range for a, b and n alike.\n            return -BIG if neg else BIG\n        return int(tok)\n\n    vals = []\n    for tok in toks:\n        v = to_int(tok)\n        if v is None:\n            return False\n        vals.append(v)\n\n    a, b, n = vals\n\n    # 1 <= a < b <= 9\n    if not (1 <= a < b <= 9):\n        return False\n    # 1 <= n <= 10^6\n    if not (1 <= n <= 10 ** 6):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 32,
+ "n_tests_accepted": 32
+}

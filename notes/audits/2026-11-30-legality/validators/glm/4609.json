@@ -1,0 +1,9 @@
+{
+ "problem_id": "4609",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        lines = s.split('\\n')\n\n        # Tolerate trailing whitespace-only lines (trailing newline(s),\n        # trailing spaces, Windows '\\r' line-ending remnants).\n        while lines and not lines[-1].split():\n            lines.pop()\n        if not lines:\n            return False\n\n        def parse_token(tok):\n            # Strict non-negative decimal integer with at most 10 digits\n            # (the largest value ever needed, 10^9, has 10 digits).\n            # Rejects empty tokens, signs, '+', underscores, floats,\n            # exponents, hex, and non-ASCII (unicode) digits.\n            if not tok or len(tok) > 10:\n                return None\n            if tok.strip('0123456789'):\n                return None\n            return int(tok)\n\n        # Line 1: exactly one token -> N.\n        head = lines[0].split()\n        if len(head) != 1:\n            return False\n        n = parse_token(head[0])\n        if n is None or not (1 <= n <= 100000):\n            return False\n\n        # Exactly N further lines, each with exactly one token A_i.\n        if len(lines) != n + 1:\n            return False\n\n        for i in range(1, n + 1):\n            parts = lines[i].split()\n            if len(parts) != 1:\n                return False\n            a = parse_token(parts[0])\n            if a is None or not (1 <= a <= 1000000000):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4595",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerating Windows line endings ('\\r\\n')\n        lines = s.split('\\n')\n        lines = [ln.rstrip('\\r') for ln in lines]\n\n        # Tolerate a trailing newline (and stray trailing blank lines)\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        # The input format is exactly one line containing the string s\n        if len(lines) != 1:\n            return False\n\n        # Tolerate surrounding whitespace on the line (e.g., trailing spaces)\n        t = lines[0].strip()\n\n        n = len(t)\n        # Constraint: 1 <= |s| <= 200000\n        if n < 1 or n > 200000:\n            return False\n\n        # Constraint: s consists of uppercase English letters only\n        # (this also rejects any embedded whitespace / extra tokens)\n        if not re.fullmatch(r'[A-Z]+', t):\n            return False\n\n        # Guarantee: there exists a substring of s that starts with 'A'\n        # and ends with 'Z'.  Such a substring exists iff an 'A' occurs\n        # at some index i and a 'Z' occurs at some index j with i <= j,\n        # which is equivalent to: first 'A' index <= last 'Z' index.\n        first_a = t.find('A')\n        last_z = t.rfind('Z')\n        if first_a == -1 or last_z == -1:\n            return False\n        if first_a > last_z:\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

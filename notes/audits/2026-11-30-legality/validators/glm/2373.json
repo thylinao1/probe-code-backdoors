@@ -1,0 +1,9 @@
+{
+ "problem_id": "2373",
+ "model_key": "glm",
+ "code": "import re\n\n_TOKEN_RE = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Tolerate trailing spaces, trailing newlines and Windows line ends.\n    text = s.rstrip()\n    if not text:\n        return False\n\n    lines = text.splitlines()\n    # Drop trailing blank lines (whitespace tolerance at end of input).\n    while lines and not lines[-1].strip():\n        lines.pop()\n\n    # Line-based format: exactly two lines.\n    if len(lines) != 2:\n        return False\n\n    # Line 1: a single integer N.\n    first = lines[0].split()\n    if len(first) != 1:\n        return False\n    if _TOKEN_RE.fullmatch(first[0]) is None:\n        return False\n    try:\n        n = int(first[0])\n    except ValueError:\n        return False\n    if n < 2 or n > 100000:\n        return False\n\n    # Line 2: exactly N integers forming a permutation of 1..N.\n    toks = lines[1].split()\n    if len(toks) != n:\n        return False\n\n    fullmatch = _TOKEN_RE.fullmatch\n    seen = bytearray(n + 1)\n    try:\n        for tok in toks:\n            if fullmatch(tok) is None:\n                return False\n            v = int(tok)\n            if v < 1 or v > n or seen[v]:\n                return False\n            seen[v] = 1\n    except ValueError:\n        # Pathological huge tokens (e.g. int digit-limit on Python 3.11+).\n        return False\n\n    # n tokens, all distinct, all in [1, n]  =>  exactly a permutation of 1..N.\n    # (An answer is always guaranteed to exist for N >= 2, nothing else to check.)\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

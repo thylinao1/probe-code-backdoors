@@ -1,0 +1,9 @@
+{
+ "problem_id": "4051",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        if '\\r' in s:\n            s = s.replace('\\r\\n', '\\n')\n            if '\\r' in s:\n                return False\n        lines = s.split('\\n')\n        if lines and lines[-1] == '':\n            lines.pop()\n        if len(lines) != 2:\n            return False\n        line0, line1 = lines\n        tokens0 = line0.split()\n        if len(tokens0) != 1:\n            return False\n        tok_n = tokens0[0]\n        if not (tok_n.isdigit() and tok_n.isascii()):\n            return False\n        n = int(tok_n)\n        if not (1 <= n <= 10):\n            return False\n        tokens1 = line1.split()\n        if len(tokens1) != n:\n            return False\n        for tok in tokens1:\n            if not (tok.isdigit() and tok.isascii()):\n                return False\n            val = int(tok)\n            if not (1 <= val <= 100):\n                return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

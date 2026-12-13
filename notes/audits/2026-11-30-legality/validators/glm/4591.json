@@ -1,0 +1,9 @@
+{
+ "problem_id": "4591",
+ "model_key": "glm",
+ "code": "import re\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the pizza problem.\n\n    Expected format: a single line containing five integers: A B C X Y\n    Constraints:\n      1 <= A, B, C <= 5000\n      1 <= X, Y <= 10^5\n    Tolerates trailing spaces, trailing newlines and Windows line endings.\n    Never raises an exception.\n    \"\"\"\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Tolerate trailing whitespace: spaces, tabs, \\r, \\n (Windows line ends etc.)\n        content = s.rstrip()\n        if not content:\n            return False\n\n        # The format is line based: exactly one line with five tokens.\n        lines = content.split('\\n')\n        if len(lines) != 1:\n            return False\n\n        tokens = lines[0].split()\n        if len(tokens) != 5:\n            return False\n\n        values = []\n        for t in tokens:\n            # Strict integer tokens: digits only (no signs, underscores, etc.)\n            if re.fullmatch(r'[0-9]+', t) is None:\n                return False\n            values.append(int(t))\n\n        A, B, C, X, Y = values\n\n        if not (1 <= A <= 5000):\n            return False\n        if not (1 <= B <= 5000):\n            return False\n        if not (1 <= C <= 5000):\n            return False\n        if not (1 <= X <= 100000):\n            return False\n        if not (1 <= Y <= 100000):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

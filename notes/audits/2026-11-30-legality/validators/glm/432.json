@@ -1,0 +1,9 @@
+{
+ "problem_id": "432",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    def to_int(tok):\n        # Strict non-negative integer literal (ASCII digits only)\n        if not tok or any(ch < '0' or ch > '9' for ch in tok):\n            return None\n        return int(tok)\n\n    if not isinstance(s, str):\n        return False\n\n    # Split into lines, tolerate trailing spaces / Windows line ends\n    lines = [ln.strip() for ln in s.split('\\n')]\n\n    # Tolerate trailing empty lines (trailing newline)\n    while lines and lines[-1] == '':\n        lines.pop()\n\n    # Format is line based: exactly three content lines\n    if len(lines) != 3:\n        return False\n\n    # ---- Line 1: single integer n, 1 <= n <= 2*10^5 ----\n    t0 = lines[0].split()\n    if len(t0) != 1:\n        return False\n    n = to_int(t0[0])\n    if n is None or not (1 <= n <= 200000):\n        return False\n\n    # ---- Line 2: n integers c_i, 1 <= c_i <= 10^4 ----\n    t1 = lines[1].split()\n    if len(t1) != n:\n        return False\n    for tok in t1:\n        c = to_int(tok)\n        if c is None or not (1 <= c <= 10000):\n            return False\n\n    # ---- Line 3: n integers a_i, 1 <= a_i <= n ----\n    t2 = lines[2].split()\n    if len(t2) != n:\n        return False\n    for tok in t2:\n        a = to_int(tok)\n        if a is None or not (1 <= a <= n):\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

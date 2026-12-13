@@ -1,0 +1,9 @@
+{
+ "problem_id": "2397",
+ "model_key": "glm",
+ "code": "import re\n\n# Characters allowed inside a data line: digits, sign, space, tab.\n_BAD_CHAR_RE = re.compile(r'[^0-9+\\-\\t ]')\n\n_MAX_N = 300000      # n <= 3 * 10^5\n_MAX_ABS_A = 1000000  # |a_i| <= 10^6\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize line endings: Windows CRLF (and stray CR) -> LF.\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    lines = s.split('\\n')\n\n    # Tolerate trailing whitespace: drop trailing blank (whitespace-only) lines.\n    while lines and not lines[-1].strip():\n        lines.pop()\n\n    # The format consists of exactly two lines.\n    if len(lines) != 2:\n        return False\n    line1, line2 = lines\n\n    # ---------- First line: two integers n and k ----------\n    if _BAD_CHAR_RE.search(line1):\n        return False\n    head = line1.split()\n    if len(head) != 2:\n        return False\n    try:\n        n = int(head[0])\n        k = int(head[1])\n    except ValueError:\n        return False\n    # 1 <= k <= n <= 3 * 10^5\n    if not (1 <= k <= n <= _MAX_N):\n        return False\n\n    # ---------- Second line: exactly n integers ----------\n    if _BAD_CHAR_RE.search(line2):\n        return False\n    rest = line2.split()\n    if len(rest) != n:\n        return False\n    try:\n        a = list(map(int, rest))\n    except ValueError:\n        return False\n\n    # |a_i| <= 10^6 (a is non-empty because n >= 1)\n    if min(a) < -_MAX_ABS_A or max(a) > _MAX_ABS_A:\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

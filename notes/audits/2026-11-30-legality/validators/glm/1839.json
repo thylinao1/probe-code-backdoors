@@ -1,0 +1,9 @@
+{
+ "problem_id": "1839",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize line endings (Windows / old Mac), tolerate trailing newline(s)\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n    lines = s.split('\\n')\n\n    # Drop trailing empty lines (trailing newline / blank trailing lines)\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n\n    if not lines:\n        return False\n\n    # First line: single integer n, 1 <= n <= 50\n    first = lines[0].split()\n    if len(first) != 1:\n        return False\n    if not _INT_RE.fullmatch(first[0]):\n        return False\n    n = int(first[0])\n    if n < 1 or n > 50:\n        return False\n\n    # Exactly n^2 following lines, each with two integers h, v in [1, n]\n    rest = lines[1:]\n    total = n * n\n    if len(rest) != total:\n        return False\n\n    seen = set()\n    for i in range(total):\n        parts = rest[i].split()\n        if len(parts) != 2:\n            return False\n        a, b = parts\n        if not _INT_RE.fullmatch(a) or not _INT_RE.fullmatch(b):\n            return False\n        h = int(a)\n        v = int(b)\n        if h < 1 or h > n or v < 1 or v > n:\n            return False\n        key = (h, v)\n        # Guarantee: all intersections in the timetable are distinct\n        if key in seen:\n            return False\n        seen.add(key)\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 11,
+ "n_tests_accepted": 11
+}

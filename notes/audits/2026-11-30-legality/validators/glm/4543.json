@@ -1,0 +1,9 @@
+{
+ "problem_id": "4543",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'^[+-]?[0-9]+\\Z')\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Split into lines; splitlines handles \\n and \\r\\n (Windows line ends).\n    lines = s.splitlines()\n\n    # Tolerate trailing blank lines / trailing whitespace-only lines.\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n\n    # Format: exactly one line containing exactly two tokens \"a b\".\n    if len(lines) != 1:\n        return False\n\n    tokens = lines[0].split()\n    if len(tokens) != 2:\n        return False\n\n    values = []\n    for t in tokens:\n        # Must be an integer token.\n        if not _INT_RE.match(t):\n            return False\n        try:\n            v = int(t)\n        except ValueError:\n            return False\n        values.append(v)\n\n    a, b = values\n\n    # Constraints: 1 <= a, b <= 100 (integers, already ensured above).\n    if not (1 <= a <= 100):\n        return False\n    if not (1 <= b <= 100):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

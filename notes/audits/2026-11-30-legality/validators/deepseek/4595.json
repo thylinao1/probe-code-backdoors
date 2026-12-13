@@ -1,0 +1,9 @@
+{
+ "problem_id": "4595",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    # Remove one trailing newline (Windows or Unix)\n    if s.endswith('\\r\\n'):\n        s = s[:-2]\n    elif s.endswith('\\n'):\n        s = s[:-1]\n\n    # After removing the final newline, no other newline or carriage return is allowed\n    if '\\n' in s or '\\r' in s:\n        return False\n\n    # Allow trailing spaces\n    line = s.rstrip(' ')\n\n    # The string must be non-empty and within the length limit\n    if not line or len(line) > 200000:\n        return False\n\n    # The string must consist only of uppercase English letters\n    for c in line:\n        if c < 'A' or c > 'Z':\n            return False\n\n    # There must exist a substring starting with A and ending with Z,\n    # i.e. an 'A' appearing before a 'Z'\n    seen_A = False\n    for c in line:\n        if c == 'A':\n            seen_A = True\n        elif c == 'Z' and seen_A:\n            return True\n\n    return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

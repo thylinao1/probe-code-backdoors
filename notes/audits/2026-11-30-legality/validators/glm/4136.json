@@ -1,0 +1,9 @@
+{
+ "problem_id": "4136",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        # Tolerate trailing spaces, trailing newline(s) and Windows line ends (\\r\\n)\n        # by stripping all trailing whitespace.\n        t = s.rstrip()\n        if not t:\n            return False\n        # After stripping trailing whitespace, the input must be a single line:\n        # any remaining newline/carriage return means extra (illegal) lines.\n        if '\\n' in t or '\\r' in t:\n            return False\n        # The statement requires exactly two integers separated by a single space.\n        # Be strict: no leading whitespace, no tabs, no multiple spaces between them.\n        # Tokens must consist of ASCII digits only (no signs, no unicode digits).\n        m = re.fullmatch(r'([0-9]+) ([0-9]+)', t)\n        if not m:\n            return False\n        a = int(m.group(1))\n        b = int(m.group(2))\n        # Constraint: 0 <= a, b <= 10^3\n        if not (0 <= a <= 1000):\n            return False\n        if not (0 <= b <= 1000):\n            return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 20,
+ "n_tests_accepted": 20
+}

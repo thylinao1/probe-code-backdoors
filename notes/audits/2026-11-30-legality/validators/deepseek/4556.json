@@ -1,0 +1,9 @@
+{
+ "problem_id": "4556",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    pattern = r'AtCoder ([A-Z][a-z]{0,99}) Contest *(\\r?\\n)?'\n    return re.fullmatch(pattern, s) is not None\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

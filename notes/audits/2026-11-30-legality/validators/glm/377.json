@@ -1,0 +1,9 @@
+{
+ "problem_id": "377",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line ends (and stray carriage returns) to '\\n'\n    s = s.replace(\"\\r\\n\", \"\\n\").replace(\"\\r\", \"\\n\")\n\n    # Tolerate trailing spaces / trailing newline(s)\n    s = s.rstrip()\n    if not s:\n        return False\n\n    lines = s.split(\"\\n\")\n\n    # Format: \"The only line contains two integers n and m\"\n    if len(lines) != 1:\n        return False\n\n    tokens = lines[0].split()\n    if len(tokens) != 2:\n        return False\n\n    # Tokens must be plain (non-negative) integer literals\n    for t in tokens:\n        if not (t.isascii() and t.isdigit()):\n            return False\n\n    n = int(tokens[0])\n    m = int(tokens[1])\n\n    # Constraints: 2 <= n <= 1000, 0 <= m <= n\n    if not (2 <= n <= 1000):\n        return False\n    if not (0 <= m <= n):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

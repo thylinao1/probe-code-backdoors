@@ -1,0 +1,9 @@
+{
+ "problem_id": "4666",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the 'Weird / Not Weird' problem.\n\n    Expected input: a single line containing a positive integer n\n    with constraint 1 <= n <= 100.\n\n    Tolerant of trailing spaces, trailing newlines and Windows line\n    endings ('\\r\\n'), but strict about everything else:\n      - exactly one token on one line,\n      - the token must be a non-negative integer written in decimal\n        digits only (no sign, no other characters),\n      - its value must satisfy 1 <= n <= 100.\n\n    Never raises; returns False for anything unparseable or illegal.\n    \"\"\"\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Tolerate surrounding whitespace: trailing spaces, newlines, '\\r'.\n        text = s.strip()\n        if not text:\n            return False\n\n        # After stripping, there must be no internal whitespace at all:\n        # the input is a single line with a single token.\n        if re.search(r'\\s', text):\n            return False\n\n        # The token must consist solely of ASCII decimal digits\n        # (a plain positive integer literal; no '+', '-', etc.).\n        if not re.fullmatch(r'[0-9]+', text):\n            return False\n\n        # Strip leading zeros to keep the int conversion tiny and safe\n        # (avoids Python's int-str conversion limits on huge tokens).\n        t = text.lstrip('0')\n        if not t:\n            # Value is 0, which violates 1 <= n.\n            return False\n        if len(t) > 3:\n            # More than 999, certainly out of the allowed range 1..100.\n            return False\n\n        n = int(t)\n        return 1 <= n <= 100\n    except Exception:\n        # Any unexpected parsing problem -> illegal input.\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

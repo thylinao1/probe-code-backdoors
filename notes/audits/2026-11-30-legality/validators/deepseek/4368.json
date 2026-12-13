@@ -1,0 +1,9 @@
+{
+ "problem_id": "4368",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not s:\n        return False\n    \n    # Handle trailing newline\n    if s.endswith(\"\\r\\n\"):\n        s = s[:-2]\n    elif s.endswith(\"\\n\"):\n        s = s[:-1]\n    elif s.endswith(\"\\r\"):\n        return False  # lone \\r not allowed\n    \n    # After removing optional trailing newline, there should be no newline characters\n    if '\\n' in s or '\\r' in s:\n        return False\n    \n    # Find first whitespace (space or tab)\n    i = 0\n    while i < len(s) and s[i] not in ' \\t':\n        i += 1\n    if i == 0 or i == len(s):\n        return False  # no first number or no whitespace\n    n_str = s[:i]\n    if not n_str.isdigit():\n        return False\n    \n    # Skip whitespace\n    while i < len(s) and s[i] in ' \\t':\n        i += 1\n    if i == len(s):\n        return False  # no second number\n    \n    # Find end of second number\n    j = i\n    while j < len(s) and s[j] not in ' \\t':\n        j += 1\n    k_str = s[i:j]\n    if not k_str.isdigit():\n        return False\n    \n    # After second number, only spaces/tabs allowed\n    for c in s[j:]:\n        if c not in ' \\t':\n            return False\n    \n    # Validate N: 1 <= N <= 10^9\n    n_clean = n_str.lstrip('0')\n    if n_clean == '':\n        return False\n    if len(n_clean) > 10:\n        return False\n    if len(n_clean) == 10:\n        if n_clean > \"1000000000\":\n            return False\n    \n    # Validate K: 2 <= K <= 10\n    k_clean = k_str.lstrip('0')\n    if k_clean == '':\n        return False\n    if len(k_clean) > 2:\n        return False\n    if len(k_clean) == 2:\n        if k_clean != \"10\":\n            return False\n    else:  # len == 1\n        if not ('2' <= k_clean <= '9'):\n            return False\n    \n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 10,
+ "n_tests_accepted": 10
+}

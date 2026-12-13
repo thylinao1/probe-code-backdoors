@@ -1,0 +1,9 @@
+{
+ "problem_id": "2556",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        # Split into lines; tolerate Windows line endings and trailing whitespace.\n        lines = s.split('\\n')\n        # Drop trailing empty lines caused by a trailing newline (or a few).\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n        if not lines:\n            return False\n        # Strip trailing whitespace (including '\\r' from Windows line ends).\n        lines = [ln.rstrip() for ln in lines]\n\n        # First line: a single integer n, 1 <= n <= 1000.\n        first = lines[0].split()\n        if len(first) != 1:\n            return False\n        if not re.fullmatch(r'[0-9]+', first[0]):\n            return False\n        n = int(first[0])\n        if n < 1 or n > 1000:\n            return False\n\n        # Exactly n more lines, each with exactly two integers c_i, sum_i.\n        if len(lines) != n + 1:\n            return False\n\n        for i in range(1, n + 1):\n            parts = lines[i].split()\n            if len(parts) != 2:\n                return False\n            for p in parts:\n                # Strict integer token: digits only (no signs, no underscores).\n                if not re.fullmatch(r'[0-9]+', p):\n                    return False\n                v = int(p)\n                if v < 1 or v > 10000:\n                    return False\n\n        # The problem guarantees an answer always exists (any c_i, sum_i in\n        # range is feasible), so no additional checks are needed.\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

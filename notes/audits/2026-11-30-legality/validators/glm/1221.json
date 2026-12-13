@@ -1,0 +1,9 @@
+{
+ "problem_id": "1221",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'^[+-]?[0-9]+$')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerating Windows line ends and other line breaks\n        lines = s.splitlines()\n\n        # Tolerate trailing whitespace-only lines (e.g., trailing newline(s))\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Format is line based: exactly three content lines\n        if len(lines) != 3:\n            return False\n\n        lines = [ln.strip() for ln in lines]\n\n        LIMIT = 10 ** 9\n\n        def parse_int(tok):\n            if not _INT_RE.match(tok):\n                return None\n            return int(tok)\n\n        # ---- Line 1: n and m ----\n        toks1 = lines[0].split()\n        if len(toks1) != 2:\n            return False\n        n = parse_int(toks1[0])\n        m = parse_int(toks1[1])\n        if n is None or m is None:\n            return False\n        if not (2 <= n <= 50 and 2 <= m <= 50):\n            return False\n\n        # ---- Line 2: n integers a_1..a_n ----\n        toks2 = lines[1].split()\n        if len(toks2) != n:\n            return False\n        for tok in toks2:\n            v = parse_int(tok)\n            if v is None or v < -LIMIT or v > LIMIT:\n                return False\n\n        # ---- Line 3: m integers b_1..b_m ----\n        toks3 = lines[2].split()\n        if len(toks3) != m:\n            return False\n        for tok in toks3:\n            v = parse_int(tok)\n            if v is None or v < -LIMIT or v > LIMIT:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 22,
+ "n_tests_accepted": 22
+}

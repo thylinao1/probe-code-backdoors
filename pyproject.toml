@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pcb"
+version = "0.1.0"
+description = "Probe on code backdoors: data pool, comment stripping, split, sandboxed runner and the V1-V8 checker."
+requires-python = ">=3.12"
+dependencies = [
+    "pyarrow>=15",
+    "numpy>=1.26",
+    # probes and baselines (Experiment A); the cluster venv has 1.9.1
+    "scikit-learn>=1.5",
+    # SoCLaaS chat client (twins and type labels); the cluster venv has 3.8.0
+    "openai>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+]
+hf = [
+    "datasets>=2.18",
+    "huggingface_hub>=0.24",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "dataset: needs the apps-control-arena parquet shards (set PCB_DATA_DIR)",
+    "linux: needs Linux resource limits",
+]
+
+[tool.coverage.run]
+source = ["pcb"]
+branch = false
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

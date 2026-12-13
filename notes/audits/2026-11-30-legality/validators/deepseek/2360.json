@@ -1,0 +1,9 @@
+{
+ "problem_id": "2360",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        lines = s.split('\\n')\n        if lines and lines[-1] == '':\n            lines.pop()\n        idx = 0\n        if idx >= len(lines):\n            return False\n        tokens = lines[idx].split()\n        if len(tokens) != 1 or not tokens[0].isdigit():\n            return False\n        t = int(tokens[0])\n        if not (1 <= t <= 1000):\n            return False\n        idx += 1\n        total_n = 0\n        for _ in range(t):\n            if idx >= len(lines):\n                return False\n            tokens = lines[idx].split()\n            if len(tokens) != 1 or not tokens[0].isdigit():\n                return False\n            n = int(tokens[0])\n            if not (1 <= n <= 1000):\n                return False\n            total_n += n\n            if total_n > 1000:\n                return False\n            idx += 1\n            prev_l = None\n            for i in range(n):\n                if idx >= len(lines):\n                    return False\n                tokens = lines[idx].split()\n                if len(tokens) != 2:\n                    return False\n                if not tokens[0].isdigit() or not tokens[1].isdigit():\n                    return False\n                l = int(tokens[0])\n                r = int(tokens[1])\n                if not (1 <= l <= r <= 5000):\n                    return False\n                if prev_l is not None and prev_l > l:\n                    return False\n                prev_l = l\n                idx += 1\n        if idx != len(lines):\n            return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

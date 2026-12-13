@@ -1,0 +1,9 @@
+{
+ "problem_id": "4600",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Split into lines; handles \\n, \\r\\n, \\r and a trailing newline.\n        lines = s.splitlines()\n        # Tolerate trailing blank lines / trailing whitespace-only lines.\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n        if not lines:\n            return False\n\n        def to_int(tok):\n            # Strict non-negative integer: ASCII digits only (no signs,\n            # no underscores, no unicode digits, no floats).\n            if not tok or any(c not in '0123456789' for c in tok):\n                return None\n            return int(tok)\n\n        # First line: N M\n        first = lines[0].split()\n        if len(first) != 2:\n            return False\n        N = to_int(first[0])\n        M = to_int(first[1])\n        if N is None or M is None:\n            return False\n        if not (1 <= N <= 100000):\n            return False\n        if not (0 <= M <= 100000):\n            return False\n\n        # Exactly M submission lines must follow.\n        if len(lines) != 1 + M:\n            return False\n\n        for i in range(1, M + 1):\n            parts = lines[i].split()\n            if len(parts) != 2:\n                return False\n            p = to_int(parts[0])\n            if p is None:\n                return False\n            if not (1 <= p <= N):\n                return False\n            if parts[1] != 'AC' and parts[1] != 'WA':\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

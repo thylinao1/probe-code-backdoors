@@ -1,0 +1,9 @@
+{
+ "problem_id": "2655",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize line endings (Windows CRLF, old Mac CR) to '\\n'\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        lines = text.split('\\n')\n\n        # Tolerate trailing newline(s) / trailing blank whitespace-only lines\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Format: exactly two lines\n        if len(lines) != 2:\n            return False\n\n        def is_uint(t: str) -> bool:\n            # Non-negative integer written in plain ASCII digits only\n            # (avoids int() quirks like underscores, signs, unicode digits)\n            return t.isascii() and t.isdigit()\n\n        # ---- Line 1: N ----\n        first = lines[0].split()\n        if len(first) != 1:\n            return False\n        if not is_uint(first[0]):\n            return False\n        n = int(first[0])\n        if not (2 <= n <= 2 * 10**5):\n            return False\n\n        # ---- Line 2: A_1 ... A_N (exactly N tokens on this line) ----\n        second = lines[1].split()\n        if len(second) != n:\n            return False\n\n        limit = 10**9\n        for t in second:\n            if not is_uint(t):\n                return False\n            v = int(t)\n            if v < 1 or v > limit:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

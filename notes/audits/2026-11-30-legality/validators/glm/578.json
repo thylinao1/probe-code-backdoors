@@ -1,0 +1,9 @@
+{
+ "problem_id": "578",
+ "model_key": "glm",
+ "code": "import re\n\n_PATTERN = re.compile(r'([0-9])\\.([0-9]+)e([0-9]+)')\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    # Tolerate trailing spaces, a trailing newline and Windows line ends.\n    s = s.rstrip()\n    if not s:\n        return False\n    # Exactly one line containing exactly one token of the form a.deb\n    # (any internal whitespace/newline makes fullmatch fail).\n    m = _PATTERN.fullmatch(s)\n    if m is None:\n        return False\n    a, d, b = m.group(1), m.group(2), m.group(3)\n    # d contains no trailing zeros (but may be equal to 0)\n    if d != '0' and d[-1] == '0':\n        return False\n    # 0 <= d < 10^100 (at most 100 significant digits; leading zeros allowed\n    # since only the value is constrained)\n    if len(d.lstrip('0')) > 100:\n        return False\n    # b contains no leading zeros\n    if len(b) > 1 and b[0] == '0':\n        return False\n    # 0 <= b <= 100 (with no leading zeros: length 3 only possible as \"100\")\n    if len(b) > 3 or (len(b) == 3 and b != '100'):\n        return False\n    # b can not be non-zero if a is zero\n    if a == '0' and b != '0':\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

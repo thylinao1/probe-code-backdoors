@@ -1,0 +1,9 @@
+{
+ "problem_id": "2",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines (handles '\\n', '\\r\\n', '\\r'); tolerate trailing\n        # blank lines / whitespace-only lines.\n        lines = s.splitlines()\n        content = [ln for ln in lines if ln.strip()]\n\n        # The format is a single line containing a single integer.\n        if len(content) != 1:\n            return False\n\n        tokens = content[0].split()\n        if len(tokens) != 1:\n            return False\n\n        token = tokens[0]\n\n        # Must be a non-empty ASCII digit string (no signs, no other chars).\n        if not token or not all('0' <= c <= '9' for c in token):\n            return False\n\n        # Value must satisfy 1 <= n <= 10^9.\n        # Avoid int() on huge strings (conversion limits) by checking length\n        # after stripping leading zeros.\n        digits = token.lstrip('0')\n        if not digits:          # value is 0 -> out of range\n            return False\n        if len(digits) > 10:    # value >= 10^10 -> out of range\n            return False\n\n        n = int(digits)\n        return 1 <= n <= 10**9\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

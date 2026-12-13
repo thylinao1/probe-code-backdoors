@@ -1,0 +1,9 @@
+{
+ "problem_id": "4549",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerating Windows line endings.\n        lines = [ln.rstrip('\\r') for ln in s.split('\\n')]\n\n        # Tolerate a trailing newline / trailing blank (whitespace-only) lines.\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        if not lines:\n            return False\n\n        # First line: exactly two integers H and W.\n        first = lines[0].split()\n        if len(first) != 2:\n            return False\n        h_tok, w_tok = first\n        for tok in (h_tok, w_tok):\n            # Must be a non-negative integer written in ASCII digits (no signs, no spaces).\n            if not tok or any(c < '0' or c > '9' for c in tok):\n                return False\n        H = int(h_tok)\n        W = int(w_tok)\n\n        # Value range constraints.\n        if not (1 <= H <= 50 and 1 <= W <= 50):\n            return False\n\n        # Exactly H grid lines must follow (no extra, no missing).\n        if len(lines) != H + 1:\n            return False\n\n        # Each grid line: one token (the row string) of length W over {'#', '.'}.\n        # (As in the sample input, each row is given as a single string.)\n        for i in range(1, H + 1):\n            tokens = lines[i].split()\n            if len(tokens) != 1:\n                return False\n            row = tokens[0]\n            if len(row) != W:\n                return False\n            for ch in row:\n                if ch != '#' and ch != '.':\n                    return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

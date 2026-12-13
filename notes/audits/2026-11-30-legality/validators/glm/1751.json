@@ -1,0 +1,9 @@
+{
+ "problem_id": "1751",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem:\n      - The first and only line contains a single integer n (3 <= n <= 10^6).\n    Tolerant of trailing spaces, trailing newlines and Windows line ends.\n    Never raises an exception.\n    \"\"\"\n    try:\n        tokens = s.split()\n    except Exception:\n        return False\n\n    # Exactly one token must be present (the single integer n).\n    if len(tokens) != 1:\n        return False\n\n    t = tokens[0]\n\n    # Must be a plain (ASCII) non-negative integer literal.\n    for c in t:\n        if c < '0' or c > '9':\n            return False\n\n    # Strip leading zeros to determine the actual magnitude safely\n    # (also avoids huge-int conversion cost / conversion limits).\n    t2 = t.lstrip('0')\n    if not t2:\n        # Value is 0, which violates n >= 3.\n        return False\n    if len(t2) > 7:\n        # More than 7 significant digits means value > 10^6.\n        return False\n\n    try:\n        n = int(t2)\n    except Exception:\n        return False\n\n    return 3 <= n <= 1000000\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 12,
+ "n_tests_accepted": 12
+}

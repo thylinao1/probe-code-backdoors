@@ -1,0 +1,9 @@
+{
+ "problem_id": "4655",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    # Normalize Windows line endings and reject lone \\r\n    if '\\r' in s:\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n    if not lines:\n        return False\n    # Parse q\n    first_tokens = lines[0].split()\n    if len(first_tokens) != 1:\n        return False\n    q_token = first_tokens[0]\n    if not q_token or not all('0' <= c <= '9' for c in q_token):\n        return False\n    q_str = q_token.lstrip('0') or '0'\n    if len(q_str) > 4:\n        return False\n    q = int(q_str)\n    if not (1 <= q <= 1000):\n        return False\n    if len(lines) != 1 + q:\n        return False\n    max_val_str = \"10000000000000000\"  # 10^16\n    for i in range(1, 1 + q):\n        tokens = lines[i].split()\n        if len(tokens) != 3:\n            return False\n        for tok in tokens:\n            if not tok or not all('0' <= c <= '9' for c in tok):\n                return False\n            val_str = tok.lstrip('0') or '0'\n            if val_str == '0':\n                return False\n            if len(val_str) > 17:\n                return False\n            if len(val_str) == 17 and val_str != max_val_str:\n                return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

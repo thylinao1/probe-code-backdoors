@@ -1,0 +1,9 @@
+{
+ "problem_id": "2652",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_TOKEN = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    def parse_nonneg(tok):\n        \"\"\"Return the int value of a plain non-negative decimal token, or None.\"\"\"\n        if _INT_TOKEN.fullmatch(tok) is None:\n            return None\n        stripped = tok.lstrip('0') or '0'\n        # Any valid value in this problem is <= 10^9, i.e. at most 10 digits.\n        if len(stripped) > 10:\n            return None\n        return int(stripped)\n\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows (CRLF) and old-Mac (CR) line ends, then split into lines.\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        lines = [line.strip() for line in text.split('\\n')]\n\n        # Tolerate trailing newline(s): drop trailing blank lines.\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        if not lines:\n            return False\n\n        # First line: exactly one integer N.\n        head = lines[0].split()\n        if len(head) != 1:\n            return False\n        n = parse_nonneg(head[0])\n        if n is None or n < 2 or n > 100000:\n            return False\n\n        # Exactly N town lines must follow, each with exactly two integers.\n        if len(lines) != n + 1:\n            return False\n\n        limit = 10 ** 9\n        for i in range(1, n + 1):\n            parts = lines[i].split()\n            if len(parts) != 2:\n                return False\n            x = parse_nonneg(parts[0])\n            y = parse_nonneg(parts[1])\n            if x is None or y is None:\n                return False\n            if x > limit or y > limit:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

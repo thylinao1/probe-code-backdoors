@@ -1,0 +1,9 @@
+{
+ "problem_id": "4253",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    # Remove one trailing newline (Windows or Unix)\n    if s.endswith(\"\\r\\n\"):\n        s = s[:-2]\n    elif s.endswith(\"\\n\"):\n        s = s[:-1]\n    # No other newline or carriage return allowed\n    if '\\n' in s or '\\r' in s:\n        return False\n    # Allow trailing spaces\n    s = s.rstrip(' ')\n    if not s:\n        return False\n    # Must consist only of ASCII digits\n    for c in s:\n        if c < '0' or c > '9':\n            return False\n    try:\n        r = int(s)\n    except ValueError:\n        return False\n    return 1 <= r <= 100\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 13,
+ "n_tests_accepted": 13
+}

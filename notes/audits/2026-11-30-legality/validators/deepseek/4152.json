@@ -1,0 +1,9 @@
+{
+ "problem_id": "4152",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        parts = s.split('\\n')\n        if parts and parts[-1] == '':\n            parts.pop()\n            for i in range(len(parts)):\n                if parts[i].endswith('\\r'):\n                    parts[i] = parts[i][:-1]\n        else:\n            for i in range(len(parts) - 1):\n                if parts[i].endswith('\\r'):\n                    parts[i] = parts[i][:-1]\n        if len(parts) != 2:\n            return False\n\n        line1 = parts[0]\n        if '\\r' in line1:\n            return False\n        if not line1 or line1[0] == ' ':\n            return False\n        line1 = line1.rstrip(' ')\n        if not line1:\n            return False\n        if not line1.isdigit() or not line1.isascii():\n            return False\n        n = int(line1)\n        if n < 1 or n > 120000:\n            return False\n\n        line2 = parts[1]\n        if '\\r' in line2:\n            return False\n        if not line2 or line2[0] == ' ':\n            return False\n        line2 = line2.rstrip(' ')\n        if not line2:\n            return False\n        for c in line2:\n            if c not in '0123456789 ':\n                return False\n        tokens = line2.split()\n        if len(tokens) != n:\n            return False\n        for t in tokens:\n            val = int(t)\n            if val < 1 or val > 10**9:\n                return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 19,
+ "n_tests_accepted": 19
+}

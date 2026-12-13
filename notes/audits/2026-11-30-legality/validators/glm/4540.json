@@ -1,0 +1,9 @@
+{
+ "problem_id": "4540",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'-?[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem:\n      Line 1: N                      (2 <= N <= 10^5)\n      Line 2: A_1 A_2 ... A_N        (each integer, -5000 <= A_i <= 5000)\n    Tolerant of trailing spaces, trailing newline(s) and Windows line ends,\n    strict about the line structure and every stated constraint.\n    \"\"\"\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Tolerate trailing whitespace (spaces, newlines, carriage returns).\n        s = s.rstrip()\n        if not s:\n            return False\n\n        lines = s.split('\\n')\n        if len(lines) != 2:\n            return False\n\n        # ---- Line 1: exactly one integer token N ----\n        head = lines[0].split()\n        if len(head) != 1:\n            return False\n        if _INT_RE.fullmatch(head[0]) is None:\n            return False\n        n = int(head[0])\n        if not (2 <= n <= 100000):\n            return False\n\n        # ---- Line 2: exactly N integer tokens A_1 .. A_N ----\n        vals = lines[1].split()\n        if len(vals) != n:\n            return False\n        for t in vals:\n            if _INT_RE.fullmatch(t) is None:\n                return False\n            v = int(t)\n            if v < -5000 or v > 5000:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

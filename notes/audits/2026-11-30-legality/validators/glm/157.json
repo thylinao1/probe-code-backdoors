@@ -1,0 +1,9 @@
+{
+ "problem_id": "157",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    try:\n        # Normalize Windows line ends and stray carriage returns\n        t = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n    except Exception:\n        return False\n    # Tolerate trailing whitespace (trailing spaces / trailing newline)\n    t = t.rstrip()\n    if not t:\n        return False\n    lines = t.split('\\n')\n    # Exactly three lines: a, b, c\n    if len(lines) != 3:\n        return False\n    for line in lines:\n        tokens = line.split()\n        # Each line must contain exactly one token\n        if len(tokens) != 1:\n            return False\n        tok = tokens[0]\n        # Must be plain ASCII digits (no signs, no other characters)\n        if any(ch not in '0123456789' for ch in tok):\n            return False\n        # Strip leading zeros to get the numeric core\n        core = tok.lstrip('0')\n        # Zero is not a positive integer; more than 4 digits cannot be <= 1000\n        if not core or len(core) > 4:\n            return False\n        v = int(core)\n        if v < 1 or v > 1000:\n            return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

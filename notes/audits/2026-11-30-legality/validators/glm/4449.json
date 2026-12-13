@@ -1,0 +1,9 @@
+{
+ "problem_id": "4449",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        lines = s.split('\\n')\n        # Tolerate trailing whitespace-only lines (trailing newline(s), \\r leftovers)\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n        if not lines:\n            return False\n\n        def parse_int(tok: str) -> int:\n            # Strict non-negative integer token: digits only\n            if not tok or any(c < '0' or c > '9' for c in tok):\n                raise ValueError\n            return int(tok)\n\n        # First line: single integer q\n        first = lines[0].split()\n        if len(first) != 1:\n            return False\n        q = parse_int(first[0])\n        if not (1 <= q <= 500):\n            return False\n\n        pos = 1\n        total = len(lines)\n        for _ in range(q):\n            # Line with single integer n\n            if pos >= total:\n                return False\n            t = lines[pos].split()\n            if len(t) != 1:\n                return False\n            n = parse_int(t[0])\n            if not (1 <= n <= 100):\n                return False\n            pos += 1\n            # Line with exactly 4n integers a_i\n            if pos >= total:\n                return False\n            t = lines[pos].split()\n            if len(t) != 4 * n:\n                return False\n            for tok in t:\n                v = parse_int(tok)\n                if v < 1 or v > 10000:\n                    return False\n            pos += 1\n\n        # All lines must be consumed exactly\n        return pos == total\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 5,
+ "n_tests_accepted": 5
+}

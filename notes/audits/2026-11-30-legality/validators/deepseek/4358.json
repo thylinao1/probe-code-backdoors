@@ -1,0 +1,9 @@
+{
+ "problem_id": "4358",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # N <= 10, so there are at most 11 lines and at most 11 newlines\n    # when a trailing newline is present.\n    if s.count('\\n') > 11:\n        return False\n\n    # Normalize Windows line endings, rejecting lone '\\r'.\n    if '\\r' in s:\n        i = 0\n        n = len(s)\n        while i < n:\n            if s[i] == '\\r':\n                if i + 1 >= n or s[i + 1] != '\\n':\n                    return False\n                i += 2\n            else:\n                i += 1\n        s = s.replace('\\r\\n', '\\n')\n\n    # Allow exactly one optional trailing newline.\n    if s.endswith('\\n'):\n        s = s[:-1]\n\n    if s == '':\n        return False\n\n    lines = s.split('\\n')\n\n    def parse_line(line: str, minv: int, maxv: int):\n        line = line.rstrip(' ')\n        if not line:\n            return None\n\n        val = 0\n        for ch in line:\n            if ch < '0' or ch > '9':\n                return None\n            val = val * 10 + (ord(ch) - 48)\n            if val > maxv:\n                return None\n\n        if val < minv:\n            return None\n        return val\n\n    N = parse_line(lines[0], 2, 10)\n    if N is None:\n        return False\n\n    if len(lines) != N + 1:\n        return False\n\n    for i in range(1, N + 1):\n        p = parse_line(lines[i], 100, 10000)\n        if p is None:\n            return False\n        if p % 2 != 0:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 10,
+ "n_tests_accepted": 10
+}

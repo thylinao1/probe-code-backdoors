@@ -1,0 +1,9 @@
+{
+ "problem_id": "4585",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    import re\n    s = s.replace('\\r\\n', '\\n')\n    if '\\r' in s:\n        return False\n    if s.endswith('\\n'):\n        s = s[:-1]\n    if '\\n' in s:\n        return False\n    s = s.rstrip(' ')\n    if not s:\n        return False\n    if not re.fullmatch(r'[+-]?[0-9]+', s):\n        return False\n    try:\n        x = int(s)\n    except ValueError:\n        return False\n    return 1 <= x <= 10**9\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

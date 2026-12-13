@@ -1,0 +1,9 @@
+{
+ "problem_id": "50",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'^[0-9]+$')\n\n\ndef validate(s: str) -> bool:\n    try:\n        # Split into lines, tolerating Windows line ends and trailing whitespace.\n        lines = s.split('\\n')\n        lines = [ln.rstrip('\\r') for ln in lines]\n\n        # Allow trailing blank lines (trailing newline(s) / trailing spaces).\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        if len(lines) != 3:\n            return False\n\n        def parse_ints(line):\n            vals = []\n            for t in line.split():\n                if not _INT_RE.match(t):\n                    return None\n                vals.append(int(t))\n            return vals\n\n        # Line 1: n, m, r\n        first = parse_ints(lines[0])\n        if first is None or len(first) != 3:\n            return False\n        n, m, r = first\n        if not (1 <= n <= 30 and 1 <= m <= 30 and 1 <= r <= 1000):\n            return False\n\n        # Line 2: n integers s_i, each 1 <= s_i <= 1000\n        sv = parse_ints(lines[1])\n        if sv is None or len(sv) != n:\n            return False\n        for v in sv:\n            if v < 1 or v > 1000:\n                return False\n\n        # Line 3: m integers b_i, each 1 <= b_i <= 1000\n        bv = parse_ints(lines[2])\n        if bv is None or len(bv) != m:\n            return False\n        for v in bv:\n            if v < 1 or v > 1000:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

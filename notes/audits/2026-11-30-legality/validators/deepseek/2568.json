@@ -1,0 +1,9 @@
+{
+ "problem_id": "2568",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        ends_with_newline = s.endswith('\\n')\n        lines = s.split('\\n')\n        if ends_with_newline:\n            if lines and lines[-1] == '':\n                lines.pop()\n\n        if not lines:\n            return False\n\n        def clean_line(idx: int, line: str) -> str:\n            if idx < len(lines) - 1 or ends_with_newline:\n                if line.endswith('\\r'):\n                    line = line[:-1]\n            return line.rstrip(' \\t')\n\n        first = clean_line(0, lines[0])\n        if not first or not all('0' <= c <= '9' for c in first):\n            return False\n\n        t = int(first)\n        if t < 1 or t > 1000:\n            return False\n\n        if len(lines) != 1 + t:\n            return False\n\n        total_len = 0\n        for i in range(1, 1 + t):\n            line = clean_line(i, lines[i])\n            if not line:\n                return False\n            L = len(line)\n            if L < 1 or L > 1000000:\n                return False\n            total_len += L\n            if total_len > 1000000:\n                return False\n            for c in line:\n                if c != '+' and c != '-':\n                    return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

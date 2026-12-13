@@ -1,0 +1,9 @@
+{
+ "problem_id": "2387",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines; tolerate Windows line ends and trailing spaces on each line.\n        lines = [ln.rstrip() for ln in s.split('\\n')]\n\n        # Tolerate a trailing newline (drop trailing empty lines produced by it).\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        if not lines:\n            return False\n\n        # First line: N, must be a plain non-negative integer (ASCII digits only).\n        first = lines[0]\n        if not first.isascii() or not first.isdigit():\n            return False\n\n        # Safe integer parse (avoid huge-int conversion issues); strip leading zeros.\n        t = first.lstrip('0')\n        if not t or len(t) > 7:\n            # all zeros -> N = 0 (invalid), or too many digits -> N > 10^6\n            return False\n        n = int(t)\n        if n > 1000000:  # 1 <= N <= 10^6 (n >= 1 guaranteed since t is non-empty, no leading zeros)\n            return False\n\n        # Exactly N string lines must follow.\n        if len(lines) != n + 1:\n            return False\n\n        # Each S_i: non-empty, only '(' and ')'; total length at most 10^6.\n        total = 0\n        for ln in lines[1:]:\n            if not ln or ln.strip('()'):\n                # empty line, or contains characters other than '(' and ')'\n                return False\n            total += len(ln)\n            if total > 1000000:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

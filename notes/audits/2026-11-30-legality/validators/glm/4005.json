@@ -1,0 +1,9 @@
+{
+ "problem_id": "4005",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem: three lines, each with four integers\n    x1 y1 x2 y2 (and x3..y4, x5..y6) with\n    0 <= x1 < x2 <= 10^6 and 0 <= y1 < y2 <= 10^6 (and similarly for the\n    two black sheets). Tolerates trailing spaces, trailing newlines and\n    Windows line endings. Never raises.\n    \"\"\"\n    try:\n        # Split into lines; splitlines handles '\\n', '\\r\\n' and '\\r'.\n        # Drop blank (whitespace-only) lines to tolerate trailing newlines\n        # and stray whitespace-only lines.\n        lines = [ln for ln in s.splitlines() if ln.strip() != '']\n        if len(lines) != 3:\n            return False\n\n        rects = []\n        for ln in lines:\n            tokens = ln.split()\n            if len(tokens) != 4:\n                return False\n            vals = []\n            for t in tokens:\n                # Strict non-negative integer literal: ASCII digits only.\n                # (All coordinates must be >= 0, so a '-' or '+' sign can\n                # never appear in a legal token.)\n                if not t or any(c < '0' or c > '9' for c in t):\n                    return False\n                vals.append(int(t))\n            rects.append(vals)\n\n        LIMIT = 1000000\n        for x1, y1, x2, y2 in rects:\n            if not (0 <= x1 < x2 <= LIMIT):\n                return False\n            if not (0 <= y1 < y2 <= LIMIT):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

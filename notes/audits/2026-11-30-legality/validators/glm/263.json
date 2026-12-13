@@ -1,0 +1,9 @@
+{
+ "problem_id": "263",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Allowed characters: digits and whitespace separators only\n    # (all values are positive integers, no signs, no other characters).\n    allowed = set('0123456789 \\t\\r\\n')\n    if not set(s) <= allowed:\n        return False\n\n    # Split into lines (handles \\n, \\r\\n, \\r).\n    lines = s.splitlines()\n\n    # Tolerate trailing whitespace / trailing newline(s): drop trailing blank lines.\n    while lines and not lines[-1].strip():\n        lines.pop()\n\n    if len(lines) < 2:\n        return False\n\n    tokens = []\n    for line in lines:\n        t = line.strip()\n        # Each line must contain exactly one integer token (no internal whitespace).\n        if not t or any(c in ' \\t' for c in t):\n            return False\n        tokens.append(t)\n\n    def to_int(tok):\n        # Guard against extremely long digit strings (avoids int-conversion limits);\n        # any valid value here has at most 5 digits anyway.\n        if len(tok) > 7:\n            return None\n        try:\n            return int(tok)\n        except Exception:\n            return None\n\n    # First line: n, the number of benches.\n    n = to_int(tokens[0])\n    if n is None or not (1 <= n <= 100):\n        return False\n\n    # Second line: m, the number of additional people.\n    m = to_int(tokens[1])\n    if m is None or not (1 <= m <= 10000):\n        return False\n\n    # Exactly n more lines, each with a single integer a_i.\n    if len(tokens) != 2 + n:\n        return False\n\n    for t in tokens[2:]:\n        a = to_int(t)\n        if a is None or not (1 <= a <= 100):\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4719",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Early reject if there are too many line breaks.\n    # n <= 50, so at most 51 lines and at most 51 newlines / carriage returns.\n    if s.count('\\n') > 51 or s.count('\\r') > 51:\n        return False\n\n    # Normalize Windows line endings.\n    if '\\r' in s:\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n\n    lines = s.split('\\n')\n\n    # Allow exactly one trailing newline.\n    if lines and lines[-1] == '':\n        lines.pop()\n\n    if not lines:\n        return False\n\n    # Parse n.\n    first = lines[0].rstrip(' ')\n    if not first or not first.isascii() or not first.isdigit():\n        return False\n\n    try:\n        n = int(first)\n    except ValueError:\n        return False\n\n    if n < 1 or n > 50:\n        return False\n\n    # There must be exactly n + 1 lines.\n    if len(lines) != n + 1:\n        return False\n\n    # Validate each S_i.\n    for i in range(1, n + 1):\n        line = lines[i].rstrip(' ')\n        if len(line) < 1 or len(line) > 50:\n            return False\n        for c in line:\n            if c < 'a' or c > 'z':\n                return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

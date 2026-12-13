@@ -1,0 +1,9 @@
+{
+ "problem_id": "610",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    if not s:\n        return False\n    if s.endswith('\\n'):\n        s = s[:-1]\n        if s.endswith('\\r'):\n            s = s[:-1]\n    if '\\n' in s or '\\r' in s:\n        return False\n    match = re.fullmatch(r'([0-9]+) +([0-9]+) *', s)\n    if not match:\n        return False\n    a, b = match.groups()\n    def parse(tok):\n        t = tok.lstrip('0')\n        if not t:\n            t = '0'\n        if len(t) > 6:\n            return None\n        return int(t)\n    n = parse(a)\n    m = parse(b)\n    if n is None or m is None:\n        return False\n    if not (1 <= n <= 100000 and 1 <= m <= 100000):\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4707",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        # Tolerate trailing spaces, trailing newlines, and Windows line ends (\\r\\n).\n        t = s.rstrip()\n        # The input format is a single line containing exactly one token:\n        # three characters s1 s2 s3 concatenated, each '0' or '1'.\n        if len(t) != 3:\n            return False\n        for c in t:\n            if c != '0' and c != '1':\n                return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

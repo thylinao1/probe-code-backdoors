@@ -1,0 +1,9 @@
+{
+ "problem_id": "3860",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'^-?[0-9]+$')\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the badge decks problem.\n\n    Expected format:\n        line 1: integer b, 1 <= b <= 300\n        line 2: integer g, 1 <= g <= 300\n        line 3: integer n, 1 <= n <= b + g\n\n    Tolerant of trailing spaces, trailing newlines and Windows line ends,\n    but strict about the number of lines and one token per line.\n    \"\"\"\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines; strip each line (handles '\\r' from Windows ends\n        # and trailing/leading spaces on lines).\n        lines = [ln.strip() for ln in s.split('\\n')]\n\n        # Tolerate trailing blank lines caused by trailing newline(s)/spaces.\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        # Exactly three lines are required.\n        if len(lines) != 3:\n            return False\n\n        vals = []\n        for ln in lines:\n            tokens = ln.split()\n            # Each line must contain exactly one token.\n            if len(tokens) != 1:\n                return False\n            tok = tokens[0]\n            # Token must be a plain (possibly negative) integer literal.\n            if not _INT_RE.match(tok):\n                return False\n            vals.append(int(tok))\n\n        b, g, n = vals\n\n        # Stated constraints.\n        if not (1 <= b <= 300):\n            return False\n        if not (1 <= g <= 300):\n            return False\n        if not (1 <= n <= b + g):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 35,
+ "n_tests_accepted": 35
+}

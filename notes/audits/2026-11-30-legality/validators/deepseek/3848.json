@@ -1,0 +1,9 @@
+{
+ "problem_id": "3848",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    # Normalize Windows line ends\n    t = s.replace('\\r\\n', '\\n')\n    if '\\r' in t:\n        return False\n    \n    lines = t.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n    \n    if len(lines) != 2:\n        return False\n    \n    line1, line2 = lines\n    line1 = line1.rstrip(' ')\n    line2 = line2.rstrip(' ')\n    \n    if line1.startswith(' '):\n        return False\n    \n    parts = [x for x in line1.split(' ') if x != '']\n    if len(parts) != 2:\n        return False\n    \n    n_str, p_str = parts\n    if not n_str.isdigit() or not p_str.isdigit():\n        return False\n    \n    n_str = n_str.lstrip('0') or '0'\n    p_str = p_str.lstrip('0') or '0'\n    \n    if len(n_str) > 4 or len(p_str) > 2:\n        return False\n    \n    n = int(n_str)\n    p = int(p_str)\n    \n    if not (1 <= n <= 1000):\n        return False\n    if not (1 <= p <= 26):\n        return False\n    \n    if len(line2) != n:\n        return False\n    \n    for i, c in enumerate(line2):\n        if not ('a' <= c <= 'z'):\n            return False\n        if ord(c) - ord('a') >= p:\n            return False\n        if i >= 1 and c == line2[i-1]:\n            return False\n        if i >= 2 and c == line2[i-2]:\n            return False\n    \n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 38,
+ "n_tests_accepted": 38
+}

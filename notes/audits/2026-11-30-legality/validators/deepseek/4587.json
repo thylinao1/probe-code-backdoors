@@ -1,0 +1,9 @@
+{
+ "problem_id": "4587",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line endings, but reject bare carriage returns.\n    if '\\r' in s:\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n\n    # Allow exactly one optional trailing newline.\n    if s.endswith('\\n'):\n        lines = s.split('\\n')[:-1]\n    else:\n        lines = s.split('\\n')\n\n    if len(lines) != 4:\n        return False\n\n    def parse_line(line: str, expected_count: int, max_val: int):\n        tokens = line.split()\n        if len(tokens) != expected_count:\n            return None\n        vals = []\n        for tok in tokens:\n            if not tok.isascii() or not tok.isdigit():\n                return None\n            val = int(tok)\n            if val < 1 or val > max_val:\n                return None\n            vals.append(val)\n        return vals\n\n    n_tokens = lines[0].split()\n    if len(n_tokens) != 1:\n        return False\n    tok = n_tokens[0]\n    if not tok.isascii() or not tok.isdigit():\n        return False\n    N = int(tok)\n    if N < 1 or N > 100000:\n        return False\n\n    if parse_line(lines[1], N, 10**9) is None:\n        return False\n    if parse_line(lines[2], N, 10**9) is None:\n        return False\n    if parse_line(lines[3], N, 10**9) is None:\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

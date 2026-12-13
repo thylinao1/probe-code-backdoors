@@ -1,0 +1,9 @@
+{
+ "problem_id": "4638",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        s2 = s.replace('\\r\\n', '\\n')\n        if '\\r' in s2:\n            return False\n        if s2.endswith('\\n'):\n            s2 = s2[:-1]\n        lines = s2.split('\\n')\n        if len(lines) != 3:\n            return False\n        t0 = lines[0].split()\n        if len(t0) != 2:\n            return False\n        if not t0[0].isascii() or not t0[0].isdigit():\n            return False\n        if not t0[1].isascii() or not t0[1].isdigit():\n            return False\n        n = int(t0[0])\n        c = int(t0[1])\n        if not (2 <= n <= 200000):\n            return False\n        if not (1 <= c <= 1000):\n            return False\n        m = n - 1\n        t1 = lines[1].split()\n        if len(t1) != m:\n            return False\n        t2 = lines[2].split()\n        if len(t2) != m:\n            return False\n        for tok in t1:\n            if not tok.isascii() or not tok.isdigit():\n                return False\n            val = int(tok)\n            if not (1 <= val <= 1000):\n                return False\n        for tok in t2:\n            if not tok.isascii() or not tok.isdigit():\n                return False\n            val = int(tok)\n            if not (1 <= val <= 1000):\n                return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

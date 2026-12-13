@@ -1,0 +1,9 @@
+{
+ "problem_id": "4489",
+ "model_key": "glm",
+ "code": "import re\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize line endings (Windows / old Mac), tolerate trailing whitespace.\n    text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n    lines = [ln.rstrip() for ln in text.split('\\n')]\n\n    # Drop trailing blank lines (tolerated trailing newline / whitespace).\n    while lines and lines[-1] == '':\n        lines.pop()\n\n    total = len(lines)\n    if total == 0:\n        return False\n\n    int_re = re.compile(r'[+-]?[0-9]+')\n    str_re = re.compile(r'[a-z]{1,10}')\n\n    pos = 0\n\n    def get_int():\n        nonlocal pos\n        if pos >= total:\n            return None\n        tok = lines[pos]\n        pos += 1\n        if int_re.fullmatch(tok) is None:\n            return None\n        try:\n            return int(tok)\n        except ValueError:\n            return None\n\n    def get_str():\n        nonlocal pos\n        if pos >= total:\n            return None\n        tok = lines[pos]\n        pos += 1\n        if str_re.fullmatch(tok) is None:\n            return None\n        return tok\n\n    # First line: N\n    n = get_int()\n    if n is None or not (1 <= n <= 100):\n        return False\n\n    # Next N lines: blue card strings\n    for _ in range(n):\n        if get_str() is None:\n            return False\n\n    # Then M\n    m = get_int()\n    if m is None or not (1 <= m <= 100):\n        return False\n\n    # Next M lines: red card strings\n    for _ in range(m):\n        if get_str() is None:\n            return False\n\n    # No extra content allowed\n    return pos == total\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

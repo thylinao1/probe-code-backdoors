@@ -1,0 +1,9 @@
+{
+ "problem_id": "4556",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Split into lines, tolerating Windows line endings\n        lines = [ln.rstrip() for ln in s.splitlines()]\n        # Tolerate trailing newlines / blank lines at the end\n        while lines and lines[-1] == '':\n            lines.pop()\n        # The format is exactly one line: \"AtCoder s Contest\"\n        if len(lines) != 1:\n            return False\n        tokens = lines[0].split()\n        if len(tokens) != 3:\n            return False\n        first, name, last = tokens\n        # Fixed words of the contest name\n        if first != 'AtCoder' or last != 'Contest':\n            return False\n        # Constraints on s\n        if not (1 <= len(name) <= 100):\n            return False\n        # First character must be an uppercase English letter\n        if not ('A' <= name[0] <= 'Z'):\n            return False\n        # Second and subsequent characters must be lowercase English letters\n        for ch in name[1:]:\n            if not ('a' <= ch <= 'z'):\n                return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

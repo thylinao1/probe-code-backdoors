@@ -1,0 +1,9 @@
+{
+ "problem_id": "3855",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Remove at most one trailing newline sequence (LF or CRLF)\n    if s.endswith('\\n'):\n        s = s[:-1]\n        if s.endswith('\\r'):\n            s = s[:-1]\n\n    # No other newline characters are allowed\n    if '\\n' in s or '\\r' in s:\n        return False\n\n    # Allow trailing spaces and tabs\n    line = s.rstrip(' \\t')\n    if not line:\n        return False\n\n    # Optional leading plus sign\n    if line[0] == '+':\n        line = line[1:]\n    elif line[0] == '-':\n        return False\n\n    if not line:\n        return False\n\n    # Must be ASCII digits only\n    if not line.isascii() or not line.isdigit():\n        return False\n\n    # Strip leading zeros to check value efficiently\n    t = line.lstrip('0')\n    if t == '':\n        return False  # n = 0 is not allowed\n\n    if len(t) > 10:\n        return False\n    if len(t) == 10 and t > '1000000000':\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 36,
+ "n_tests_accepted": 36
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "2333",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize line endings: Windows \\r\\n and old Mac \\r -> \\n\n        t = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        lines = t.split('\\n')\n\n        # Tolerate trailing whitespace-only lines (trailing newline / spaces)\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Format is line based: exactly two content lines\n        if len(lines) != 2:\n            return False\n\n        # ---- First line: exactly one token, the integer n ----\n        toks0 = lines[0].split()\n        if len(toks0) != 1:\n            return False\n        n_tok = toks0[0]\n        # Must be plain ASCII digits (no signs, underscores, unicode digits)\n        if not (n_tok.isascii() and n_tok.isdecimal()):\n            return False\n        n = int(n_tok)\n        if n < 1 or n > 300000:\n            return False\n\n        # ---- Second line: exactly n integers ----\n        toks1 = lines[1].split()\n        if len(toks1) != n:\n            return False\n\n        for tok in toks1:\n            if not (tok.isascii() and tok.isdecimal()):\n                return False\n\n        # int() may still fail on absurdly long digit strings (conversion\n        # limit) -> caught by the outer handler and rejected, which is\n        # correct since such a value could never lie in [1, n].\n        vals = list(map(int, toks1))\n\n        # Range check: 1 <= a_i <= n\n        if min(vals) < 1 or max(vals) > n:\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

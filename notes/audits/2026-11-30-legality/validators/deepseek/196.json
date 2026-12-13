@@ -1,0 +1,9 @@
+{
+ "problem_id": "196",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    # Normalize Windows line endings and reject lone carriage returns\n    if '\\r' in s:\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n    if len(lines) != 1:\n        return False\n    line = lines[0]\n    m = re.fullmatch(r'[ \\t]*([0-9]+)[ \\t]+([0-9]+)[ \\t]*', line)\n    if not m:\n        return False\n    x_str, k_str = m.groups()\n    def valid_num(t):\n        t2 = t.lstrip('0')\n        if t2 == '':\n            return True\n        if len(t2) > 19:\n            return False\n        if len(t2) == 19 and t2 > '1000000000000000000':\n            return False\n        return True\n    return valid_num(x_str) and valid_num(k_str)\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

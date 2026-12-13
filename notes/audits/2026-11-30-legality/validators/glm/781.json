@@ -1,0 +1,9 @@
+{
+ "problem_id": "781",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # The input may only contain 'W', 'B' and whitespace characters\n    # (spaces as tolerated trailing whitespace, '\\r'/'\\n' as line ends).\n    # Anything else (tabs, digits, unicode, control chars, ...) is illegal.\n    if not set(s) <= set('WB \\r\\n'):\n        return False\n\n    # Tolerate trailing whitespace at the very end of the input\n    # (trailing spaces and/or a trailing newline).\n    t = s.rstrip()\n\n    lines = t.split('\\n')\n\n    # The input consists of exactly eight lines.\n    if len(lines) != 8:\n        return False\n\n    for line in lines:\n        # Tolerate trailing spaces and carriage returns on each line\n        # (this covers Windows line ends \"\\r\\n\" and trailing spaces).\n        line = line.rstrip(' \\r')\n\n        # Each line contains exactly eight characters 'W' or 'B',\n        # without any spaces (internal spaces/\\r would fail the check below).\n        if len(line) != 8:\n            return False\n        for ch in line:\n            if ch != 'W' and ch != 'B':\n                return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 33,
+ "n_tests_accepted": 33
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "725",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Split into lines; tolerate Windows line ends and trailing whitespace.\n        lines = s.split('\\n')\n        # Remove trailing blank lines (caused by trailing newline(s)/whitespace).\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n        if not lines:\n            return False\n\n        # First line: exactly two integers n and m.\n        first = lines[0].split()\n        if len(first) != 2:\n            return False\n        for tok in first:\n            # Strict integer format: ASCII digits only (no signs, no odd formats).\n            if not tok or any(c not in '0123456789' for c in tok):\n                return False\n        n = int(first[0])\n        m = int(first[1])\n\n        # Constraint: 1 <= n, m <= 100.\n        if not (1 <= n <= 100 and 1 <= m <= 100):\n            return False\n\n        # Exactly n matrix rows must follow (no extra content lines).\n        if len(lines) != 1 + n:\n            return False\n\n        allowed = {'C', 'M', 'Y', 'W', 'G', 'B'}\n        for i in range(1, n + 1):\n            tokens = lines[i].split()\n            # Each row must contain exactly m tokens.\n            if len(tokens) != m:\n                return False\n            for t in tokens:\n                # Each token must be a single valid color character.\n                if len(t) != 1 or t not in allowed:\n                    return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 35,
+ "n_tests_accepted": 35
+}

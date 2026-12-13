@@ -1,0 +1,9 @@
+{
+ "problem_id": "2650",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    def parse_int(tok: str):\n        if not tok:\n            return None\n        for c in tok:\n            if c < '0' or c > '9':\n                return None\n        return int(tok)\n\n    lines = s.splitlines()\n    if not lines:\n        return False\n    first = lines[0].split()\n    if len(first) != 2:\n        return False\n    N = parse_int(first[0])\n    Q = parse_int(first[1])\n    if N is None or Q is None:\n        return False\n    if not (1 <= N <= 200000 and 1 <= Q <= 200000):\n        return False\n    if len(lines) != 1 + N + Q:\n        return False\n\n    current = [0] * (N + 1)\n    for i in range(1, N + 1):\n        tokens = lines[i].split()\n        if len(tokens) != 2:\n            return False\n        A = parse_int(tokens[0])\n        B = parse_int(tokens[1])\n        if A is None or B is None:\n            return False\n        if not (1 <= A <= 10**9 and 1 <= B <= 200000):\n            return False\n        current[i] = B\n\n    for j in range(Q):\n        line_idx = 1 + N + j\n        tokens = lines[line_idx].split()\n        if len(tokens) != 2:\n            return False\n        C = parse_int(tokens[0])\n        D = parse_int(tokens[1])\n        if C is None or D is None:\n            return False\n        if not (1 <= C <= N and 1 <= D <= 200000):\n            return False\n        if D == current[C]:\n            return False\n        current[C] = D\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

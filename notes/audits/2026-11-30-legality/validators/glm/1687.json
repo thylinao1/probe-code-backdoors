@@ -1,0 +1,9 @@
+{
+ "problem_id": "1687",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows / old-Mac line endings, tolerate trailing whitespace\n    text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n    text = text.rstrip()\n    if not text:\n        return False\n\n    lines = text.split('\\n')\n    if len(lines) != 2:\n        return False\n\n    # ---- First line: single integer n, 1 <= n <= 10^5 ----\n    first = lines[0].split()\n    if len(first) != 1:\n        return False\n    n_tok = first[0]\n    # must be a plain ASCII non-negative integer literal\n    if not (n_tok.isascii() and n_tok.isdigit()):\n        return False\n    n = int(n_tok)\n    if n < 1 or n > 100000:\n        return False\n\n    # ---- Second line: exactly n integers, 1 <= a_i <= 10^9 ----\n    rest = lines[1].split()\n    if len(rest) != n:\n        return False\n\n    for t in rest:\n        if not (t.isascii() and t.isdigit()):\n            return False\n        v = int(t)\n        if v < 1 or v > 1000000000:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 13,
+ "n_tests_accepted": 13
+}

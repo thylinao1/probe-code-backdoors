@@ -1,0 +1,9 @@
+{
+ "problem_id": "2496",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[0-9]+')\n_INTS_LINE_RE = re.compile(r'[0-9]+(?:\\s+[0-9]+)*')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows (CRLF) and old-Mac (CR) line endings.\n        s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        lines = s.split('\\n')\n\n        # Tolerate a trailing newline and trailing blank/whitespace-only lines.\n        while lines and not lines[-1].strip():\n            lines.pop()\n        if len(lines) != 2:\n            return False\n\n        first = lines[0].strip()\n        second = lines[1].strip()\n\n        # ---- First line: a single integer N with 2 <= N <= 10^6 ----\n        if _INT_RE.fullmatch(first) is None:\n            return False\n        n_core = first.lstrip('0') or '0'\n        if len(n_core) > 7:\n            # More than 7 significant digits means N >= 10^7 > 10^6.\n            return False\n        n = int(n_core)\n        if n < 2 or n > 1000000:\n            return False\n\n        # ---- Second line: exactly N integers A_1 .. A_N, 1 <= A_i <= 10^6 ----\n        if _INTS_LINE_RE.fullmatch(second) is None:\n            return False\n        toks = second.split()\n        if len(toks) != n:\n            return False\n        if max(map(len, toks)) > 7:\n            # Normalize leading zeros; any legal A_i <= 10^6 has at most\n            # 7 significant digits, so longer cores are out of range.\n            toks = [t.lstrip('0') or '0' for t in toks]\n            if max(map(len, toks)) > 7:\n                return False\n        vals = list(map(int, toks))\n        if min(vals) < 1 or max(vals) > 1000000:\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

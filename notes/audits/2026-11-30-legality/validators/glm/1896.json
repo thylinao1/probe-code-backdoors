@@ -1,0 +1,9 @@
+{
+ "problem_id": "1896",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Tolerate trailing whitespace: trailing spaces, newlines, Windows line ends.\n        stripped = s.rstrip()\n        if not stripped:\n            return False\n\n        # The input must consist of exactly one line.\n        lines = stripped.split('\\n')\n        if len(lines) != 1:\n            return False\n\n        # The single line must contain exactly one token.\n        tokens = lines[0].split()\n        if len(tokens) != 1:\n            return False\n\n        token = tokens[0]\n\n        # The token must be a non-negative integer written in plain ASCII digits\n        # (no signs, no other characters). Since n >= 0, a '-' sign is not legal,\n        # and a '+' sign is not a standard integer representation here.\n        if not token or not all('0' <= c <= '9' for c in token):\n            return False\n\n        n = int(token)\n\n        # Constraint: 0 <= n <= 10^9\n        if n < 0 or n > 10**9:\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 10,
+ "n_tests_accepted": 10
+}

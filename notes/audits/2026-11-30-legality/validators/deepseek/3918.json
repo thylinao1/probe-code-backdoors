@@ -1,0 +1,9 @@
+{
+ "problem_id": "3918",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if '\\r' in s:\n            s = s.replace('\\r\\n', '\\n')\n            if '\\r' in s:\n                return False\n\n        lines = s.split('\\n')\n        if lines and lines[-1] == '':\n            lines.pop()\n\n        if len(lines) != 3:\n            return False\n\n        def parse_int(tok):\n            if not tok:\n                return None\n            i = 0\n            if tok[0] == '-':\n                i = 1\n                if i == len(tok):\n                    return None\n            for c in tok[i:]:\n                if c < '0' or c > '9':\n                    return None\n            try:\n                return int(tok)\n            except Exception:\n                return None\n\n        tokens0 = lines[0].split()\n        if len(tokens0) != 3:\n            return False\n\n        n = parse_int(tokens0[0])\n        k1 = parse_int(tokens0[1])\n        k2 = parse_int(tokens0[2])\n\n        if n is None or k1 is None or k2 is None:\n            return False\n        if not (1 <= n <= 1000):\n            return False\n        if k1 < 0 or k2 < 0:\n            return False\n        if k1 + k2 > 1000:\n            return False\n\n        tokens1 = lines[1].split()\n        tokens2 = lines[2].split()\n\n        if len(tokens1) != n or len(tokens2) != n:\n            return False\n\n        for tok in tokens1:\n            v = parse_int(tok)\n            if v is None or v < -1000000 or v > 1000000:\n                return False\n\n        for tok in tokens2:\n            v = parse_int(tok)\n            if v is None or v < -1000000 or v > 1000000:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 27,
+ "n_tests_accepted": 27
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "1091",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    s = s.replace('\\r\\n', '\\n')\n    if '\\r' in s:\n        return False\n\n    if s.endswith('\\n'):\n        s = s[:-1]\n\n    if s.count('\\n') != 1:\n        return False\n\n    first, second = s.split('\\n', 1)\n\n    first_clean = first.rstrip(' ')\n    if not first_clean:\n        return False\n\n    n = 0\n    for ch in first_clean:\n        if ch < '0' or ch > '9':\n            return False\n        n = n * 10 + (ord(ch) - 48)\n        if n > 1000:\n            return False\n\n    if n < 2 or n > 1000:\n        return False\n\n    end = len(second)\n    while end > 0 and second[end - 1] == ' ':\n        end -= 1\n\n    if end == 0:\n        return False\n\n    if second[0] < '0' or second[0] > '9':\n        return False\n\n    i = 0\n    count = 0\n    seen = set()\n\n    while i < end:\n        if second[i] < '0' or second[i] > '9':\n            return False\n\n        val = 0\n        while i < end and '0' <= second[i] <= '9':\n            val = val * 10 + (ord(second[i]) - 48)\n            if val > 10000:\n                return False\n            i += 1\n\n        if val < 1 or val > 10000:\n            return False\n\n        if val in seen:\n            return False\n        seen.add(val)\n\n        count += 1\n        if count > n:\n            return False\n\n        if i < end:\n            if second[i] != ' ':\n                return False\n            i += 1\n            if i >= end:\n                return False\n            if second[i] < '0' or second[i] > '9':\n                return False\n\n    return count == n\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 24,
+ "n_tests_accepted": 24
+}

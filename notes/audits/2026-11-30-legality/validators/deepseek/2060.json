@@ -1,0 +1,9 @@
+{
+ "problem_id": "2060",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line endings\n    if '\\r' in s:\n        s2 = s.replace('\\r\\n', '\\n')\n        if '\\r' in s2:\n            return False\n        s = s2\n\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n\n    if not lines:\n        return False\n\n    def parse_int_line(line: str):\n        # Allow trailing spaces and tabs\n        line = line.rstrip(' \\t')\n        if not line:\n            return None\n        if line[0] in ' \\t':\n            return None\n        if not line.isascii() or not line.isdigit():\n            return None\n        try:\n            val = int(line)\n        except ValueError:\n            return None\n        return val\n\n    n = parse_int_line(lines[0])\n    if n is None or not (1 <= n <= 100):\n        return False\n\n    if len(lines) != n + 1:\n        return False\n\n    for i in range(1, n + 1):\n        x = parse_int_line(lines[i])\n        if x is None or not (1 <= x <= 100):\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 8,
+ "n_tests_accepted": 8
+}

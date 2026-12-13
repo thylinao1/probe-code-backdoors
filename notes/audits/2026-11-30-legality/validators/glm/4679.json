@@ -1,0 +1,9 @@
+{
+ "problem_id": "4679",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines; tolerate Windows line ends and trailing spaces\n        # by rstripping each line (removes '\\r', spaces, tabs, etc.).\n        lines = [ln.rstrip() for ln in s.split('\\n')]\n\n        # Tolerate a trailing newline (possibly several) at the end of input.\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        # The format is exactly three lines: S_A, S_B, S_C.\n        if len(lines) != 3:\n            return False\n\n        for ln in lines:\n            # 1 <= |S| <= 100 for each of the three strings.\n            if not (1 <= len(ln) <= 100):\n                return False\n            # Each letter must be 'a', 'b' or 'c'.\n            for ch in ln:\n                if ch != 'a' and ch != 'b' and ch != 'c':\n                    return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

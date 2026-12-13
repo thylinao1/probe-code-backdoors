@@ -1,0 +1,9 @@
+{
+ "problem_id": "702",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerate Windows line endings and trailing spaces\n        lines = s.split('\\n')\n        lines = [ln.rstrip() for ln in lines]\n\n        # Tolerate a trailing newline (and trailing blank lines)\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        if not lines:\n            return False\n\n        # First line: a single integer n\n        first_tokens = lines[0].split()\n        if len(first_tokens) != 1:\n            return False\n        tok = first_tokens[0]\n        if not tok or any(c not in '0123456789' for c in tok):\n            return False\n        n = int(tok)\n\n        # Constraint: 3 <= n <= 50\n        if n < 3 or n > 50:\n            return False\n\n        # Exactly n board lines must follow (nothing more, nothing less)\n        if len(lines) != n + 1:\n            return False\n\n        # Board lines: each must be a string of length n over {'.', '#'}\n        # Guarantee: at least one free cell ('.')\n        has_free = False\n        for i in range(1, n + 1):\n            row = lines[i]\n            if len(row) != n:\n                return False\n            for ch in row:\n                if ch == '.':\n                    has_free = True\n                elif ch != '#':\n                    return False\n\n        return has_free\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 36,
+ "n_tests_accepted": 36
+}

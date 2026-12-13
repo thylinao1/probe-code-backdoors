@@ -1,0 +1,9 @@
+{
+ "problem_id": "4695",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[+-]?[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem:\n      Input format: a single line \"x y\"\n      Constraints:  x and y are integers, 1 <= x < y <= 12\n    Tolerates trailing spaces, trailing newline(s) and Windows line ends.\n    Never raises; returns False for anything unparsable or violating constraints.\n    \"\"\"\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line endings (and stray carriage returns)\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    # Tolerate trailing whitespace (spaces, tabs, newlines)\n    s = s.rstrip()\n    if not s:\n        return False\n\n    # The format is exactly one line containing the two values\n    lines = s.split('\\n')\n    if len(lines) != 1:\n        return False\n\n    tokens = lines[0].split()\n    if len(tokens) != 2:\n        return False\n\n    # Both tokens must be plain integer literals (no underscores,\n    # no non-ASCII digits, no floats/exponents)\n    for t in tokens:\n        if _INT_RE.fullmatch(t) is None:\n            return False\n\n    x = int(tokens[0])\n    y = int(tokens[1])\n\n    # Constraint: 1 <= x < y <= 12\n    return 1 <= x < y <= 12\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

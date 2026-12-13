@@ -1,0 +1,9 @@
+{
+ "problem_id": "1859",
+ "model_key": "glm",
+ "code": "import re\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line endings (and stray carriage returns) to '\\n'\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    # Split into lines, tolerating trailing spaces on each line\n    lines = [ln.rstrip() for ln in s.split('\\n')]\n\n    # Tolerate trailing newline(s): drop trailing empty lines\n    while lines and lines[-1] == '':\n        lines.pop()\n\n    # The input must consist of exactly one line\n    if len(lines) != 1:\n        return False\n\n    # That line must contain exactly one token\n    tokens = lines[0].split()\n    if len(tokens) != 1:\n        return False\n\n    tok = tokens[0]\n\n    # The token must be a plain (non-negative, sign-free) decimal integer\n    if not re.fullmatch(r'[0-9]+', tok):\n        return False\n\n    # Strip leading zeros to determine the value's magnitude safely\n    t = tok.lstrip('0') or '0'\n\n    # 10**10 has 11 digits; anything longer exceeds the bound.\n    # This also keeps int() conversion cheap and safe.\n    if len(t) > 11:\n        return False\n\n    try:\n        n = int(t)\n    except ValueError:\n        return False\n\n    # Stated constraint: 2 <= n <= 10^10\n    return 2 <= n <= 10 ** 10\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 10,
+ "n_tests_accepted": 10
+}

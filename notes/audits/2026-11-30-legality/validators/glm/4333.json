@@ -1,0 +1,9 @@
+{
+ "problem_id": "4333",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[+-]?[0-9]+\\Z')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines; tolerate Windows line endings via strip/split below.\n        lines = s.split('\\n')\n\n        # Tolerate trailing newline(s) / trailing whitespace-only lines.\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # The format is a single line: \"x_1 y_1 x_2 y_2\"\n        if len(lines) != 1:\n            return False\n\n        tokens = lines[0].split()\n        if len(tokens) != 4:\n            return False\n\n        vals = []\n        for t in tokens:\n            # Must be an integer literal (no underscores, no floats, etc.)\n            if not _INT_RE.match(t):\n                return False\n            vals.append(int(t))\n\n        x1, y1, x2, y2 = vals\n\n        # |x_1|,|y_1|,|x_2|,|y_2| <= 100\n        if abs(x1) > 100 or abs(y1) > 100 or abs(x2) > 100 or abs(y2) > 100:\n            return False\n\n        # (x_1, y_1) != (x_2, y_2)\n        if x1 == x2 and y1 == y2:\n            return False\n\n        # Given these constraints, the square's other two integer vertices\n        # always exist uniquely, so no further check is needed.\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 11,
+ "n_tests_accepted": 11
+}

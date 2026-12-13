@@ -1,0 +1,9 @@
+{
+ "problem_id": "4598",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        # Tolerant of whitespace: split() handles trailing spaces,\n        # trailing newlines, and Windows line ends (\\r is whitespace).\n        tokens = s.split()\n        # The format is a single line containing exactly one token: N\n        if len(tokens) != 1:\n            return False\n        tok = tokens[0]\n        # Must be a valid integer literal (optional sign, digits only)\n        if not re.fullmatch(r'[+-]?[0-9]+', tok):\n            return False\n        try:\n            n = int(tok)\n        except ValueError:\n            return False\n        # Constraint: 1 <= N <= 100\n        return 1 <= n <= 100\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

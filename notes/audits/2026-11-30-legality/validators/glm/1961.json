@@ -1,0 +1,9 @@
+{
+ "problem_id": "1961",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize line endings: Windows CRLF (and stray CR) -> LF\n        s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        lines = s.split('\\n')\n\n        # Tolerate trailing blank lines / trailing whitespace at end of input\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n        if not lines:\n            return False\n\n        # First line: exactly two integers n and m\n        tokens = lines[0].split()\n        if len(tokens) != 2:\n            return False\n        for t in tokens:\n            if not t or not all('0' <= c <= '9' for c in t):\n                return False\n        try:\n            n = int(tokens[0])\n            m = int(tokens[1])\n        except ValueError:\n            # e.g. exceeds Python's int-string conversion digit limit\n            return False\n\n        if not (3 <= n <= 1000 and 3 <= m <= 1000):\n            return False\n\n        # Exactly n grid lines must follow\n        if len(lines) != 1 + n:\n            return False\n\n        for i in range(1, n + 1):\n            line = lines[i].rstrip()  # tolerate trailing spaces\n            if len(line) != m:\n                return False\n            # every character must be '.' or '#'\n            # (strip removes leading/trailing chars in {'.','#'}; result is\n            #  empty iff all characters are '.' or '#')\n            if line.strip('.#'):\n                return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 9,
+ "n_tests_accepted": 9
+}

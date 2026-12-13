@@ -1,0 +1,9 @@
+{
+ "problem_id": "1725",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines; tolerate Windows line endings and trailing whitespace.\n        lines = s.split('\\n')\n        lines = [ln.rstrip() for ln in lines]\n\n        # Tolerate a trailing newline / trailing blank lines at the end of input.\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        if not lines:\n            return False\n\n        ascii_digits = set('0123456789')\n\n        def to_int(tok):\n            # Strict non-negative integer token (no signs, no unicode digits).\n            if not tok or any(c not in ascii_digits for c in tok):\n                return None\n            return int(tok)\n\n        # ---- First line: n, m, d ----\n        first_tokens = lines[0].split()\n        if len(first_tokens) != 3:\n            return False\n        vals = []\n        for t in first_tokens:\n            v = to_int(t)\n            if v is None:\n                return False\n            vals.append(v)\n        n, m, d = vals\n\n        if not (1 <= n <= 100):\n            return False\n        if not (1 <= m <= 100):\n            return False\n        if not (1 <= d <= 10000):\n            return False\n\n        # ---- Matrix: exactly n lines, each with exactly m integers ----\n        if len(lines) != 1 + n:\n            return False\n\n        for i in range(1, n + 1):\n            row = lines[i].split()\n            if len(row) != m:\n                return False\n            for tok in row:\n                v = to_int(tok)\n                if v is None:\n                    return False\n                if not (1 <= v <= 10000):\n                    return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 12,
+ "n_tests_accepted": 12
+}

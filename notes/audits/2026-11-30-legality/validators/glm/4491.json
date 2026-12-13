@@ -1,0 +1,9 @@
+{
+ "problem_id": "4491",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the 2xN grid candy problem.\n\n    Expected format:\n        N                      (1 <= N <= 100)\n        A_{1,1} ... A_{1,N}    (each 1 <= A <= 100)\n        A_{2,1} ... A_{2,N}    (each 1 <= A <= 100)\n\n    Tolerates trailing spaces, trailing newlines, and Windows line endings.\n    Never raises an exception.\n    \"\"\"\n\n    def to_int(tok):\n        # Strict ASCII non-negative integer token (no signs, no underscores,\n        # no unicode digits). Returns None if invalid.\n        if not tok or not all('0' <= c <= '9' for c in tok):\n            return None\n        return int(tok)\n\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows / old-Mac line endings to '\\n'\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n        # Tolerate trailing spaces / trailing newline(s)\n        text = text.rstrip()\n        if not text:\n            return False\n\n        lines = text.split('\\n')\n\n        # Exactly three lines: N, row 1, row 2\n        if len(lines) != 3:\n            return False\n\n        # ---- Line 1: N ----\n        head = lines[0].split()\n        if len(head) != 1:\n            return False\n        n = to_int(head[0])\n        if n is None or not (1 <= n <= 100):\n            return False\n\n        # ---- Lines 2 and 3: the two rows of the grid ----\n        for line in lines[1:]:\n            tokens = line.split()\n            if len(tokens) != n:\n                return False\n            for tok in tokens:\n                v = to_int(tok)\n                if v is None or not (1 <= v <= 100):\n                    return False\n\n        return True\n\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4709",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not s:\n        return False\n    # Remove a single trailing newline (Windows or Unix)\n    if s.endswith('\\r\\n'):\n        s = s[:-2]\n    elif s.endswith('\\n'):\n        s = s[:-1]\n    # After removing the trailing newline, no other newline or carriage return is allowed\n    if '\\n' in s or '\\r' in s:\n        return False\n    # Reject leading whitespace\n    if s and s[0] in ' \\t':\n        return False\n    tokens = s.split()\n    if len(tokens) != 3:\n        return False\n    A_str, op, B_str = tokens\n    if op not in ('+', '-'):\n        return False\n    # Check that A and B consist only of ASCII digits\n    if not A_str or not all('0' <= c <= '9' for c in A_str):\n        return False\n    if not B_str or not all('0' <= c <= '9' for c in B_str):\n        return False\n    try:\n        A = int(A_str)\n        B = int(B_str)\n    except ValueError:\n        return False\n    if not (1 <= A <= 10**9):\n        return False\n    if not (1 <= B <= 10**9):\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

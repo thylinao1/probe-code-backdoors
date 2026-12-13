@@ -1,0 +1,9 @@
+{
+ "problem_id": "667",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[+-]?[0-9]+\\Z')\n\n\ndef validate(s: str) -> bool:\n    # Split into lines; split() on tokens tolerates '\\r' (Windows line ends),\n    # leading/trailing spaces and tabs.\n    lines = s.split('\\n')\n\n    # Tolerate trailing newline(s) / trailing blank lines (pure whitespace).\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n\n    if not lines:\n        return False\n\n    # First line: a single integer N with 3 <= N <= 10.\n    first = lines[0].split()\n    if len(first) != 1:\n        return False\n    if not _INT_RE.match(first[0]):\n        return False\n    n = int(first[0])\n    if not (3 <= n <= 10):\n        return False\n\n    # Exactly N more lines, each with exactly N integer tokens.\n    if len(lines) != 1 + n:\n        return False\n\n    a = []\n    for i in range(n):\n        tokens = lines[1 + i].split()\n        if len(tokens) != n:\n            return False\n        row = []\n        for t in tokens:\n            if not _INT_RE.match(t):\n                return False\n            row.append(int(t))\n        a.append(row)\n\n    # Matrix constraints: a[i][i] == 0, symmetry, and 1 <= a[i][j] <= 100 for i != j.\n    for i in range(n):\n        for j in range(n):\n            if i == j:\n                if a[i][j] != 0:\n                    return False\n            else:\n                if a[i][j] != a[j][i]:\n                    return False\n                if not (1 <= a[i][j] <= 100):\n                    return False\n\n    # A complete weighted graph always admits shortest paths, so the answer\n    # is guaranteed to exist; no further checks are needed.\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 37,
+ "n_tests_accepted": 37
+}

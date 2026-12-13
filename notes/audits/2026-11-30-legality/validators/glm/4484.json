@@ -1,0 +1,9 @@
+{
+ "problem_id": "4484",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows line endings (and stray carriage returns)\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        lines = text.split('\\n')\n\n        # Tolerate trailing newline / trailing blank (whitespace-only) lines\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Format: exactly one line containing \"N M\"\n        if len(lines) != 1:\n            return False\n\n        tokens = lines[0].split()\n        if len(tokens) != 2:\n            return False\n\n        vals = []\n        for tok in tokens:\n            # Strict ASCII digits only (no signs, no other characters)\n            if not tok or not all('0' <= c <= '9' for c in tok):\n                return False\n            # Strip leading zeros to keep int() conversion cheap and safe\n            t = tok.lstrip('0')\n            if len(t) > 6:\n                # More than 6 significant digits => value >= 10^6 > 10^5\n                return False\n            vals.append(int(t) if t else 0)\n\n        n, m = vals\n\n        # Constraints: 1 <= N, M <= 10^5\n        if not (1 <= n <= 100000):\n            return False\n        if not (1 <= m <= 100000):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

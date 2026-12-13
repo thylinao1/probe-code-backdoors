@@ -1,0 +1,9 @@
+{
+ "problem_id": "4471",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Normalize Windows line endings\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n        if s.endswith('\\n'):\n            s = s[:-1]\n        lines = s.split('\\n')\n        \n        def is_valid_int(tok):\n            if not tok.isdigit():\n                return False\n            if len(tok) > 1 and tok[0] == '0':\n                return False\n            return True\n        \n        idx = 0\n        if idx >= len(lines):\n            return False\n        tokens = lines[idx].split()\n        if len(tokens) != 1:\n            return False\n        if not is_valid_int(tokens[0]):\n            return False\n        t = int(tokens[0])\n        if not (1 <= t <= 100):\n            return False\n        idx += 1\n        \n        for _ in range(t):\n            if idx >= len(lines):\n                return False\n            tokens = lines[idx].split()\n            if len(tokens) != 1:\n                return False\n            if not is_valid_int(tokens[0]):\n                return False\n            n = int(tokens[0])\n            if not (1 <= n <= 100):\n                return False\n            idx += 1\n            \n            if idx >= len(lines):\n                return False\n            tokens = lines[idx].split()\n            if len(tokens) != n:\n                return False\n            for tok in tokens:\n                if not is_valid_int(tok):\n                    return False\n                a = int(tok)\n                if not (1 <= a <= 100):\n                    return False\n            idx += 1\n        \n        if idx != len(lines):\n            return False\n        return True\n    except:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

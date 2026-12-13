@@ -1,0 +1,9 @@
+{
+ "problem_id": "533",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_TOKEN = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize line endings (Windows \"\\r\\n\" and lone \"\\r\") and\n        # tolerate trailing whitespace (spaces / newlines) at the end.\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        text = text.rstrip()\n        if not text:\n            return False\n\n        lines = text.split('\\n')\n\n        # Exactly five lines, each containing exactly one integer token.\n        if len(lines) != 5:\n            return False\n\n        vals = []\n        for line in lines:\n            tokens = line.split()\n            if len(tokens) != 1:\n                return False\n            tok = tokens[0]\n            # Strict ASCII integer token (no signs, underscores, unicode digits).\n            if _INT_TOKEN.fullmatch(tok) is None:\n                return False\n            vals.append(int(tok))\n\n        a1, a2, k1, k2, n = vals\n\n        if not (1 <= a1 <= 1000):\n            return False\n        if not (1 <= a2 <= 1000):\n            return False\n        if not (1 <= k1 <= 1000):\n            return False\n        if not (1 <= k2 <= 1000):\n            return False\n        # n must satisfy 1 <= n <= a1*k1 + a2*k2\n        if not (1 <= n <= a1 * k1 + a2 * k2):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

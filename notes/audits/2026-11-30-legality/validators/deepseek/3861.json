@@ -1,0 +1,9 @@
+{
+ "problem_id": "3861",
+ "model_key": "deepseek",
+ "code": "import math\nimport re\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    if s.count('\\n') > 2:\n        return False\n\n    lines = s.split('\\n')\n    if s.endswith('\\n'):\n        lines.pop()\n        for i in range(len(lines)):\n            if lines[i].endswith('\\r'):\n                lines[i] = lines[i][:-1]\n    else:\n        for i in range(len(lines) - 1):\n            if lines[i].endswith('\\r'):\n                lines[i] = lines[i][:-1]\n\n    if len(lines) != 2:\n        return False\n\n    line0 = lines[0].strip(' \\t')\n    if line0 == '':\n        return False\n    tokens0 = re.split(r'[ \\t]+', line0)\n    if len(tokens0) != 1:\n        return False\n    n_str = tokens0[0]\n    if not re.fullmatch(r'[0-9]+', n_str):\n        return False\n    n = int(n_str)\n    if not (1 <= n <= 1000):\n        return False\n\n    line1 = lines[1].strip(' \\t')\n    if line1 == '':\n        return False\n    tokens1 = re.split(r'[ \\t]+', line1)\n    if len(tokens1) != n:\n        return False\n\n    has_non_square = False\n    for tok in tokens1:\n        if not re.fullmatch(r'-?[0-9]+', tok):\n            return False\n        val = int(tok)\n        if not (-1000000 <= val <= 1000000):\n            return False\n        if val < 0:\n            has_non_square = True\n        else:\n            r = math.isqrt(val)\n            if r * r != val:\n                has_non_square = True\n\n    return has_non_square\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 35,
+ "n_tests_accepted": 35
+}

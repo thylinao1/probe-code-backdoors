@@ -1,0 +1,9 @@
+{
+ "problem_id": "622",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_TOKEN = re.compile(r'[+-]?[0-9]+\\Z')\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line ends (and stray carriage returns) to '\\n'.\n    text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    # Tolerate trailing spaces and trailing newline(s).\n    text = text.rstrip()\n    if not text:\n        return False\n\n    # The input must consist of exactly one line.\n    lines = text.split('\\n')\n    if len(lines) != 1:\n        return False\n\n    tokens = lines[0].split()\n    if len(tokens) != 2:\n        return False\n\n    def parse_positive(tok):\n        \"\"\"Return the integer value of tok if it is an integer token with\n        value >= 1 that can be safely converted; otherwise None.\"\"\"\n        if not _INT_TOKEN.match(tok):\n            return None\n        if tok[0] == '-':\n            # Negative (or -0): both n and k must be >= 1, so it's invalid.\n            return None\n        digits = tok.lstrip('+').lstrip('0')\n        if not digits:\n            return None  # value is zero -> invalid\n        if len(digits) > 17:\n            # Certainly out of range: 2^50 - 1 has only 16 digits.\n            # (Also avoids any huge-int conversion issues.)\n            return None\n        return int(digits)\n\n    n = parse_positive(tokens[0])\n    if n is None or n > 50:\n        return False\n\n    k = parse_positive(tokens[1])\n    if k is None or k > (1 << n) - 1:\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 39,
+ "n_tests_accepted": 39
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "2260",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not s:\n        return False\n    # Remove at most one trailing newline (either \\n or \\r\\n)\n    if s.endswith('\\r\\n'):\n        s = s[:-2]\n    elif s.endswith('\\n'):\n        s = s[:-1]\n    # Strip trailing spaces and tabs\n    s = s.rstrip(' \\t')\n    # Check if s consists only of ASCII digits\n    if not s:\n        return False\n    for c in s:\n        if c < '0' or c > '9':\n            return False\n    # Strip leading zeros\n    digits = s.lstrip('0')\n    if not digits:\n        return False  # value 0\n    if len(digits) > 19:\n        return False\n    if len(digits) < 19:\n        return digits != '1'\n    # len == 19\n    return digits <= '2000000000000000000'\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 5,
+ "n_tests_accepted": 5
+}

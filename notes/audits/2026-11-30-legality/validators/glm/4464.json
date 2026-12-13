@@ -1,0 +1,9 @@
+{
+ "problem_id": "4464",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Tolerate trailing spaces, trailing newlines and Windows line ends (\\r\\n)\n    s = s.rstrip()\n    if not s:\n        return False\n\n    # The format is a single line \"A B C\"; any remaining line breaks are illegal\n    if '\\n' in s or '\\r' in s:\n        return False\n\n    tokens = s.split()\n    if len(tokens) != 3:\n        return False\n\n    allowed = set('0123456789')\n    vals = []\n    for t in tokens:\n        # Tokens must be plain non-negative integers (digits only)\n        if not t or any(ch not in allowed for ch in t):\n            return False\n        t2 = t.lstrip('0')\n        if not t2:\n            vals.append(0)\n        else:\n            # All valid values are <= 100 (at most 3 significant digits);\n            # anything longer is certainly out of range. This also avoids\n            # huge-int conversion issues.\n            if len(t2) > 3:\n                return False\n            vals.append(int(t2))\n\n    a, b, c = vals\n\n    # Constraints: 1 <= A <= 100, 1 <= B <= 100, 0 <= C < B\n    if not (1 <= a <= 100):\n        return False\n    if not (1 <= b <= 100):\n        return False\n    if not (0 <= c < b):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 5,
+ "n_tests_accepted": 5
+}

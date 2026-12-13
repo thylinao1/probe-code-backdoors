@@ -1,0 +1,9 @@
+{
+ "problem_id": "919",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Normalize Windows line endings\n        s = s.replace('\\r\\n', '\\n')\n        # Reject any remaining carriage returns (only \\r\\n is allowed)\n        if '\\r' in s:\n            return False\n\n        lines = s.split('\\n')\n        # Remove exactly one trailing empty line if present (trailing newline)\n        if lines and lines[-1] == '':\n            lines.pop()\n\n        if len(lines) != 2:\n            return False\n\n        line1, line2 = lines\n\n        # Parse first line: two integers n and k\n        tokens = line1.split()\n        if len(tokens) != 2:\n            return False\n\n        n_str, k_str = tokens\n        if not (n_str.isascii() and n_str.isdigit() and\n                k_str.isascii() and k_str.isdigit()):\n            return False\n\n        n = int(n_str)\n        k = int(k_str)\n\n        if not (1 <= k <= n <= 50):\n            return False\n\n        # Parse second line: exactly n lowercase Latin letters, allowing trailing spaces\n        line2 = line2.rstrip(' ')\n        if len(line2) != n:\n            return False\n\n        for c in line2:\n            if not ('a' <= c <= 'z'):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 29,
+ "n_tests_accepted": 29
+}

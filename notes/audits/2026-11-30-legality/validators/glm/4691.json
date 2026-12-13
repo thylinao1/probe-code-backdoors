@@ -1,0 +1,9 @@
+{
+ "problem_id": "4691",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    valid_verdicts = {'AC', 'WA', 'TLE', 'RE'}\n\n    # Split into lines; strip each line to tolerate trailing spaces,\n    # Windows line endings ('\\r') and other stray surrounding whitespace.\n    lines = [line.strip() for line in s.split('\\n')]\n\n    # Tolerate a trailing newline (and trailing blank lines).\n    while lines and lines[-1] == '':\n        lines.pop()\n\n    if not lines:\n        return False\n\n    # First line must contain exactly one token: N.\n    first = lines[0].split()\n    if len(first) != 1:\n        return False\n    n_tok = first[0]\n    if not n_tok or any(c < '0' or c > '9' for c in n_tok):\n        return False\n\n    # Determine N safely (avoid converting absurdly long digit strings).\n    sig = n_tok.lstrip('0')\n    if len(sig) > 6:  # 7+ significant digits means >= 10^6 > 10^5\n        return False\n    n = int(sig) if sig else 0\n    if n < 1 or n > 100000:\n        return False\n\n    # Exactly N verdict lines must follow.\n    if len(lines) != n + 1:\n        return False\n\n    # Each verdict line must be exactly one of the allowed strings\n    # (set membership also guarantees a single token, since the valid\n    # strings contain no whitespace).\n    for i in range(1, n + 1):\n        if lines[i] not in valid_verdicts:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

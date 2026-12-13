@@ -1,0 +1,9 @@
+{
+ "problem_id": "4614",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    # Split into lines; tolerate Windows line endings and trailing whitespace/newlines\n    lines = s.split('\\n')\n    # Drop trailing blank lines (tolerant of trailing newline(s))\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n    # Format: exactly one line containing \"A B C\"\n    if len(lines) != 1:\n        return False\n    tokens = lines[0].split()\n    if len(tokens) != 3:\n        return False\n    vals = []\n    for t in tokens:\n        # Must be a plain integer token (optional minus sign, digits only)\n        if not re.fullmatch(r'-?\\d+', t):\n            return False\n        vals.append(int(t))\n    a, b, c = vals\n    # Constraint: -100 <= A, B, C <= 100\n    if not (-100 <= a <= 100 and -100 <= b <= 100 and -100 <= c <= 100):\n        return False\n    # Guarantee: exactly two are the same and the remaining one is different\n    if a == b and b == c:\n        return False  # all three equal -> no unique different one\n    if a != b and b != c and a != c:\n        return False  # all distinct -> no pair of equals\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

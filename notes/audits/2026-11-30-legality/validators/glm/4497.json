@@ -1,0 +1,9 @@
+{
+ "problem_id": "4497",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem:\n    Input format: a single line containing one positive integer N.\n    Constraint: 1 <= N <= 100.\n    Tolerates trailing spaces, trailing newlines, and Windows line endings.\n    \"\"\"\n    if not isinstance(s, str):\n        return False\n\n    # Split on any whitespace (handles '\\r\\n', trailing spaces/newlines, etc.)\n    tokens = s.split()\n\n    # The format requires exactly one token: the integer N\n    if len(tokens) != 1:\n        return False\n\n    tok = tokens[0]\n\n    # Must be a plain (non-negative, unsigned) decimal integer literal\n    if not tok or any(c not in '0123456789' for c in tok):\n        return False\n\n    try:\n        n = int(tok)\n    except (ValueError, OverflowError):\n        return False\n\n    # Constraint: 1 <= N <= 100\n    return 1 <= n <= 100\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

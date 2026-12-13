@@ -1,0 +1,9 @@
+{
+ "problem_id": "4211",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line endings\n    s = s.replace('\\r\\n', '\\n')\n    if '\\r' in s:\n        return False\n\n    # Allow a single trailing newline\n    if s.endswith('\\n'):\n        s = s[:-1]\n\n    lines = s.split('\\n')\n    if len(lines) != 2:\n        return False\n\n    def is_int_token(t: str) -> bool:\n        if not t:\n            return False\n        if t[0] == '-':\n            if len(t) == 1:\n                return False\n            t = t[1:]\n        for ch in t:\n            if ch < '0' or ch > '9':\n                return False\n        return True\n\n    first = lines[0].split()\n    if len(first) != 1:\n        return False\n    if not is_int_token(first[0]):\n        return False\n    try:\n        N = int(first[0])\n    except Exception:\n        return False\n    if N < 2 or N > 100:\n        return False\n\n    second = lines[1].split()\n    if len(second) != N - 1:\n        return False\n\n    for tok in second:\n        if not is_int_token(tok):\n            return False\n        try:\n            val = int(tok)\n        except Exception:\n            return False\n        if val < 0 or val > 100000:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 15,
+ "n_tests_accepted": 15
+}

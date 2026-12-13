@@ -1,0 +1,9 @@
+{
+ "problem_id": "3855",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem:\n    A single line containing one integer n with 1 <= n <= 10^9.\n\n    Tolerant of trailing spaces, trailing newlines and Windows line ends.\n    Never raises; returns False for anything that doesn't match the format.\n    \"\"\"\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Tokenize by any whitespace (handles trailing spaces, \\r\\n, extra blank lines)\n        tokens = s.split()\n\n        # Exactly one token (one integer) must be present\n        if len(tokens) != 1:\n            return False\n\n        tok = tokens[0]\n\n        # Must be a plain non-negative integer literal (no signs, no other chars)\n        if not re.fullmatch(r'[0-9]+', tok):\n            return False\n\n        # Strip leading zeros so huge zero-padded strings can't slow us down;\n        # 10^9 has 10 digits, so anything longer (after stripping zeros) is out of range.\n        t = tok.lstrip('0')\n        if len(t) > 10:\n            return False\n\n        n = int(t) if t else 0\n\n        # Range constraint from the statement\n        if not (1 <= n <= 10**9):\n            return False\n\n        # No further guarantees in the statement need checking:\n        # a valid distribution (and thus an answer) exists for every n >= 1.\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 36,
+ "n_tests_accepted": 36
+}

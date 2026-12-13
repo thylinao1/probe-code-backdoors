@@ -1,0 +1,9 @@
+{
+ "problem_id": "1756",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Split into lines. Windows line endings (\"\\r\\n\") are handled because\n        # \"\\r\" is treated as whitespace by str.split()/str.strip().\n        lines = s.split('\\n')\n\n        # Tolerate trailing whitespace-only lines (trailing newline, spaces, \\r).\n        while lines and not lines[-1].strip():\n            lines.pop()\n\n        # The format consists of exactly two content lines.\n        if len(lines) != 2:\n            return False\n\n        first = lines[0].split()\n        second = lines[1].split()\n\n        # First line: exactly two integers n and x.\n        if len(first) != 2:\n            return False\n        for t in first:\n            if not (t.isascii() and t.isdigit()):\n                return False\n        n = int(first[0])\n        x = int(first[1])\n\n        # Constraint: 1 <= n <= 2 * 10^5.\n        if not (1 <= n <= 2 * 10**5):\n            return False\n\n        # Second line: exactly n integers d_1 .. d_n.\n        if len(second) != n:\n            return False\n        for t in second:\n            if not (t.isascii() and t.isdigit()):\n                return False\n        d = list(map(int, second))\n\n        # Constraint: 1 <= d_i <= 10^6.\n        if min(d) < 1 or max(d) > 10**6:\n            return False\n\n        # Guarantee: 1 <= x <= d_1 + d_2 + ... + d_n.\n        total = sum(d)\n        return 1 <= x <= total\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 12,
+ "n_tests_accepted": 12
+}

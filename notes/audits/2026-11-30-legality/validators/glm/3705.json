@@ -1,0 +1,9 @@
+{
+ "problem_id": "3705",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Tolerate trailing whitespace (spaces, tabs, newlines, Windows line ends)\n    data = s.rstrip()\n    if not data:\n        return False\n\n    lines = data.splitlines()\n    # The format consists of exactly two lines:\n    #   line 1: integer n (1 <= n <= 100)\n    #   line 2: a string of exactly n digits '0'-'9'\n    if len(lines) != 2:\n        return False\n\n    first = lines[0].strip()\n    second = lines[1].rstrip()\n\n    # First line: a single token, a non-negative integer written in ASCII digits\n    if not first:\n        return False\n    if any(c not in '0123456789' for c in first):\n        return False\n    n = int(first)\n\n    # Constraint: 1 <= n <= 100\n    if n < 1 or n > 100:\n        return False\n\n    # Second line: exactly n characters, each a digit '0'-'9'.\n    # The statement guarantees no leading/trailing spaces in the string itself,\n    # so leading whitespace is not allowed; trailing whitespace is tolerated\n    # (already stripped above / by rstrip).\n    if len(second) != n:\n        return False\n    if any(c not in '0123456789' for c in second):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

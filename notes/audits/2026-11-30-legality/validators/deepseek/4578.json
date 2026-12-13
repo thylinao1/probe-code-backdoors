@@ -1,0 +1,9 @@
+{
+ "problem_id": "4578",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line endings and reject lone carriage returns.\n    if '\\r' in s:\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n\n    if not lines:\n        return False\n\n    # First line: N X\n    first = lines[0]\n    m = re.fullmatch(r'(\\d+)[ \\t]+(\\d+)[ \\t]*', first)\n    if not m:\n        return False\n\n    try:\n        N = int(m.group(1))\n        X = int(m.group(2))\n    except ValueError:\n        return False\n\n    if not (2 <= N <= 100):\n        return False\n    if X > 100000:\n        return False\n\n    if len(lines) != N + 1:\n        return False\n\n    total = 0\n    for i in range(1, N + 1):\n        line = lines[i]\n        m2 = re.fullmatch(r'(\\d+)[ \\t]*', line)\n        if not m2:\n            return False\n        try:\n            mi = int(m2.group(1))\n        except ValueError:\n            return False\n        if not (1 <= mi <= 1000):\n            return False\n        total += mi\n\n    if total > X:\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

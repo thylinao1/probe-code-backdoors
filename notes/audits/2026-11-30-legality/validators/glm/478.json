@@ -1,0 +1,9 @@
+{
+ "problem_id": "478",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Split into lines; tolerate Windows line ends and trailing whitespace/newlines.\n        lines = s.split('\\n')\n        # Drop trailing empty (whitespace-only) lines caused by trailing newline(s).\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Format: exactly two lines.\n        if len(lines) != 2:\n            return False\n\n        # First line: exactly one token, an integer |s| with 1 <= |s| <= 100.\n        first = lines[0].split()\n        if len(first) != 1:\n            return False\n        n_tok = first[0]\n        if not n_tok or not all('0' <= c <= '9' for c in n_tok):\n            return False\n        n = int(n_tok)\n        if n < 1 or n > 100:\n            return False\n\n        # Second line: exactly one token, the string s of lowercase Latin letters,\n        # with length exactly |s|.\n        second = lines[1].split()\n        if len(second) != 1:\n            return False\n        t = second[0]\n        if len(t) != n:\n            return False\n        for c in t:\n            if not ('a' <= c <= 'z'):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

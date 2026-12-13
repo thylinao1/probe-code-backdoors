@@ -1,0 +1,9 @@
+{
+ "problem_id": "2383",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize line endings: Windows CRLF and lone CR -> LF\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n    # Tolerate trailing spaces / trailing newline(s)\n    s = s.rstrip()\n    if not s:\n        return False\n\n    lines = s.split('\\n')\n    # Format is line based: line 1 -> N, line 2 -> a_1 ... a_N\n    if len(lines) != 2:\n        return False\n\n    def is_digits(t: str) -> bool:\n        # Non-empty, ASCII digits only (rejects signs, '+', unicode digits, etc.)\n        return t.isascii() and t.isdigit()\n\n    def to_int(t: str):\n        # t consists only of ASCII digits; return its value or None if too large.\n        # Avoids huge-int conversion issues; any value needing >6 digits\n        # exceeds 200000 and is out of range anyway.\n        core = t.lstrip('0')\n        if not core:\n            return 0\n        if len(core) > 6:\n            return None\n        try:\n            return int(core)\n        except ValueError:\n            return None\n\n    # Line 1: exactly one token, the integer N\n    head = lines[0].split()\n    if len(head) != 1:\n        return False\n    if not is_digits(head[0]):\n        return False\n    n = to_int(head[0])\n    if n is None or not (1 <= n <= 200000):\n        return False\n\n    # Line 2: exactly N tokens, each an integer with 1 <= a_i <= N\n    toks = lines[1].split()\n    if len(toks) != n:\n        return False\n    for t in toks:\n        if not is_digits(t):\n            return False\n        v = to_int(t)\n        if v is None or v < 1 or v > n:\n            return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

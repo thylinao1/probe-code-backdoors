@@ -1,0 +1,9 @@
+{
+ "problem_id": "131",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    # Normalize line endings\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n    if len(lines) != 3:\n        return False\n\n    def parse_int(tok, min_val, max_val):\n        if not tok or not tok.isdigit():\n            return None\n        val = int(tok)\n        if val < min_val or val > max_val:\n            return None\n        return val\n\n    # First line: n\n    tokens0 = lines[0].split()\n    if len(tokens0) != 1:\n        return False\n    n = parse_int(tokens0[0], 1, 50)\n    if n is None:\n        return False\n\n    # Second line: x_1 ... x_n\n    tokens1 = lines[1].split()\n    if len(tokens1) != n:\n        return False\n    for tok in tokens1:\n        if parse_int(tok, 0, 1000) is None:\n            return False\n\n    # Third line: y_1 ... y_n\n    tokens2 = lines[2].split()\n    if len(tokens2) != n:\n        return False\n    for tok in tokens2:\n        if parse_int(tok, 0, 1000) is None:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

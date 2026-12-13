@@ -1,0 +1,9 @@
+{
+ "problem_id": "2371",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows line endings and reject lone carriage returns.\n        s2 = s.replace('\\r\\n', '\\n')\n        if '\\r' in s2:\n            return False\n\n        lines = s2.split('\\n')\n        if lines and lines[-1] == '':\n            lines.pop()\n\n        if len(lines) != 2:\n            return False\n\n        first = lines[0].split()\n        if len(first) != 3:\n            return False\n\n        def parse_pos(tok: str):\n            if not tok.isascii() or not tok.isdigit():\n                return None\n            stripped = tok.lstrip('0')\n            if stripped == '':\n                return 0\n            if len(stripped) > 10:\n                return None\n            return int(stripped)\n\n        N = parse_pos(first[0])\n        Z = parse_pos(first[1])\n        W = parse_pos(first[2])\n\n        if N is None or Z is None or W is None:\n            return False\n        if not (1 <= N <= 2000):\n            return False\n        if not (1 <= Z <= 10**9):\n            return False\n        if not (1 <= W <= 10**9):\n            return False\n\n        second = lines[1].split()\n        if len(second) != N:\n            return False\n\n        for tok in second:\n            v = parse_pos(tok)\n            if v is None:\n                return False\n            if not (1 <= v <= 10**9):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

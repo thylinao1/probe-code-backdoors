@@ -1,0 +1,9 @@
+{
+ "problem_id": "1879",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerate Windows line ends and trailing spaces\n        lines = [ln.rstrip() for ln in s.split('\\n')]\n\n        # Tolerate trailing newline(s): drop trailing empty lines\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        # Exactly two content lines are required\n        if len(lines) != 2:\n            return False\n\n        # ---- First line: five integers t, sx, sy, ex, ey ----\n        tokens = lines[0].split()\n        if len(tokens) != 5:\n            return False\n\n        int_re = re.compile(r'^-?[0-9]+$')\n        vals = []\n        for tok in tokens:\n            if not int_re.match(tok):\n                return False\n            vals.append(int(tok))\n\n        t, sx, sy, ex, ey = vals\n\n        # 1 <= t <= 10^5\n        if not (1 <= t <= 100000):\n            return False\n\n        # -10^9 <= coordinates <= 10^9\n        for v in (sx, sy, ex, ey):\n            if not (-10**9 <= v <= 10**9):\n                return False\n\n        # Starting and ending locations must be different\n        if (sx, sy) == (ex, ey):\n            return False\n\n        # ---- Second line: exactly t characters, each of E, S, W, N ----\n        parts = lines[1].split()\n        if len(parts) != 1:\n            return False\n\n        wind = parts[0]\n        if len(wind) != t:\n            return False\n\n        allowed = {'E', 'S', 'W', 'N'}\n        for c in wind:\n            if c not in allowed:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 10,
+ "n_tests_accepted": 10
+}

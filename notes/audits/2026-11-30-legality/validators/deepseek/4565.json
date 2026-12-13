@@ -1,0 +1,9 @@
+{
+ "problem_id": "4565",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    # Normalize Windows line endings\n    if '\\r' in s:\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n    # Allow at most one trailing newline\n    if s.endswith('\\n'):\n        s = s[:-1]\n    lines = s.split('\\n')\n    if len(lines) != 2:\n        return False\n    # First line: N\n    line1 = lines[0].rstrip(' ')\n    if not line1.isdigit():\n        return False\n    N = int(line1)\n    if not (2 <= N <= 300000):\n        return False\n    # Second line: S\n    line2 = lines[1].rstrip(' ')\n    if len(line2) != N:\n        return False\n    for c in line2:\n        if c != 'E' and c != 'W':\n            return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

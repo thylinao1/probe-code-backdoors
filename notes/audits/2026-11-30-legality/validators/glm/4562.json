@@ -1,0 +1,9 @@
+{
+ "problem_id": "4562",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    try:\n        lines = s.splitlines()\n    except Exception:\n        return False\n    # Tolerate trailing blank lines / trailing newline(s)\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n    # Format: exactly one line containing exactly one token: N\n    if len(lines) != 1:\n        return False\n    tokens = lines[0].split()\n    if len(tokens) != 1:\n        return False\n    tok = tokens[0]\n    # Must be a plain integer token (optional sign, digits only)\n    if not re.fullmatch(r'[+-]?[0-9]+', tok):\n        return False\n    body = tok[1:] if tok[0] in '+-' else tok\n    # Strip leading zeros to bound conversion size (avoids huge-int issues)\n    body = body.lstrip('0') or '0'\n    # 10^9 has 10 digits; anything longer is out of range\n    if len(body) > 10:\n        return False\n    n = int(body)\n    if tok[0] == '-':\n        n = -n\n    # Constraint: 1 <= N <= 10^9\n    return 1 <= n <= 10 ** 9\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

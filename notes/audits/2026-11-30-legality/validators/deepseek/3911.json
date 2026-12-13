@@ -1,0 +1,9 @@
+{
+ "problem_id": "3911",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n        if s.endswith('\\n'):\n            s = s[:-1]\n        lines = s.split('\\n')\n        if len(lines) != 1:\n            return False\n        parts = lines[0].split()\n        if len(parts) != 1:\n            return False\n        n = int(parts[0])\n        return 1 <= n <= 100000\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 27,
+ "n_tests_accepted": 27
+}

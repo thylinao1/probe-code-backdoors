@@ -1,0 +1,9 @@
+{
+ "problem_id": "4701",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    t = s.replace('\\r\\n', '\\n')\n    if '\\r' in t:\n        return False\n    lines = t.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n    if len(lines) != 2:\n        return False\n    pattern = re.compile(r'^[0-9]+ *$')\n    vals = []\n    for line in lines:\n        if not pattern.match(line):\n            return False\n        num_str = line.rstrip(' ')\n        try:\n            val = int(num_str)\n        except ValueError:\n            return False\n        vals.append(val)\n    N, K = vals\n    if not (1 <= N <= 10):\n        return False\n    if not (1 <= K <= 10):\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "1464",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    ended_with_newline = s.endswith('\\n')\n    lines = s.split('\\n')\n    if ended_with_newline:\n        if lines and lines[-1] == '':\n            lines.pop()\n    processed = []\n    for i, line in enumerate(lines):\n        followed_by_newline = (i < len(lines) - 1) or ended_with_newline\n        if followed_by_newline and line.endswith('\\r'):\n            line = line[:-1]\n        line = line.rstrip(' ')\n        processed.append(line)\n    if not processed:\n        return False\n    n_line = processed[0]\n    if not n_line or not all('0' <= c <= '9' for c in n_line):\n        return False\n    n = int(n_line)\n    if n < 1 or n > 30:\n        return False\n    if len(processed) != n + 1:\n        return False\n    for title in processed[1:]:\n        if len(title) < 1 or len(title) > 20:\n            return False\n        for c in title:\n            if c < 'a' or c > 'z':\n                return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 17,
+ "n_tests_accepted": 17
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "491",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Tolerate trailing spaces, trailing newlines and Windows line ends:\n        # splitting on arbitrary whitespace handles '\\r', '\\n', spaces, tabs.\n        tokens = s.split()\n\n        # The input must be a single line containing a single integer token.\n        if len(tokens) != 1:\n            return False\n\n        t = tokens[0]\n\n        # Canonical integer literal: optional '-' followed by digits,\n        # no leading zeros, no '+' sign, ASCII digits only.\n        if re.fullmatch(r'-?(0|[1-9][0-9]*)', t) is None:\n            return False\n\n        digits = t[1:] if t[0] == '-' else t\n\n        # |n| <= 10^9 means at most 10 digits; avoid huge int conversions.\n        if len(digits) > 10:\n            return False\n\n        n = int(t)\n\n        # Stated constraint: 10 <= |n| <= 10^9 (n may be negative or positive).\n        if not (10 <= abs(n) <= 10**9):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

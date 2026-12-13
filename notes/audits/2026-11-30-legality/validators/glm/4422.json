@@ -1,0 +1,9 @@
+{
+ "problem_id": "4422",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        # Normalize line endings (Windows / old Mac), then split into lines\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        lines = text.split('\\n')\n\n        # Tolerate trailing whitespace-only lines / trailing newline\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Format: exactly two lines\n        if len(lines) != 2:\n            return False\n\n        # First line: \"N K\" - exactly two integer tokens\n        tokens = lines[0].split()\n        if len(tokens) != 2:\n            return False\n        if not re.fullmatch(r'[0-9]+', tokens[0]):\n            return False\n        if not re.fullmatch(r'[0-9]+', tokens[1]):\n            return False\n        n = int(tokens[0])\n        k = int(tokens[1])\n\n        # Constraints on N and K\n        if not (1 <= n <= 50):\n            return False\n        if not (1 <= k <= n):\n            return False\n\n        # Second line: S - exactly one token\n        s_tokens = lines[1].split()\n        if len(s_tokens) != 1:\n            return False\n        string_s = s_tokens[0]\n\n        # S must have length exactly N and consist only of A, B, C\n        if len(string_s) != n:\n            return False\n        for ch in string_s:\n            if ch not in ('A', 'B', 'C'):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 7,
+ "n_tests_accepted": 7
+}

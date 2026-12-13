@@ -1,0 +1,9 @@
+{
+ "problem_id": "176",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_TOKEN = re.compile(r'[+-]?[0-9]+')\n_LIMIT = 10 ** 18\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Tolerate trailing spaces, trailing newlines and Windows line ends.\n        text = s.rstrip()\n\n        # The input must consist of exactly one line.\n        lines = text.split('\\n')\n        if len(lines) != 1:\n            return False\n\n        # That line must contain exactly three tokens.\n        tokens = lines[0].split()\n        if len(tokens) != 3:\n            return False\n\n        # Each token must be a plain (optionally signed) decimal integer.\n        for t in tokens:\n            if _INT_TOKEN.fullmatch(t) is None:\n                return False\n\n        k = int(tokens[0])\n        a = int(tokens[1])\n        b = int(tokens[2])\n    except Exception:\n        return False\n\n    # Constraints: 1 <= k <= 10^18 ; -10^18 <= a <= b <= 10^18\n    if not (1 <= k <= _LIMIT):\n        return False\n    if not (-_LIMIT <= a <= b <= _LIMIT):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

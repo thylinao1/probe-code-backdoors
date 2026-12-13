@@ -1,0 +1,9 @@
+{
+ "problem_id": "2380",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        lines = s.splitlines()\n        if not lines:\n            return False\n\n        first = lines[0].split()\n        if len(first) != 2:\n            return False\n        if not (first[0].isascii() and first[0].isdigit() and first[1].isascii() and first[1].isdigit()):\n            return False\n        N = int(first[0])\n        M = int(first[1])\n        if not (1 <= N <= 100000 and 1 <= M <= 100000):\n            return False\n\n        if len(lines) != 2 + M:\n            return False\n\n        second = lines[1].split()\n        if len(second) != N:\n            return False\n        for tok in second:\n            if not (tok.isascii() and tok.isdigit()):\n                return False\n            a = int(tok)\n            if not (1 <= a <= 10**9):\n                return False\n\n        for i in range(M):\n            toks = lines[2 + i].split()\n            if len(toks) != 2:\n                return False\n            b_tok, c_tok = toks\n            if not (b_tok.isascii() and b_tok.isdigit() and c_tok.isascii() and c_tok.isdigit()):\n                return False\n            B = int(b_tok)\n            C = int(c_tok)\n            if not (1 <= B <= N):\n                return False\n            if not (1 <= C <= 10**9):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

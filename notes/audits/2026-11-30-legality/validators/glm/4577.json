@@ -1,0 +1,9 @@
+{
+ "problem_id": "4577",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'^[+-]?[0-9]+$')\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Check whether `s` is a legal input for the problem:\n    a single line \"A B C\" with three integers, each in [-100, 100].\n    Tolerates trailing spaces, trailing newlines and Windows line ends.\n    \"\"\"\n    if not isinstance(s, str):\n        return False\n\n    # Split into lines, handling \\n, \\r\\n and \\r line ends.\n    lines = s.splitlines()\n\n    # Tolerate trailing whitespace-only lines (trailing newline / spaces).\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n\n    # The format is exactly one line containing three tokens.\n    if len(lines) != 1:\n        return False\n\n    tokens = lines[0].split()\n    if len(tokens) != 3:\n        return False\n\n    values = []\n    for t in tokens:\n        # Must be a plain (optionally signed) decimal integer.\n        if not _INT_RE.match(t):\n            return False\n        # Any integer within [-100, 100] has at most 3 digits;\n        # longer tokens are out of range anyway (also avoids huge-int parsing).\n        if len(t.lstrip('+-')) > 4:\n            return False\n        try:\n            v = int(t)\n        except ValueError:\n            return False\n        values.append(v)\n\n    a, b, c = values\n\n    # Constraint: -100 <= A, B, C <= 100\n    if not (-100 <= a <= 100):\n        return False\n    if not (-100 <= b <= 100):\n        return False\n    if not (-100 <= c <= 100):\n        return False\n\n    # No further guarantees are stated (whether A <= C <= B holds is the\n    # question to answer, not a validity requirement), so the input is legal.\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

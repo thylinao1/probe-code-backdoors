@@ -1,0 +1,9 @@
+{
+ "problem_id": "4568",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows / old-Mac line endings to '\\n'\n    text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    # Tolerate trailing spaces and trailing newline(s)\n    text = text.rstrip()\n    if not text:\n        return False\n\n    lines = text.split('\\n')\n\n    # Format: exactly two lines -> \"N\" then \"S\"\n    if len(lines) != 2:\n        return False\n\n    # ---- Line 1: a single token, the integer N ----\n    t1 = lines[0].split()\n    if len(t1) != 1:\n        return False\n    tok = t1[0]\n    if not tok or not all('0' <= c <= '9' for c in tok):\n        return False\n    try:\n        n = int(tok)\n    except Exception:\n        return False\n\n    # Constraint: 2 <= N <= 100\n    if not (2 <= n <= 100):\n        return False\n\n    # ---- Line 2: a single token, the string S ----\n    t2 = lines[1].split()\n    if len(t2) != 1:\n        return False\n    st = t2[0]\n\n    # Constraint: |S| = N\n    if len(st) != n:\n        return False\n\n    # Constraint: S consists of lowercase English letters\n    if not all('a' <= c <= 'z' for c in st):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

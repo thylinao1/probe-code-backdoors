@@ -1,0 +1,9 @@
+{
+ "problem_id": "2350",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        lines = s.split('\\n')\n\n        # Tolerate trailing whitespace: drop trailing blank lines\n        # (this also handles the final newline and stray '\\r' via strip)\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n        if not lines:\n            return False\n\n        def is_nonneg_int(tok: str) -> bool:\n            # strictly ASCII digits, no signs, no underscores, non-empty\n            return tok.isascii() and tok.isdigit()\n\n        # ---- First line: single integer t ----\n        first = lines[0].split()\n        if len(first) != 1 or not is_nonneg_int(first[0]):\n            return False\n        t = int(first[0])\n        if not (1 <= t <= 57179):\n            return False\n\n        # ---- Exactly t test-case lines must follow ----\n        if len(lines) != t + 1:\n            return False\n\n        LIMIT = 10 ** 9\n        for i in range(1, t + 1):\n            parts = lines[i].split()\n            if len(parts) != 4:\n                return False\n            vals = []\n            for tok in parts:\n                if not is_nonneg_int(tok):\n                    return False\n                # more than 10 digits can never be <= 10^9; also keeps int() cheap/safe\n                if len(tok) > 10:\n                    return False\n                vals.append(int(tok))\n            x1, y1, x2, y2 = vals\n            if not (1 <= x1 <= x2 <= LIMIT):\n                return False\n            if not (1 <= y1 <= y2 <= LIMIT):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

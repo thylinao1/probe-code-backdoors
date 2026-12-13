@@ -1,0 +1,9 @@
+{
+ "problem_id": "4680",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    lines = s.splitlines()\n    if len(lines) != 1:\n        return False\n    tokens = lines[0].split()\n    if len(tokens) != 3:\n        return False\n    for token in tokens:\n        if not all('0' <= c <= '9' for c in token):\n            return False\n        val = int(token)\n        if val < 1 or val > 10:\n            return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

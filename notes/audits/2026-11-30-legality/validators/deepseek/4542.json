@@ -1,0 +1,9 @@
+{
+ "problem_id": "4542",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    # Normalize Windows line endings\n    if '\\r' in s:\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n    # Allow at most one trailing newline\n    if s.endswith('\\n'):\n        s = s[:-1]\n    # No other newlines allowed\n    if '\\n' in s:\n        return False\n    # Allow trailing spaces\n    s = s.rstrip(' ')\n    # Check length and characters\n    if len(s) < 1 or len(s) > 100000:\n        return False\n    for c in s:\n        if c != 'B' and c != 'W':\n            return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

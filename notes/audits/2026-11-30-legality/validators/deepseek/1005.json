@@ -1,0 +1,9 @@
+{
+ "problem_id": "1005",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        lines = s.split('\\n')\n        if lines and lines[-1] == '':\n            lines.pop()\n\n        def parse_int_line(line, count):\n            parts = line.split()\n            if len(parts) != count:\n                return None\n            vals = []\n            for p in parts:\n                if not p.isdigit() or not p.isascii():\n                    return None\n                vals.append(int(p))\n            return vals\n\n        if not lines:\n            return False\n\n        first = parse_int_line(lines[0], 1)\n        if first is None:\n            return False\n        t = first[0]\n        if not (1 <= t <= 100):\n            return False\n\n        idx = 1\n        sum_n = 0\n\n        for _ in range(t):\n            if idx >= len(lines):\n                return False\n            header = parse_int_line(lines[idx], 3)\n            if header is None:\n                return False\n            n, k, d = header\n            if not (1 <= n <= 100):\n                return False\n            if not (1 <= k <= 100):\n                return False\n            if not (1 <= d <= n):\n                return False\n            sum_n += n\n            if sum_n > 100:\n                return False\n            idx += 1\n\n            if idx >= len(lines):\n                return False\n            arr = parse_int_line(lines[idx], n)\n            if arr is None:\n                return False\n            for a in arr:\n                if not (1 <= a <= k):\n                    return False\n            idx += 1\n\n        if idx != len(lines):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 26,
+ "n_tests_accepted": 26
+}

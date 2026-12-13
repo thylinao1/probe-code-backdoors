@@ -1,0 +1,9 @@
+{
+ "problem_id": "17",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    pattern = r'([0-9]+)[ \\t]+([0-9]+)[ \\t]+([0-9]+)[ \\t]*(?:\\r?\\n)?'\n    m = re.fullmatch(pattern, s)\n    if not m:\n        return False\n    try:\n        n = int(m.group(1))\n        k = int(m.group(2))\n        t = int(m.group(3))\n    except ValueError:\n        return False\n    if not (1 <= n <= 10**9):\n        return False\n    if not (1 <= k <= n):\n        return False\n    if not (1 <= t < n + k):\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

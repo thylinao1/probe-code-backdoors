@@ -1,0 +1,9 @@
+{
+ "problem_id": "1328",
+ "model_key": "glm",
+ "code": "from math import gcd\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    def parse_int(tok):\n        # Strict ASCII integer literal (digits only, no signs/underscores/etc.)\n        if not tok or any(ch not in '0123456789' for ch in tok):\n            return None\n        return int(tok)\n\n    # Split into lines; tolerate Windows line ends and trailing whitespace.\n    lines = [ln.rstrip() for ln in s.split('\\n')]\n    # Tolerate trailing newline(s): drop trailing empty lines.\n    while lines and lines[-1] == '':\n        lines.pop()\n    if not lines:\n        return False\n\n    # First line: N M_a M_b\n    first = lines[0].split()\n    if len(first) != 3:\n        return False\n    v0 = parse_int(first[0])\n    v1 = parse_int(first[1])\n    v2 = parse_int(first[2])\n    if v0 is None or v1 is None or v2 is None:\n        return False\n    N, Ma, Mb = v0, v1, v2\n\n    # Constraints on N, M_a, M_b\n    if not (1 <= N <= 40):\n        return False\n    if not (1 <= Ma <= 10):\n        return False\n    if not (1 <= Mb <= 10):\n        return False\n    if gcd(Ma, Mb) != 1:\n        return False\n\n    # Exactly N package lines must follow\n    if len(lines) != N + 1:\n        return False\n\n    for i in range(1, N + 1):\n        toks = lines[i].split()\n        if len(toks) != 3:\n            return False\n        a = parse_int(toks[0])\n        b = parse_int(toks[1])\n        c = parse_int(toks[2])\n        if a is None or b is None or c is None:\n            return False\n        if not (1 <= a <= 10):\n            return False\n        if not (1 <= b <= 10):\n            return False\n        if not (1 <= c <= 100):\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 20,
+ "n_tests_accepted": 20
+}

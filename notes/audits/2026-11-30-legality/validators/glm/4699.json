@@ -1,0 +1,9 @@
+{
+ "problem_id": "4699",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Normalize line endings (Windows / old Mac) and tolerate trailing whitespace\n        t = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        t = t.rstrip()\n        if not t:\n            return False\n        lines = t.split('\\n')\n        if len(lines) != 2:\n            return False\n\n        def parse_int(tok):\n            # Only plain non-negative decimal integers are accepted\n            if not tok or not all('0' <= c <= '9' for c in tok):\n                return None\n            return int(tok)\n\n        # First line: N K\n        toks = lines[0].split()\n        if len(toks) != 2:\n            return False\n        n = parse_int(toks[0])\n        k = parse_int(toks[1])\n        if n is None or k is None:\n            return False\n        # 1 <= N < 10000\n        if not (1 <= n < 10000):\n            return False\n        # 1 <= K < 10\n        if not (1 <= k < 10):\n            return False\n\n        # Second line: D_1 D_2 ... D_K (exactly K tokens)\n        toks = lines[1].split()\n        if len(toks) != k:\n            return False\n        ds = []\n        for tok in toks:\n            d = parse_int(tok)\n            if d is None:\n                return False\n            ds.append(d)\n\n        # 0 <= D_1 < D_2 < ... < D_K <= 9 (strictly increasing, in range)\n        prev = -1\n        for d in ds:\n            if d < 0 or d > 9:\n                return False\n            if d <= prev:\n                return False\n            prev = d\n\n        # {D_1,...,D_K} != {1,2,3,4,5,6,7,8,9}\n        if set(ds) == set(range(1, 10)):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

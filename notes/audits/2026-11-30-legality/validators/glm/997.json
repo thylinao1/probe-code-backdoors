@@ -1,0 +1,9 @@
+{
+ "problem_id": "997",
+ "model_key": "glm",
+ "code": "import re\n\n_ALLOWED = re.compile(r'[.,;0-9A-Za-z]+')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # The input must be a single line (plus tolerated trailing whitespace).\n        nl = s.find('\\n')\n        if nl == -1:\n            line = s\n            rest = ''\n        else:\n            line = s[:nl]\n            rest = s[nl + 1:]\n\n        # Tolerate trailing spaces and Windows line ends ('\\r') on the line.\n        line = line.rstrip(' \\r')\n\n        # Everything after the first line must be pure whitespace\n        # (a trailing newline / blank lines are tolerated; any content is not).\n        if rest.strip(' \\t\\r\\n') != '':\n            return False\n\n        # Constraint: 1 <= |s| <= 10^5\n        n = len(line)\n        if n < 1 or n > 100000:\n            return False\n\n        # Charset: '.', ',', ';', digits, lowercase and uppercase latin letters.\n        if _ALLOWED.fullmatch(line) is None:\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 26,
+ "n_tests_accepted": 26
+}

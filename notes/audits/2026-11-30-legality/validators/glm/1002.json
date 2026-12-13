@@ -1,0 +1,9 @@
+{
+ "problem_id": "1002",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows / old-Mac line ends, tolerate trailing whitespace\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        text = text.rstrip()\n        if not text:\n            return False\n\n        lines = text.split('\\n')\n        if len(lines) != 2:\n            return False\n\n        def parse_int(tok):\n            # Strict ASCII non-negative integer literal\n            if not tok or any(c not in '0123456789' for c in tok):\n                return None\n            return int(tok)\n\n        # ---- First line: n d ----\n        toks1 = lines[0].split()\n        if len(toks1) != 2:\n            return False\n        n = parse_int(toks1[0])\n        d = parse_int(toks1[1])\n        if n is None or d is None:\n            return False\n        if not (1 <= n <= 100):\n            return False\n        if not (1 <= d <= 10000):\n            return False\n\n        # ---- Second line: n integers t_i ----\n        toks2 = lines[1].split()\n        if len(toks2) != n:\n            return False\n        for tok in toks2:\n            t = parse_int(tok)\n            if t is None:\n                return False\n            if not (1 <= t <= 100):\n                return False\n\n        # No further guarantees in the statement (infeasible cases are valid\n        # inputs; the answer is then -1).\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 26,
+ "n_tests_accepted": 26
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "999",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n\n    L = len(lines)\n    idx = 0\n\n    def parse_int(tok, max_val):\n        if not tok:\n            return None\n        for c in tok:\n            if c < '0' or c > '9':\n                return None\n        stripped = tok.lstrip('0')\n        if stripped == '':\n            val = 0\n        else:\n            if len(stripped) > 10:\n                return None\n            val = int(stripped)\n        if val < 1 or val > max_val:\n            return None\n        return val\n\n    def next_tokens(count):\n        nonlocal idx\n        if idx >= L:\n            return None\n        parts = lines[idx].split()\n        if len(parts) != count:\n            return None\n        idx += 1\n        return parts\n\n    parts = next_tokens(1)\n    if parts is None:\n        return False\n    n = parse_int(parts[0], 200000)\n    if n is None:\n        return False\n\n    for _ in range(n):\n        parts = next_tokens(2)\n        if parts is None:\n            return False\n        l = parse_int(parts[0], 10**9)\n        r = parse_int(parts[1], 10**9)\n        if l is None or r is None or l > r:\n            return False\n\n    parts = next_tokens(1)\n    if parts is None:\n        return False\n    m = parse_int(parts[0], 200000)\n    if m is None:\n        return False\n\n    for _ in range(m):\n        parts = next_tokens(2)\n        if parts is None:\n            return False\n        l = parse_int(parts[0], 10**9)\n        r = parse_int(parts[1], 10**9)\n        if l is None or r is None or l > r:\n            return False\n\n    if idx != L:\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 26,
+ "n_tests_accepted": 26
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "1578",
+ "model_key": "deepseek",
+ "code": "import re\n\n_pattern = re.compile(r'^([0-9]+)[ \\t]*(?:\\r?\\n)?$')\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    m = _pattern.match(s)\n    if not m:\n        return False\n    digits = m.group(1)\n    stripped = digits.lstrip('0')\n    if stripped == '':\n        stripped = '0'\n    if stripped == '0':\n        return False\n    if len(stripped) > 10:\n        return False\n    if len(stripped) < 10:\n        return True\n    return stripped <= '1000000000'\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 15,
+ "n_tests_accepted": 15
+}

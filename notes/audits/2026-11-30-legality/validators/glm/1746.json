@@ -1,0 +1,9 @@
+{
+ "problem_id": "1746",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line ends and stray carriage returns\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    lines = s.split('\\n')\n\n    # Tolerate trailing newline / trailing blank lines\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n\n    if not lines:\n        return False\n\n    # First line: exactly one integer n\n    first_tokens = lines[0].split()\n    if len(first_tokens) != 1:\n        return False\n    try:\n        n = int(first_tokens[0])\n    except ValueError:\n        return False\n    if n < 3 or n > 1000:\n        return False\n\n    # Must be exactly n lines total: 1 for n, and n-1 for parents\n    if len(lines) != n:\n        return False\n\n    # Parse the n-1 parent lines\n    # p_i is the parent of vertex i+1, with 1 <= p_i <= i, for i = 1..n-1\n    child_count = [0] * (n + 1)\n    for i in range(1, n):\n        toks = lines[i].split()\n        if len(toks) != 1:\n            return False\n        try:\n            p = int(toks[0])\n        except ValueError:\n            return False\n        if p < 1 or p > i:\n            return False\n        child_count[p] += 1\n\n    # Guarantee: the root (vertex 1) has at least 2 children\n    if child_count[1] < 2:\n        return False\n\n    # Note: since 1 <= p_i <= i for every i, every vertex attaches to a\n    # smaller-indexed vertex, so the structure is automatically a tree\n    # connected to the root. Whether it is a \"spruce\" is the question the\n    # program must answer, not a validity constraint on the input.\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 12,
+ "n_tests_accepted": 12
+}

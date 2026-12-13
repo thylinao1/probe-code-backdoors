@@ -1,0 +1,9 @@
+{
+ "problem_id": "4677",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Split into lines, tolerating Windows line endings and trailing newlines\n        lines = s.split('\\n')\n\n        # Remove trailing blank lines (tolerated trailing newline(s))\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # The format is exactly one line containing the string s\n        if len(lines) != 1:\n            return False\n\n        # Tolerate trailing (and surrounding) whitespace on the line\n        token = lines[0].strip()\n\n        # Constraint: 1 <= |s| <= 10\n        if not (1 <= len(token) <= 10):\n            return False\n\n        # Constraint: s consists only of the letters '0', '1' and 'B'\n        for c in token:\n            if c not in '01B':\n                return False\n\n        # Constraint/guarantee: the correct answer (final displayed string)\n        # is not an empty string -> simulate the keystrokes\n        editor = []\n        for c in token:\n            if c == 'B':\n                if editor:\n                    editor.pop()\n            else:\n                editor.append(c)\n\n        return len(editor) > 0\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

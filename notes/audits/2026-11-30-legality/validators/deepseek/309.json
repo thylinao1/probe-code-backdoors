@@ -1,0 +1,9 @@
+{
+ "problem_id": "309",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    if s.endswith('\\n'):\n        s = s[:-1]\n        if s.endswith('\\r'):\n            s = s[:-1]\n    else:\n        if '\\n' in s or '\\r' in s:\n            return False\n    if '\\n' in s or '\\r' in s:\n        return False\n    s = s.rstrip(' ')\n    if not s:\n        return False\n    if s[0] == ' ':\n        return False\n    for c in s:\n        if c != ' ' and not ('0' <= c <= '9'):\n            return False\n    idx = s.find(' ')\n    if idx == -1:\n        return False\n    l_str = s[:idx]\n    rest = s[idx+1:]\n    rest = rest.lstrip(' ')\n    if not rest:\n        return False\n    if ' ' in rest:\n        return False\n    r_str = rest\n    def parse_val(tok):\n        stripped = tok.lstrip('0')\n        if stripped == '':\n            stripped = '0'\n        if len(stripped) > 19:\n            return None\n        if len(stripped) == 19:\n            if stripped > \"1000000000000000000\":\n                return None\n        return int(stripped)\n    l = parse_val(l_str)\n    r = parse_val(r_str)\n    if l is None or r is None:\n        return False\n    if not (1 <= l <= r <= 10**18):\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

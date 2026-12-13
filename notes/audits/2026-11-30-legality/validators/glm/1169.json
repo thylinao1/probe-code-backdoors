@@ -1,0 +1,9 @@
+{
+ "problem_id": "1169",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line ends (and stray carriage returns)\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    # Tolerate trailing spaces / trailing newlines\n    s = s.rstrip()\n    if not s:\n        return False\n\n    # The input must consist of exactly one line\n    lines = s.split('\\n')\n    if len(lines) != 1:\n        return False\n\n    tokens = lines[0].split()\n    if len(tokens) != 2:\n        return False\n\n    # Tokens must be plain non-negative decimal integers (no signs, no odd chars)\n    for t in tokens:\n        if not t:\n            return False\n        for c in t:\n            if c < '0' or c > '9':\n                return False\n\n    try:\n        n = int(tokens[0])\n        m = int(tokens[1])\n    except ValueError:\n        return False\n\n    # Constraints: 1 <= n <= 10^5, 0 <= m <= n(n-1)/2\n    if not (1 <= n <= 100000):\n        return False\n    if not (0 <= m <= n * (n - 1) // 2):\n        return False\n\n    # The guarantee \"a simple graph with n vertices and m edges exists\"\n    # is exactly equivalent to 0 <= m <= n(n-1)/2 for n >= 1, already checked.\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 23,
+ "n_tests_accepted": 23
+}

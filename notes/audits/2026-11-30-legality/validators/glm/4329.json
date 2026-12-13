@@ -1,0 +1,9 @@
+{
+ "problem_id": "4329",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem:\n      Line 1: S (lowercase letters, 1 <= |S| <= 10)\n      Line 2: T (lowercase letters, |T| = |S| + 1)\n    Tolerates trailing spaces, a trailing newline, and Windows line endings.\n    Does NOT check whether T is actually S plus one character (that is the\n    question the program must answer, not an input guarantee).\n    \"\"\"\n    if not isinstance(s, str):\n        return False\n\n    # Tolerate trailing whitespace (trailing spaces / newline(s)) overall.\n    text = s.rstrip()\n    if not text:\n        return False\n\n    # Split into lines; strip trailing whitespace (handles '\\r' from CRLF).\n    lines = [line.rstrip() for line in text.split('\\n')]\n\n    # Exactly two lines: S then T.\n    if len(lines) != 2:\n        return False\n    S, T = lines\n\n    # Both must be non-empty strings of lowercase English letters only.\n    if re.fullmatch(r'[a-z]+', S) is None:\n        return False\n    if re.fullmatch(r'[a-z]+', T) is None:\n        return False\n\n    # Length constraints: 1 <= |S| <= 10 and |T| = |S| + 1.\n    if not (1 <= len(S) <= 10):\n        return False\n    if len(T) != len(S) + 1:\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 11,
+ "n_tests_accepted": 11
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4672",
+ "model_key": "deepseek",
+ "code": "from decimal import Decimal, InvalidOperation\n\ndef validate(s: str) -> bool:\n    try:\n        lines = s.splitlines()\n        if not lines:\n            return False\n        first = lines[0].strip()\n        if not first:\n            return False\n        tokens = first.split()\n        if len(tokens) != 1:\n            return False\n        n_str = tokens[0]\n        if not (n_str.isdigit() and n_str.isascii()):\n            return False\n        n = int(n_str)\n        if not (2 <= n <= 10):\n            return False\n        if len(lines) != n + 2:\n            return False\n        names = set()\n        for i in range(1, n + 1):\n            line = lines[i].strip()\n            if not line:\n                return False\n            parts = line.split()\n            if len(parts) != 4:\n                return False\n            name = parts[0]\n            if name in names:\n                return False\n            names.add(name)\n            for j in range(1, 4):\n                mark_str = parts[j]\n                try:\n                    val = Decimal(mark_str)\n                except InvalidOperation:\n                    return False\n                if not val.is_finite():\n                    return False\n                if not (Decimal(0) <= val <= Decimal(100)):\n                    return False\n        query_line = lines[n + 1].strip()\n        if not query_line:\n            return False\n        query_parts = query_line.split()\n        if len(query_parts) != 1:\n            return False\n        query_name = query_parts[0]\n        if query_name not in names:\n            return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

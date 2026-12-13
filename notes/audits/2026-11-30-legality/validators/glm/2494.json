@@ -1,0 +1,9 @@
+{
+ "problem_id": "2494",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        tokens = s.split()\n    except Exception:\n        return False\n\n    # The input must consist of exactly one token: the integer K.\n    if len(tokens) != 1:\n        return False\n\n    t = tokens[0]\n\n    # Must be a plain non-negative decimal integer (no sign, no other chars).\n    if not t or any(c not in '0123456789' for c in t):\n        return False\n\n    # Quick length guard: any number with more than 6 digits exceeds 10^5,\n    # and this avoids converting absurdly long digit strings.\n    if len(t) > 6:\n        return False\n\n    k = int(t)\n\n    # Constraint: 2 <= K <= 10^5\n    return 2 <= k <= 100000\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

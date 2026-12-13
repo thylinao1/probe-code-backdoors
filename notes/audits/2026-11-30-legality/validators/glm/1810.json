@@ -1,0 +1,9 @@
+{
+ "problem_id": "1810",
+ "model_key": "glm",
+ "code": "import re\n\n\ndef validate(s: str) -> bool:\n    try:\n        if s is None:\n            return False\n\n        # Tolerate trailing spaces, trailing newlines, Windows line endings,\n        # and stray whitespace around the single token.\n        stripped = s.strip()\n        if not stripped:\n            return False\n\n        tokens = stripped.split()\n        # The only line of the input must contain exactly one integer.\n        if len(tokens) != 1:\n            return False\n\n        token = tokens[0]\n\n        # Must be a plain non-negative integer written in decimal digits\n        # (no signs, no underscores, no other characters).\n        if re.fullmatch(r'[0-9]+', token) is None:\n            return False\n\n        # Any number with more than 19 digits exceeds 10^18; avoid huge\n        # int conversions for pathological inputs.\n        if len(token) > 19:\n            return False\n\n        n = int(token)\n\n        # Constraint from the statement: 1 <= n <= 10^18.\n        if not (1 <= n <= 10**18):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 11,
+ "n_tests_accepted": 11
+}

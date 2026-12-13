@@ -1,0 +1,9 @@
+{
+ "problem_id": "4515",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerating Windows line ends and other line breaks\n        lines = s.splitlines()\n\n        # Tolerate trailing whitespace / trailing newlines: drop trailing empty lines\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        if not lines:\n            return False\n\n        # First line: exactly one token, a non-negative integer written in plain digits\n        first_tokens = lines[0].split()\n        if len(first_tokens) != 1:\n            return False\n        if not re.fullmatch(r'[0-9]+', first_tokens[0]):\n            return False\n        t = int(first_tokens[0])\n        if not (1 <= t <= 10**4):\n            return False\n\n        # There must be exactly t more lines (no extra content, none missing)\n        if len(lines) != t + 1:\n            return False\n\n        num_pat = re.compile(r'[0-9]+')\n        LIMIT = 10**8\n\n        for i in range(1, t + 1):\n            toks = lines[i].split()\n            if len(toks) != 4:\n                return False\n            for tok in toks:\n                # Strict integer format: ASCII digits only (rejects '+', '-', '_', etc.)\n                if not num_pat.fullmatch(tok):\n                    return False\n                v = int(tok)\n                if v < 1 or v > LIMIT:\n                    return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

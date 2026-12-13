@@ -1,0 +1,9 @@
+{
+ "problem_id": "4277",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[+-]?[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem:\n      Format: a single line \"N A B\".\n      Constraints: 1 <= N <= 20, 1 <= A <= 50, 1 <= B <= 50, all integers.\n    Tolerates trailing spaces, trailing newline(s) and Windows line ends.\n    Never raises; returns False for anything not matching the format/constraints.\n    \"\"\"\n    if not isinstance(s, str):\n        return False\n\n    # Normalize line endings (Windows CRLF, stray CR) to '\\n'\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    lines = s.split('\\n')\n\n    # Tolerate trailing spaces/tabs on each line\n    lines = [ln.rstrip(' \\t\\x0b\\x0c') for ln in lines]\n\n    # Drop trailing empty lines (caused by trailing newline / trailing blank lines)\n    while lines and lines[-1] == '':\n        lines.pop()\n\n    # The format is exactly one line\n    if len(lines) != 1:\n        return False\n\n    tokens = lines[0].split()\n    if len(tokens) != 3:\n        return False\n\n    vals = []\n    for t in tokens:\n        # Strict integer token: optional sign followed by ASCII digits only\n        if not _INT_RE.fullmatch(t):\n            return False\n        vals.append(int(t))\n\n    n, a, b = vals\n\n    if not (1 <= n <= 20):\n        return False\n    if not (1 <= a <= 50):\n        return False\n    if not (1 <= b <= 50):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 13,
+ "n_tests_accepted": 13
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4723",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem:\n      Line 1: S' (1..50 chars, lowercase letters and '?')\n      Line 2: T  (1..50 chars, lowercase letters)\n    No other guarantees are stated (an answer need not exist; |T| may exceed |S'|),\n    so no extra relational checks are imposed.\n    \"\"\"\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize line endings (Windows CRLF, old Mac CR) to '\\n'\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n        # Split into lines, tolerating trailing spaces/tabs on each line\n        lines = [ln.rstrip(' \\t') for ln in text.split('\\n')]\n\n        # Tolerate trailing newline(s): drop trailing empty lines\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        # Exactly two lines are required: S' then T\n        if len(lines) != 2:\n            return False\n\n        s_prime, t = lines\n\n        # Length constraints: 1 <= |S'| <= 50, 1 <= |T| <= 50\n        if not (1 <= len(s_prime) <= 50):\n            return False\n        if not (1 <= len(t) <= 50):\n            return False\n\n        # S' consists of lowercase English letters and '?'\n        if re.fullmatch(r'[a-z?]+', s_prime) is None:\n            return False\n\n        # T consists of lowercase English letters only\n        if re.fullmatch(r'[a-z]+', t) is None:\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "121",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    # Normalize Windows line endings\n    s = s.replace('\\r\\n', '\\n')\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n    if len(lines) != 4:\n        return False\n    board = []\n    for line in lines:\n        line = line.rstrip(' ')\n        if len(line) != 4:\n            return False\n        for ch in line:\n            if ch not in '.xo':\n                return False\n        board.append(line)\n    x_count = sum(row.count('x') for row in board)\n    o_count = sum(row.count('o') for row in board)\n    if x_count != o_count:\n        return False\n    if x_count + o_count == 16:\n        return False\n    dirs = [(0, 1), (1, 0), (1, 1), (1, -1)]\n    for r in range(4):\n        for c in range(4):\n            ch = board[r][c]\n            if ch == '.':\n                continue\n            for dr, dc in dirs:\n                r2, c2 = r + dr, c + dc\n                r3, c3 = r + 2 * dr, c + 2 * dc\n                if 0 <= r3 < 4 and 0 <= c3 < 4:\n                    if board[r2][c2] == ch and board[r3][c3] == ch:\n                        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

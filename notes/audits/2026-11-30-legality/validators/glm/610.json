@@ -1,0 +1,9 @@
+{
+ "problem_id": "610",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line endings and stray carriage returns\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    # Tolerate trailing spaces and trailing newline(s)\n    s = s.rstrip()\n    if not s:\n        return False\n\n    # The input must consist of exactly one line\n    lines = s.split('\\n')\n    if len(lines) != 1:\n        return False\n\n    # That line must contain exactly two tokens\n    tokens = lines[0].split()\n    if len(tokens) != 2:\n        return False\n\n    allowed_digits = set('0123456789')\n    for t in tokens:\n        # Must be a plain non-negative decimal integer (no signs, no other chars)\n        if not t or any(c not in allowed_digits for c in t):\n            return False\n        try:\n            v = int(t)\n        except ValueError:\n            return False\n        # Constraint: 1 <= n, m <= 10^5\n        if v < 1 or v > 100000:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

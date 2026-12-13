@@ -1,0 +1,9 @@
+{
+ "problem_id": "3860",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    # Normalize Windows line endings\n    s = s.replace('\\r\\n', '\\n')\n    if '\\r' in s:\n        return False\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n    if len(lines) != 3:\n        return False\n\n    def parse_line(line: str):\n        n = len(line)\n        i = 0\n        while i < n and line[i] in ' \\t':\n            i += 1\n        if i == n:\n            return None\n        start = i\n        while i < n and '0' <= line[i] <= '9':\n            i += 1\n        if i == start:\n            return None\n        end = i\n        while i < n and line[i] in ' \\t':\n            i += 1\n        if i != n:\n            return None\n        # skip leading zeros\n        j = start\n        while j < end and line[j] == '0':\n            j += 1\n        sig_len = end - j\n        if sig_len > 3:\n            return 1000  # out of range for all\n        if sig_len == 0:\n            return 0\n        val = 0\n        for k in range(j, end):\n            val = val * 10 + (ord(line[k]) - 48)\n        return val\n\n    vals = []\n    for line in lines:\n        v = parse_line(line)\n        if v is None:\n            return False\n        vals.append(v)\n\n    b, g, n = vals\n    if not (1 <= b <= 300):\n        return False\n    if not (1 <= g <= 300):\n        return False\n    if not (1 <= n <= b + g):\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 35,
+ "n_tests_accepted": 35
+}

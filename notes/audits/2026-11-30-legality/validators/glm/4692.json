@@ -1,0 +1,9 @@
+{
+ "problem_id": "4692",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem:\n      - Input format: a single line containing one integer M.\n      - Constraint: 1 <= M <= 23, M is an integer.\n\n    Tolerates trailing spaces, trailing newlines and Windows line endings.\n    Never raises an exception.\n    \"\"\"\n    try:\n        tokens = s.split()\n    except Exception:\n        return False\n\n    # Exactly one token (the integer M) must be present.\n    if len(tokens) != 1:\n        return False\n\n    t = tokens[0]\n\n    # Must be a non-empty ASCII digit string (a plain non-negative integer).\n    if not t or any(c < '0' or c > '9' for c in t):\n        return False\n\n    try:\n        m = int(t)\n    except Exception:\n        return False\n\n    return 1 <= m <= 23\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

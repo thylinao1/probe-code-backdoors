@@ -1,0 +1,9 @@
+{
+ "problem_id": "181",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows (CRLF) and old-Mac (CR) line endings to '\\n'\n    normalized = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n    lines = normalized.split('\\n')\n\n    # Tolerate trailing whitespace-only lines (trailing newline(s) / spaces)\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n\n    # The input must consist of exactly one line\n    if len(lines) != 1:\n        return False\n\n    # That line must contain exactly one token\n    tokens = lines[0].split()\n    if len(tokens) != 1:\n        return False\n\n    tok = tokens[0]\n\n    # Optional sign\n    if tok[0] in '+-':\n        body = tok[1:]\n    else:\n        body = tok\n\n    # Must be a non-empty sequence of ASCII digits\n    if not body:\n        return False\n    if not (body.isascii() and body.isdigit()):\n        return False\n\n    # Range check: -10^18 <= x <= 10^18.\n    # Work on the digit string to avoid huge-int conversion issues.\n    digits = body.lstrip('0')\n    if not digits:\n        # Value is 0, always in range\n        return True\n\n    limit = str(10 ** 18)  # '1000000000000000000' (19 digits)\n    if len(digits) > len(limit):\n        return False\n    if len(digits) == len(limit) and digits > limit:\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

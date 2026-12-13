@@ -1,0 +1,9 @@
+{
+ "problem_id": "2370",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    if s.endswith('\\n'):\n        s = s[:-1]\n    lines = s.split('\\n')\n    if len(lines) < 1:\n        return False\n    first = lines[0].strip()\n    if not first:\n        return False\n    tokens = first.split()\n    if len(tokens) != 1:\n        return False\n    n_token = tokens[0]\n    if not n_token.isascii() or not n_token.isdigit():\n        return False\n    n_str = n_token.lstrip('0')\n    if not n_str:\n        n_str = '0'\n    if len(n_str) > 3:\n        return False\n    n = int(n_str)\n    if n < 1 or n > 300:\n        return False\n    if len(lines) != n + 1:\n        return False\n    matrix = []\n    for i in range(1, n + 1):\n        line = lines[i].strip()\n        if not line:\n            return False\n        tokens = line.split()\n        if len(tokens) != n:\n            return False\n        row = []\n        for tok in tokens:\n            if not tok.isascii() or not tok.isdigit():\n                return False\n            val_str = tok.lstrip('0')\n            if not val_str:\n                val_str = '0'\n            if len(val_str) > 10:\n                return False\n            val = int(val_str)\n            row.append(val)\n        matrix.append(row)\n    for i in range(n):\n        for j in range(n):\n            val = matrix[i][j]\n            if i == j:\n                if val != 0:\n                    return False\n            else:\n                if val < 1 or val > 10**9:\n                    return False\n                if matrix[j][i] != val:\n                    return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

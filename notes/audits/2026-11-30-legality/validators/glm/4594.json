@@ -1,0 +1,9 @@
+{
+ "problem_id": "4594",
+ "model_key": "glm",
+ "code": "import re\n\n_DIGITS = re.compile(r'[0-9]+')\n\n\ndef _val(tok, lo, hi):\n    \"\"\"Return the integer value of tok if it is a plain decimal integer\n    literal whose value lies in [lo, hi]; otherwise return None.\"\"\"\n    if _DIGITS.fullmatch(tok) is None:\n        return None\n    t = tok.lstrip('0')\n    # A value with more digits than hi's representation is certainly > hi.\n    # This also avoids converting absurdly long digit strings.\n    if len(t) > len(str(hi)):\n        return None\n    try:\n        v = int(t) if t else 0\n    except Exception:\n        return None\n    return v if lo <= v <= hi else None\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Tolerate trailing spaces, trailing newline(s) and Windows line ends.\n    text = s.rstrip()\n    if not text:\n        return False\n\n    lines = text.split('\\n')\n\n    # First line: exactly one token, the integer N (1 <= N <= 100).\n    first = lines[0].split()\n    if len(first) != 1:\n        return False\n    n = _val(first[0], 1, 100)\n    if n is None:\n        return False\n\n    # Exactly N more lines must follow, each with exactly one token.\n    if len(lines) != n + 1:\n        return False\n\n    for line in lines[1:]:\n        toks = line.split()\n        if len(toks) != 1:\n            return False\n        # Each diameter must be an integer with 1 <= d_i <= 100.\n        if _val(toks[0], 1, 100) is None:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4708",
+ "model_key": "glm",
+ "code": "import re\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows / old-Mac line endings, tolerate trailing whitespace\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        text = text.rstrip()\n        if not text:\n            return False\n\n        lines = text.split('\\n')\n\n        # Format: exactly 4 lines, each with exactly one token\n        if len(lines) != 4:\n            return False\n\n        tokens = []\n        for line in lines:\n            parts = line.split()\n            if len(parts) != 1:\n                return False\n            tok = parts[0]\n            # Must be a plain non-negative integer (no signs, no underscores)\n            if not re.fullmatch(r'[0-9]+', tok):\n                return False\n            tokens.append(int(tok))\n\n        n, k, x, y = tokens\n\n        # Constraints: 1 <= N, K <= 10000\n        if not (1 <= n <= 10000):\n            return False\n        if not (1 <= k <= 10000):\n            return False\n\n        # Constraints: 1 <= Y < X <= 10000\n        if not (1 <= y < x <= 10000):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

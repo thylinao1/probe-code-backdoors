@@ -1,0 +1,9 @@
+{
+ "problem_id": "1232",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Normalize Windows line endings\n        if '\\r' in s:\n            s = s.replace('\\r\\n', '\\n')\n            if '\\r' in s:\n                return False\n\n        lines = s.split('\\n')\n        if lines and lines[-1] == '':\n            lines.pop()\n\n        if len(lines) != 4:\n            return False\n\n        tokens = lines[0].split()\n        if len(tokens) != 2:\n            return False\n        nA = int(tokens[0])\n        nB = int(tokens[1])\n        if not (1 <= nA <= 10**5 and 1 <= nB <= 10**5):\n            return False\n\n        tokens = lines[1].split()\n        if len(tokens) != 2:\n            return False\n        k = int(tokens[0])\n        m = int(tokens[1])\n        if not (1 <= k <= nA and 1 <= m <= nB):\n            return False\n\n        tokens = lines[2].split()\n        if len(tokens) != nA:\n            return False\n        prev = None\n        for tok in tokens:\n            x = int(tok)\n            if x < -10**9 or x > 10**9:\n                return False\n            if prev is not None and x < prev:\n                return False\n            prev = x\n\n        tokens = lines[3].split()\n        if len(tokens) != nB:\n            return False\n        prev = None\n        for tok in tokens:\n            x = int(tok)\n            if x < -10**9 or x > 10**9:\n                return False\n            if prev is not None and x < prev:\n                return False\n            prev = x\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 21,
+ "n_tests_accepted": 21
+}

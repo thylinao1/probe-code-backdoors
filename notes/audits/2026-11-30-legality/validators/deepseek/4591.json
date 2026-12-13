@@ -1,0 +1,9 @@
+{
+ "problem_id": "4591",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    # Normalize Windows line endings\n    s = s.replace('\\r\\n', '\\n')\n    # Reject any remaining carriage returns\n    if '\\r' in s:\n        return False\n    # Allow at most one trailing newline\n    if s.endswith('\\n'):\n        s = s[:-1]\n    # After removing one trailing newline, no newlines should remain\n    if '\\n' in s:\n        return False\n    # Allow trailing spaces\n    s = s.rstrip(' ')\n    if not s:\n        return False\n    # Reject leading spaces\n    if s[0] == ' ':\n        return False\n    # Split by spaces, allowing multiple spaces between tokens\n    tokens = [t for t in s.split(' ') if t != '']\n    if len(tokens) != 5:\n        return False\n    # Validate each token is a non-empty sequence of digits\n    for t in tokens:\n        if not t or not all('0' <= c <= '9' for c in t):\n            return False\n    try:\n        A, B, C, X, Y = map(int, tokens)\n    except ValueError:\n        return False\n    if not (1 <= A <= 5000):\n        return False\n    if not (1 <= B <= 5000):\n        return False\n    if not (1 <= C <= 5000):\n        return False\n    if not (1 <= X <= 100000):\n        return False\n    if not (1 <= Y <= 100000):\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

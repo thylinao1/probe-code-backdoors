@@ -1,0 +1,9 @@
+{
+ "problem_id": "347",
+ "model_key": "glm",
+ "code": "import re\n\n_DIGITS = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Split into lines, tolerating Windows line ends and trailing whitespace.\n    lines = s.split('\\n')\n    lines = [ln.rstrip() for ln in lines]\n\n    # Allow trailing newline(s): drop trailing empty lines.\n    while lines and lines[-1] == '':\n        lines.pop()\n\n    # Exactly three lines are required.\n    if len(lines) != 3:\n        return False\n\n    def parse_ints(line, count, hi):\n        tokens = line.split()\n        if len(tokens) != count:\n            return None\n        vals = []\n        for t in tokens:\n            # Must be a plain non-negative integer literal (digits only).\n            if not _DIGITS.fullmatch(t):\n                return None\n            core = t.lstrip('0') or '0'\n            # All allowed values are < 1000; guard against huge conversions.\n            if len(core) > 3:\n                return None\n            v = int(core)\n            if v > hi:\n                return None\n            vals.append(v)\n        return vals\n\n    # Line 1: five submission times m_i, 0 <= m_i <= 119.\n    if parse_ints(lines[0], 5, 119) is None:\n        return False\n\n    # Line 2: five wrong-submission counts w_i, 0 <= w_i <= 10.\n    if parse_ints(lines[1], 5, 10) is None:\n        return False\n\n    # Line 3: hacks h_s and h_u, 0 <= h_s, h_u <= 20.\n    if parse_ints(lines[2], 2, 20) is None:\n        return False\n\n    # The guarantee \"final score is an integer\" holds automatically for\n    # every input satisfying the above ranges (0.3*x and x*(250-m)/250 are\n    # integral for x in {500,1000,1500,2000,2500} and 0 <= m <= 119),\n    # so no extra check is needed.\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

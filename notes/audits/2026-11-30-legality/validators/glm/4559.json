@@ -1,0 +1,9 @@
+{
+ "problem_id": "4559",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line endings / stray carriage returns.\n    text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    # Tolerate trailing spaces and a trailing newline.\n    text = text.rstrip(' \\t\\n')\n    if not text:\n        return False\n\n    lines = text.split('\\n')\n\n    # Format is line based: line 1 -> N, line 2 -> A_1 ... A_N\n    if len(lines) != 2:\n        return False\n\n    # ---- First line: single integer N ----\n    toks1 = lines[0].split()\n    if len(toks1) != 1:\n        return False\n    if not _INT_RE.fullmatch(toks1[0]):\n        return False\n    n = int(toks1[0])\n    if n < 2 or n > 100000:  # 2 <= N <= 10^5\n        return False\n\n    # ---- Second line: exactly N integers ----\n    toks2 = lines[1].split()\n    if len(toks2) != n:\n        return False\n\n    limit = 10 ** 18  # 0 <= A_i <= 10^18\n    for t in toks2:\n        if not _INT_RE.fullmatch(t):\n            return False\n        if int(t) > limit:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

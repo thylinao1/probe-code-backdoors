@@ -1,0 +1,9 @@
+{
+ "problem_id": "190",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Tolerate trailing whitespace (trailing spaces / newlines / Windows line ends)\n    s = s.rstrip()\n    if not s:\n        return False\n\n    lines = s.split('\\n')\n    # Tolerate trailing spaces and carriage returns on each line\n    lines = [ln.rstrip(' \\t\\r') for ln in lines]\n    if not lines:\n        return False\n\n    # First line: exactly two integers n and m\n    header = lines[0].split()\n    if len(header) != 2:\n        return False\n\n    def to_int(tok):\n        if tok and all('0' <= c <= '9' for c in tok):\n            return int(tok)\n        return None\n\n    n = to_int(header[0])\n    m = to_int(header[1])\n    if n is None or m is None:\n        return False\n    if not (1 <= n <= 1000 and 1 <= m <= 1000):\n        return False\n\n    # Exactly n map lines must follow (nothing more, nothing less)\n    if len(lines) != n + 1:\n        return False\n\n    has_star = False\n    for i in range(1, n + 1):\n        row = lines[i]\n        # Each map line must have exactly m characters\n        if len(row) != m:\n            return False\n        # Every character must be '.' or '*' (any other char, including\n        # internal whitespace, makes it invalid)\n        if row.replace('.', '').replace('*', ''):\n            return False\n        if '*' in row:\n            has_star = True\n\n    # Guarantee: at least one star on the sky\n    return has_star\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

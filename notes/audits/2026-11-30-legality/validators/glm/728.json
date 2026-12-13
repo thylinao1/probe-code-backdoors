@@ -1,0 +1,9 @@
+{
+ "problem_id": "728",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Split into lines; tolerate Windows line endings and trailing whitespace.\n        lines = s.split('\\n')\n\n        # Tolerate trailing blank lines / trailing newline / trailing spaces.\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # The format consists of exactly two content lines.\n        if len(lines) != 2:\n            return False\n\n        def is_int_token(t):\n            # Strict non-negative integer literal: digits only (no signs, no unicode digits).\n            return len(t) > 0 and all('0' <= c <= '9' for c in t)\n\n        # ---- First line: a single integer n ----\n        t1 = lines[0].split()\n        if len(t1) != 1:\n            return False\n        if not is_int_token(t1[0]):\n            return False\n        n = int(t1[0])\n        # Constraint: 2 <= n <= 100\n        if n < 2 or n > 100:\n            return False\n\n        # ---- Second line: exactly n space-separated integers ----\n        t2 = lines[1].split()\n        if len(t2) != n:\n            return False\n        for t in t2:\n            if not is_int_token(t):\n                return False\n            a = int(t)\n            # Constraint: 1 <= a_i <= 1000\n            if a < 1 or a > 1000:\n                return False\n\n        # The problem guarantees an answer always exists (Limak can always bribe\n        # enough citizens), so no additional feasibility check is required.\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 35,
+ "n_tests_accepted": 35
+}

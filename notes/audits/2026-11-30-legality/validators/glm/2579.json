@@ -1,0 +1,9 @@
+{
+ "problem_id": "2579",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Tolerate leading/trailing whitespace, trailing newlines, Windows line ends\n        text = s.strip()\n        if not text:\n            return False\n\n        lines = text.splitlines()\n        # The format is a single line containing five integers\n        if len(lines) != 1:\n            return False\n\n        tokens = lines[0].split()\n        if len(tokens) != 5:\n            return False\n\n        vals = []\n        for t in tokens:\n            # Strict integer token: optional sign followed by ASCII digits only\n            body = t[1:] if t[0] in '+-' else t\n            if not body:\n                return False\n            for c in body:\n                if c not in '0123456789':\n                    return False\n            vals.append(int(t))\n\n        l, r, x, y, k = vals\n\n        # Constraints: 1 <= l <= r <= 10^7\n        if not (1 <= l <= r <= 10**7):\n            return False\n        # Constraints: 1 <= x <= y <= 10^7\n        if not (1 <= x <= y <= 10**7):\n            return False\n        # Constraints: 1 <= k <= 10^7\n        if not (1 <= k <= 10**7):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

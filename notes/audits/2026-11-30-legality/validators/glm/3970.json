@@ -1,0 +1,9 @@
+{
+ "problem_id": "3970",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    def is_uint(tok: str) -> bool:\n        # Non-empty ASCII digit string only (no signs, no unicode digits, no underscores)\n        return bool(tok) and all('0' <= c <= '9' for c in tok)\n\n    try:\n        # Split into lines; tolerate Windows line endings and trailing newline(s)/spaces\n        lines = s.split('\\n')\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n        if len(lines) != 2:\n            return False\n\n        # First line: exactly two integers n and k\n        head = lines[0].split()\n        if len(head) != 2:\n            return False\n        if not is_uint(head[0]) or not is_uint(head[1]):\n            return False\n        n = int(head[0])\n        k = int(head[1])\n        if not (1 <= n <= 100000):\n            return False\n        if not (1 <= k <= 1000000000):\n            return False\n\n        # Second line: exactly n integers\n        arr = lines[1].split()\n        if len(arr) != n:\n            return False\n\n        # Each a_i: positive integer in [1, 10^9], all distinct\n        seen = set()\n        for tok in arr:\n            if not is_uint(tok):\n                return False\n            v = int(tok)\n            if v < 1 or v > 1000000000:\n                return False\n            if v in seen:\n                return False\n            seen.add(v)\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 22,
+ "n_tests_accepted": 22
+}

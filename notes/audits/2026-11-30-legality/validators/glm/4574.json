@@ -1,0 +1,9 @@
+{
+ "problem_id": "4574",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize line endings: Windows CRLF and stray CR -> LF\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    lines = s.split('\\n')\n\n    # Tolerate trailing spaces / trailing newline(s): drop trailing blank lines\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n\n    # Format is exactly two lines: N, then the A values\n    if len(lines) != 2:\n        return False\n\n    # ---- Line 1: N ----\n    t1 = lines[0].split()\n    if len(t1) != 1:\n        return False\n    if not re.fullmatch(r'[0-9]+', t1[0]):\n        return False\n    n = int(t1[0])\n    if not (4 <= n <= 100000):\n        return False\n\n    # ---- Line 2: A_1 ... A_N ----\n    t2 = lines[1].split()\n    if len(t2) != n:\n        return False\n\n    for tok in t2:\n        if not re.fullmatch(r'[0-9]+', tok):\n            return False\n        a = int(tok)\n        if a < 1 or a > 1000000000:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

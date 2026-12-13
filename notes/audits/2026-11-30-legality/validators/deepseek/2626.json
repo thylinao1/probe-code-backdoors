@@ -1,0 +1,9 @@
+{
+ "problem_id": "2626",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    if s == \"\":\n        return False\n    s = s.replace('\\r\\n', '\\n')\n    if '\\r' in s:\n        return False\n    if s.endswith('\\n'):\n        s = s[:-1]\n    lines = s.split('\\n')\n    \n    def parse_int(line, min_val, max_val):\n        line = line.rstrip(' \\t')\n        if not line.isascii() or not line.isdigit():\n            return None\n        try:\n            val = int(line)\n        except ValueError:\n            return None\n        if val < min_val or val > max_val:\n            return None\n        return val\n    \n    if not lines:\n        return False\n    t = parse_int(lines[0], 1, 10**4)\n    if t is None:\n        return False\n    if len(lines) != t + 1:\n        return False\n    for i in range(1, t + 1):\n        n = parse_int(lines[i], 1, 10**9)\n        if n is None:\n            return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "1091",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'-?[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines; tolerate Windows line endings and trailing newline(s).\n        lines = s.split('\\n')\n        # Drop trailing lines that are empty or whitespace-only (trailing\n        # newline / trailing spaces tolerance).\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # The input consists of exactly two (content) lines.\n        if len(lines) != 2:\n            return False\n\n        # ---- First line: a single integer n, 2 <= n <= 1000 ----\n        first = lines[0].split()\n        if len(first) != 1:\n            return False\n        if _INT_RE.fullmatch(first[0]) is None:\n            return False\n        n = int(first[0])\n        if not (2 <= n <= 1000):\n            return False\n\n        # ---- Second line: exactly n integers, 1 <= p_i <= 10000, all distinct ----\n        toks = lines[1].split()\n        if len(toks) != n:\n            return False\n\n        seen = set()\n        for t in toks:\n            # Strict integer token (no '+', no underscores, ASCII digits only).\n            if _INT_RE.fullmatch(t) is None:\n                return False\n            v = int(t)\n            if v < 1 or v > 10000:\n                return False\n            # Prices are guaranteed to be distinct.\n            if v in seen:\n                return False\n            seen.add(v)\n\n        # With n >= 2 distinct prices, a winner and second price always exist,\n        # so no further existence check is needed.\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 24,
+ "n_tests_accepted": 24
+}

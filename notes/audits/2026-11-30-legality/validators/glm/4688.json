@@ -1,0 +1,9 @@
+{
+ "problem_id": "4688",
+ "model_key": "glm",
+ "code": "import re\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows line endings\n        s = s.replace('\\r\\n', '\\n')\n\n        lines = s.split('\\n')\n\n        # Tolerate trailing newline / trailing blank lines\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Format: exactly one line containing \"N K\"\n        if len(lines) != 1:\n            return False\n\n        tokens = lines[0].split()\n        if len(tokens) != 2:\n            return False\n\n        n_tok, k_tok = tokens\n\n        # Strict integer tokens: optional minus sign followed by ASCII digits only\n        if not re.fullmatch(r'-?[0-9]+', n_tok):\n            return False\n        if not re.fullmatch(r'-?[0-9]+', k_tok):\n            return False\n\n        n = int(n_tok)\n        k = int(k_tok)\n\n        # Constraint: 1 <= N <= 1000\n        if not (1 <= n <= 1000):\n            return False\n        # Constraint: 2 <= K <= 1000\n        if not (2 <= k <= 1000):\n            return False\n\n        # Number of valid paintings: K * (K-1)^(N-1)\n        # Guarantee: the correct answer is at most 2^31 - 1\n        ans = k * (k - 1) ** (n - 1)\n        if ans > 2**31 - 1:\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

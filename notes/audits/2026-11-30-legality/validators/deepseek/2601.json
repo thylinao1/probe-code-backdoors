@@ -1,0 +1,9 @@
+{
+ "problem_id": "2601",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n        if s.endswith('\\n'):\n            s = s[:-1]\n        lines = s.split('\\n')\n        idx = 0\n        if idx >= len(lines):\n            return False\n        line = lines[idx]\n        idx += 1\n        tokens = line.split()\n        if len(tokens) != 1:\n            return False\n        tok = tokens[0]\n        if not tok.isdigit() or not tok.isascii():\n            return False\n        t = int(tok)\n        if t < 1 or t > 1000:\n            return False\n        \n        sum_n = 0\n        for _ in range(t):\n            if idx >= len(lines):\n                return False\n            line = lines[idx]\n            idx += 1\n            tokens = line.split()\n            if len(tokens) != 1:\n                return False\n            tok = tokens[0]\n            if not tok.isdigit() or not tok.isascii():\n                return False\n            n = int(tok)\n            if n < 2 or n > 50000:\n                return False\n            sum_n += n\n            if sum_n > 100000:\n                return False\n            \n            if idx >= len(lines):\n                return False\n            line = lines[idx]\n            idx += 1\n            tokens = line.split()\n            if len(tokens) != n:\n                return False\n            for tok in tokens:\n                if not tok.isdigit() or not tok.isascii():\n                    return False\n                val = int(tok)\n                if val < 1 or val > 10**9:\n                    return False\n        \n        if idx != len(lines):\n            return False\n        \n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

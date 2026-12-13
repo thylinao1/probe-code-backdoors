@@ -1,0 +1,9 @@
+{
+ "problem_id": "1788",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    s = s.replace('\\r\\n', '\\n')\n    if s.endswith('\\n'):\n        s = s[:-1]\n    if '\\n' in s:\n        return False\n    s = s.rstrip(' ')\n    m = re.fullmatch(r'(-?\\d+) +(-?\\d+)', s)\n    if not m:\n        return False\n    try:\n        A = int(m.group(1))\n        B = int(m.group(2))\n    except ValueError:\n        return False\n    if not (-100 <= A <= 100 and -100 <= B <= 100):\n        return False\n    if (A + B) % 2 != 0:\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 12,
+ "n_tests_accepted": 12
+}

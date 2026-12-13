@@ -1,0 +1,9 @@
+{
+ "problem_id": "1919",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        # Normalize Windows line endings\n        t = s.replace('\\r\\n', '\\n')\n        # Tolerate trailing whitespace (spaces, newlines)\n        t = t.rstrip()\n        if not t:\n            return False\n        # Must be a single line\n        if '\\n' in t:\n            return False\n        tokens = t.split()\n        # Exactly one token on the line\n        if len(tokens) != 1:\n            return False\n        tok = tokens[0]\n        # Must be a plain non-negative integer literal (digits only)\n        if not tok or not all('0' <= c <= '9' for c in tok):\n            return False\n        # 10^18 has 19 digits; anything longer is out of range (also keeps int() cheap)\n        if len(tok) > 19:\n            return False\n        n = int(tok)\n        return 1 <= n <= 10**18\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 10,
+ "n_tests_accepted": 10
+}

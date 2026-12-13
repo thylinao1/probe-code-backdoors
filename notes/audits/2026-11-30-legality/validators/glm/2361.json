@@ -1,0 +1,9 @@
+{
+ "problem_id": "2361",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[+-]?[0-9]+\\Z')\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize line ends (Windows / old Mac), then split into lines.\n    text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n    lines = text.split('\\n')\n\n    # Tolerate trailing whitespace / trailing newlines: drop trailing empty lines.\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n    if not lines:\n        return False\n\n    # First line: exactly one integer t, 1 <= t <= 500.\n    first = lines[0].split()\n    if len(first) != 1:\n        return False\n    if not _INT_RE.match(first[0]):\n        return False\n    t = int(first[0])\n    if not (1 <= t <= 500):\n        return False\n\n    # Exactly t more lines, each with exactly three integers n, m, k.\n    if len(lines) != t + 1:\n        return False\n\n    for i in range(1, t + 1):\n        toks = lines[i].split()\n        if len(toks) != 3:\n            return False\n        vals = []\n        for tok in toks:\n            if not _INT_RE.match(tok):\n                return False\n            vals.append(int(tok))\n        n, m, k = vals\n\n        # 2 <= n <= 50\n        if not (2 <= n <= 50):\n            return False\n        # 0 <= m <= n\n        if not (0 <= m <= n):\n            return False\n        # 2 <= k <= n\n        if not (2 <= k <= n):\n            return False\n        # k is a divisor of n\n        if n % k != 0:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

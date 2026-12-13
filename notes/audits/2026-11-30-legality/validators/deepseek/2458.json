@@ -1,0 +1,9 @@
+{
+ "problem_id": "2458",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str) or s == \"\":\n        return False\n\n    # Normalize Windows line endings and reject lone carriage returns.\n    if '\\r' in s:\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n\n    if not lines:\n        return False\n\n    def parse_two(line: str):\n        for ch in line:\n            if ch not in '0123456789 \\t':\n                return None\n        tokens = line.split()\n        if len(tokens) != 2:\n            return None\n        try:\n            a = int(tokens[0])\n            b = int(tokens[1])\n        except Exception:\n            return None\n        return a, b\n\n    first = parse_two(lines[0])\n    if first is None:\n        return False\n    t, k = first\n    if not (1 <= t <= 100000 and 1 <= k <= 100000):\n        return False\n\n    if len(lines) != t + 1:\n        return False\n\n    for i in range(1, t + 1):\n        pair = parse_two(lines[i])\n        if pair is None:\n            return False\n        a, b = pair\n        if not (1 <= a <= b <= 100000):\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

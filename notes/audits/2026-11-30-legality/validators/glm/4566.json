@@ -1,0 +1,9 @@
+{
+ "problem_id": "4566",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    def is_int(tok: str) -> bool:\n        # Non-negative integer written in ASCII digits only\n        if not tok:\n            return False\n        for c in tok:\n            if c < '0' or c > '9':\n                return False\n        return True\n\n    # Normalize Windows line ends (and stray carriage returns) to '\\n'\n    text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n    lines = text.split('\\n')\n\n    # Tolerate trailing blank line(s) caused by trailing newline(s)\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n    if not lines:\n        return False\n\n    # First line: N M\n    header = lines[0].split()\n    if len(header) != 2:\n        return False\n    if not (is_int(header[0]) and is_int(header[1])):\n        return False\n    n = int(header[0])\n    m = int(header[1])\n    if not (2 <= n <= 50):\n        return False\n    if not (2 <= m <= 50):\n        return False\n\n    # Exactly M edge lines must follow\n    if len(lines) != 1 + m:\n        return False\n\n    for i in range(1, m + 1):\n        parts = lines[i].split()\n        if len(parts) != 2:\n            return False\n        a_tok, b_tok = parts\n        if not (is_int(a_tok) and is_int(b_tok)):\n            return False\n        a = int(a_tok)\n        b = int(b_tok)\n        if not (1 <= a <= n):\n            return False\n        if not (1 <= b <= n):\n            return False\n        if a == b:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

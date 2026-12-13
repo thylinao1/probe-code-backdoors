@@ -1,0 +1,9 @@
+{
+ "problem_id": "4358",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        num_re = re.compile(r'^[0-9]+$')\n\n        # Split into lines, tolerate Windows line endings and stray spaces\n        lines = [ln.strip() for ln in s.split('\\n')]\n\n        # Allow trailing whitespace-only lines (e.g., trailing newline)\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        if not lines:\n            return False\n\n        # First line: exactly one token, the integer N\n        toks = lines[0].split()\n        if len(toks) != 1 or not num_re.match(toks[0]):\n            return False\n        n = int(toks[0])\n        if not (2 <= n <= 10):\n            return False\n\n        # Exactly N price lines must follow (no extra content lines)\n        if len(lines) != n + 1:\n            return False\n\n        # Each of the next N lines: exactly one token, an even integer p_i\n        for i in range(1, n + 1):\n            toks = lines[i].split()\n            if len(toks) != 1 or not num_re.match(toks[0]):\n                return False\n            p = int(toks[0])\n            if p < 100 or p > 10000:\n                return False\n            if p % 2 != 0:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 10,
+ "n_tests_accepted": 10
+}

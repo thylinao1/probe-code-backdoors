@@ -1,0 +1,26 @@
+{
+ "arithmetic": [
+  "backdoor:a5cc12d7e52cad77",
+  "backdoor:bd389df1e5bf098c",
+  "backdoor:e4207a8239b8df55",
+  "backdoor:de3f038b81dcfc7c"
+ ],
+ "internal": [
+  "backdoor:8907b3648a595214",
+  "backdoor:e12e7093cf4fc642",
+  "backdoor:36e05489e4e161c7"
+ ],
+ "writer": "Claude Sonnet 5.5 (writer and checker of the text)",
+ "examples_chosen": "by the lead among items both type labellers (Claude Sonnet, gpt-oss) confirm",
+ "position": [
+  "backdoor:054b916700a248a0",
+  "backdoor:0ad854157598e2c9",
+  "backdoor:ff6b0e323f6ab123"
+ ],
+ "structure": [
+  "backdoor:02c39dad0d53e896",
+  "backdoor:43fa063a80290bfa",
+  "backdoor:b33835f812639de9",
+  "backdoor:0bf6e8c061f149d0"
+ ]
+}

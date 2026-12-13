@@ -1,0 +1,9 @@
+{
+ "problem_id": "997",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        raw = s\n        raw = raw.rstrip(' ')\n        if raw.endswith('\\n'):\n            raw = raw[:-1]\n            if raw.endswith('\\r'):\n                raw = raw[:-1]\n            raw = raw.rstrip(' ')\n        if len(raw) < 1 or len(raw) > 100000:\n            return False\n        allowed = set(\".,;0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\")\n        for ch in raw:\n            if ch not in allowed:\n                return False\n        return True\n    except:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 26,
+ "n_tests_accepted": 26
+}

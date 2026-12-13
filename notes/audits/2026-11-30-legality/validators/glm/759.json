@@ -1,0 +1,9 @@
+{
+ "problem_id": "759",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerating Windows line ends and trailing newlines/spaces\n        lines = s.split('\\n')\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n        if len(lines) != 2:\n            return False\n\n        def is_int_token(tok):\n            # Non-empty, ASCII digits only (no signs, no other characters)\n            return bool(tok) and all('0' <= c <= '9' for c in tok)\n\n        # ---- Line 1: two integers hh mm, 0 <= hh <= 23, 0 <= mm <= 59 ----\n        t1 = lines[0].split()\n        if len(t1) != 2:\n            return False\n        hh_s, mm_s = t1\n        if not (is_int_token(hh_s) and is_int_token(mm_s)):\n            return False\n        hh = int(hh_s)\n        mm = int(mm_s)\n        if not (0 <= hh <= 23 and 0 <= mm <= 59):\n            return False\n\n        # ---- Line 2: four integers H D C N ----\n        t2 = lines[1].split()\n        if len(t2) != 4:\n            return False\n        vals = []\n        for tok in t2:\n            if not is_int_token(tok):\n                return False\n            vals.append(int(tok))\n        H, D, C, N = vals\n\n        # 1 <= H <= 10^5, 1 <= D, C, N <= 10^2\n        if not (1 <= H <= 100000):\n            return False\n        if not (1 <= D <= 100 and 1 <= C <= 100 and 1 <= N <= 100):\n            return False\n\n        # No further guarantees in the statement (an answer always exists),\n        # so the input is legal.\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 34,
+ "n_tests_accepted": 34
+}

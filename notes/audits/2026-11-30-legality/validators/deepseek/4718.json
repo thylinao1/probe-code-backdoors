@@ -1,0 +1,9 @@
+{
+ "problem_id": "4718",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    if s.endswith('\\n'):\n        s = s[:-1]\n        if s.endswith('\\r'):\n            s = s[:-1]\n    if '\\n' in s or '\\r' in s:\n        return False\n    s = s.rstrip(' ')\n    if len(s) != 10:\n        return False\n    if s[:8] != \"2017/01/\":\n        return False\n    last2 = s[8:10]\n    if not ('0' <= last2[0] <= '9' and '0' <= last2[1] <= '9'):\n        return False\n    val = (ord(last2[0]) - 48) * 10 + (ord(last2[1]) - 48)\n    if val < 1 or val > 31:\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

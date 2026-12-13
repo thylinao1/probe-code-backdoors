@@ -1,0 +1,9 @@
+{
+ "problem_id": "1589",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        lines = s.splitlines()\n        if not lines:\n            return False\n        first = lines[0].split()\n        if len(first) != 2:\n            return False\n        if not (first[0].isdigit() and first[1].isdigit()):\n            return False\n        n = int(first[0])\n        m = int(first[1])\n        if not (1 <= n <= 100 and 1 <= m <= 100):\n            return False\n        if len(lines) != n + 1:\n            return False\n        expected = 2 * m\n        for i in range(1, n + 1):\n            tokens = lines[i].split()\n            if len(tokens) != expected:\n                return False\n            for tok in tokens:\n                if tok != '0' and tok != '1':\n                    return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 14,
+ "n_tests_accepted": 14
+}

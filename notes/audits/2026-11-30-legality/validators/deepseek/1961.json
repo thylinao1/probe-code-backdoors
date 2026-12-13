@@ -1,0 +1,9 @@
+{
+ "problem_id": "1961",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line endings\n    if '\\r' in s:\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n\n    if not lines:\n        return False\n\n    first = lines[0]\n    tokens = first.split()\n    if len(tokens) != 2:\n        return False\n\n    if not (tokens[0].isdigit() and tokens[1].isdigit()):\n        return False\n    if not (tokens[0].isascii() and tokens[1].isascii()):\n        return False\n\n    try:\n        n = int(tokens[0])\n        m = int(tokens[1])\n    except Exception:\n        return False\n\n    if not (3 <= n <= 1000 and 3 <= m <= 1000):\n        return False\n\n    if len(lines) != n + 1:\n        return False\n\n    for i in range(1, n + 1):\n        line = lines[i]\n        line = line.rstrip(' ')\n        if len(line) != m:\n            return False\n        for ch in line:\n            if ch != '.' and ch != '#':\n                return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 9,
+ "n_tests_accepted": 9
+}

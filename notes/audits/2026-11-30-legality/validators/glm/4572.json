@@ -1,0 +1,9 @@
+{
+ "problem_id": "4572",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    # Tolerate trailing whitespace: trailing spaces, tabs, Windows line ends (\\r\\n),\n    # and a trailing newline. Strip it all from the end.\n    try:\n        t = s.rstrip()\n    except Exception:\n        return False\n    # The input consists of exactly one line (the string S).\n    # Any remaining newline/carriage-return means extra lines or stray line breaks.\n    if '\\n' in t or '\\r' in t:\n        return False\n    # Constraint: 1 <= |S| <= 10^5\n    if not (1 <= len(t) <= 100000):\n        return False\n    # S consists of lowercase English letters only (single token, no internal whitespace).\n    return re.fullmatch(r'[a-z]+', t) is not None\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

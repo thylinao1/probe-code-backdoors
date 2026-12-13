@@ -1,0 +1,9 @@
+{
+ "problem_id": "4714",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[+-]?[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Tolerate trailing spaces, trailing newlines, and Windows line endings.\n    s2 = s.rstrip()\n    if not s2:\n        return False\n\n    # The format is a single line: \"A B\"\n    lines = s2.splitlines()\n    if len(lines) != 1:\n        return False\n\n    tokens = lines[0].split()\n    if len(tokens) != 2:\n        return False\n\n    vals = []\n    for t in tokens:\n        # Must be a plain integer literal (no underscores, no weird unicode digits)\n        if not _INT_RE.fullmatch(t):\n            return False\n        try:\n            vals.append(int(t))\n        except ValueError:\n            return False\n\n    a, b = vals\n\n    # Constraints: 10000 <= A <= B <= 99999\n    if not (10000 <= a <= b <= 99999):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "2451",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'\\d+')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines (handles '\\n', '\\r\\n', '\\r'); tolerate trailing\n        # blank lines / trailing whitespace-only lines.\n        lines = s.splitlines()\n        while lines and not lines[-1].split():\n            lines.pop()\n        if not lines:\n            return False\n\n        def to_ints(tokens):\n            res = []\n            for t in tokens:\n                if not _INT_RE.fullmatch(t):\n                    return None\n                res.append(int(t))\n            return res\n\n        # ---- first line: n h a b k ----\n        first = lines[0].split()\n        if len(first) != 5:\n            return False\n        v = to_ints(first)\n        if v is None:\n            return False\n        n, h, a, b, k = v\n\n        if not (1 <= n <= 10**8):\n            return False\n        if not (1 <= h <= 10**8):\n            return False\n        if not (1 <= a <= b <= h):\n            return False\n        if not (1 <= k <= 10**4):\n            return False\n\n        # ---- exactly k query lines must follow ----\n        if len(lines) != 1 + k:\n            return False\n\n        for i in range(1, k + 1):\n            toks = lines[i].split()\n            if len(toks) != 4:\n                return False\n            q = to_ints(toks)\n            if q is None:\n                return False\n            ta, fa, tb, fb = q\n            if not (1 <= ta <= n and 1 <= tb <= n):\n                return False\n            if not (1 <= fa <= h and 1 <= fb <= h):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

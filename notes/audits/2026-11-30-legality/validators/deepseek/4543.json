@@ -1,0 +1,9 @@
+{
+ "problem_id": "4543",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    # Handle trailing newline and Windows line ends\n    if s.endswith('\\n'):\n        s = s[:-1]\n        if s.endswith('\\r'):\n            s = s[:-1]\n    elif s.endswith('\\r'):\n        return False\n    if '\\n' in s or '\\r' in s:\n        return False\n    \n    n = len(s)\n    i = 0\n    # skip leading whitespace (space or tab)\n    while i < n and (s[i] == ' ' or s[i] == '\\t'):\n        i += 1\n    if i == n:\n        return False\n    # first token\n    start1 = i\n    while i < n and s[i] != ' ' and s[i] != '\\t':\n        i += 1\n    end1 = i\n    # skip whitespace\n    while i < n and (s[i] == ' ' or s[i] == '\\t'):\n        i += 1\n    if i == n:\n        return False\n    # second token\n    start2 = i\n    while i < n and s[i] != ' ' and s[i] != '\\t':\n        i += 1\n    end2 = i\n    # skip trailing whitespace\n    while i < n and (s[i] == ' ' or s[i] == '\\t'):\n        i += 1\n    if i != n:\n        return False\n    \n    def is_valid_token(s: str, start: int, end: int) -> bool:\n        if start == end:\n            return False\n        for j in range(start, end):\n            c = s[j]\n            if c < '0' or c > '9':\n                return False\n        j = start\n        while j < end and s[j] == '0':\n            j += 1\n        if j == end:\n            return False\n        if end - j > 3:\n            return False\n        val = int(s[j:end])\n        return 1 <= val <= 100\n    \n    return is_valid_token(s, start1, end1) and is_valid_token(s, start2, end2)\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

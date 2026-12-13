@@ -1,0 +1,9 @@
+{
+ "problem_id": "2471",
+ "model_key": "glm",
+ "code": "import re\n\n_INT = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerate \\r\\n, trailing spaces, trailing newlines\n        lines = [ln.strip() for ln in s.splitlines()]\n        while lines and lines[-1] == '':\n            lines.pop()\n        if not lines:\n            return False\n\n        fm = _INT.fullmatch\n\n        # First line: H W N\n        first = lines[0].split()\n        if len(first) != 3:\n            return False\n        if fm(first[0]) is None or fm(first[1]) is None or fm(first[2]) is None:\n            return False\n        H = int(first[0])\n        W = int(first[1])\n        N = int(first[2])\n\n        # Constraints on H, W, N\n        if not (3 <= H <= 1000000000):\n            return False\n        if not (3 <= W <= 1000000000):\n            return False\n        if N < 0 or N > 100000:\n            return False\n        if N > H * W:\n            return False\n\n        # Exactly N pair lines must follow\n        if len(lines) != N + 1:\n            return False\n\n        seen = set()\n        for i in range(1, N + 1):\n            toks = lines[i].split()\n            if len(toks) != 2:\n                return False\n            at, bt = toks\n            if fm(at) is None or fm(bt) is None:\n                return False\n            a = int(at)\n            b = int(bt)\n            if a < 1 or a > H:\n                return False\n            if b < 1 or b > W:\n                return False\n            key = (a, b)\n            if key in seen:\n                return False\n            seen.add(key)\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4485",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines; tolerate Windows line endings and trailing newline(s).\n        lines = s.split('\\n')\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n        if not lines:\n            return False\n\n        def to_int(tok):\n            # Only plain non-negative decimal integers are accepted.\n            if tok and all('0' <= c <= '9' for c in tok):\n                return int(tok)\n            return None\n\n        # First line: N M\n        first = lines[0].split()\n        if len(first) != 2:\n            return False\n        n = to_int(first[0])\n        m = to_int(first[1])\n        if n is None or m is None:\n            return False\n\n        # Value range constraints\n        if not (3 <= n <= 200000):\n            return False\n        if not (1 <= m <= 200000):\n            return False\n\n        # Exactly M edge lines must follow\n        if len(lines) != m + 1:\n            return False\n\n        seen = set()\n        for i in range(1, m + 1):\n            parts = lines[i].split()\n            if len(parts) != 2:\n                return False\n            a = to_int(parts[0])\n            b = to_int(parts[1])\n            if a is None or b is None:\n                return False\n            # 1 <= a_i < b_i <= N\n            if not (1 <= a < b <= n):\n                return False\n            # (a_i, b_i) != (1, N)\n            if a == 1 and b == n:\n                return False\n            # All pairs distinct\n            pair = (a, b)\n            if pair in seen:\n                return False\n            seen.add(pair)\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

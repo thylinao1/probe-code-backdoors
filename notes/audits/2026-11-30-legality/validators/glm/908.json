@@ -1,0 +1,9 @@
+{
+ "problem_id": "908",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[0-9]+')\n_STR_RE = re.compile(r'[a-z]+')\n\n\ndef validate(s: str) -> bool:\n    try:\n        lines = s.split('\\n')\n\n        # Tolerate trailing blank lines / trailing newline(s)\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n        if not lines:\n            return False\n\n        # First line: a single integer n with 2 <= n <= 100000\n        toks = lines[0].split()\n        if len(toks) != 1 or _INT_RE.fullmatch(toks[0]) is None:\n            return False\n        n = int(toks[0])\n        if n < 2 or n > 100000:\n            return False\n\n        # The input must consist of exactly n + 2 lines\n        if len(lines) != n + 2:\n            return False\n\n        # Second line: exactly n integers c_i with 0 <= c_i <= 10^9\n        toks = lines[1].split()\n        if len(toks) != n:\n            return False\n        for t in toks:\n            if _INT_RE.fullmatch(t) is None:\n                return False\n            if int(t) > 10 ** 9:\n                return False\n\n        # Next n lines: strings of lowercase English letters,\n        # total length must not exceed 100000\n        total = 0\n        for i in range(2, n + 2):\n            st = lines[i].rstrip()  # tolerate trailing spaces / '\\r'\n            if _STR_RE.fullmatch(st) is None:\n                return False\n            total += len(st)\n            if total > 100000:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 29,
+ "n_tests_accepted": 29
+}

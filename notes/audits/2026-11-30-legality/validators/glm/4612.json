@@ -1,0 +1,9 @@
+{
+ "problem_id": "4612",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Tolerate trailing spaces, trailing newlines and Windows line ends:\n    # strip all trailing whitespace, then require the remaining data to\n    # be a single line \"a b\" (the format is line based).\n    text = s.rstrip()\n    if not text:\n        return False\n    if '\\n' in text or '\\r' in text:\n        # Any surviving line break means the tokens are split across lines\n        # or there is extra (non-blank) content: not the specified format.\n        return False\n\n    tokens = text.split()\n    if len(tokens) != 2:\n        return False\n\n    for t in tokens:\n        # Must be a plain integer literal: ASCII digits only\n        # (rejects signs, decimals, underscores, unicode digits, etc.).\n        if not t or any(c < '0' or c > '9' for c in t):\n            return False\n        core = t.lstrip('0')\n        if len(core) > 3:\n            # More than 3 significant digits means value >= 1000 > 100.\n            return False\n        v = int(core) if core else 0\n        if v < 1 or v > 100:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4593",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem: a single integer X with 1 <= X <= 1000.\n\n    The input format is a single line containing X. We are tolerant of\n    surrounding whitespace (spaces, tabs, Windows line endings '\\\\r\\\\n',\n    trailing newlines / blank lines), but the input must contain exactly\n    one token, and that token must be an integer within [1, 1000].\n    \"\"\"\n    if not isinstance(s, str):\n        return False\n\n    # Split on any whitespace; this tolerates trailing spaces, '\\r', '\\n', etc.\n    tokens = s.split()\n\n    # Exactly one token is expected (the single integer X).\n    if len(tokens) != 1:\n        return False\n\n    tok = tokens[0]\n\n    # Optional sign, then ASCII digits only (avoid unicode-digit pitfalls).\n    if tok[0] in '+-':\n        body = tok[1:]\n    else:\n        body = tok\n\n    if not body:\n        return False\n\n    for c in body:\n        if c < '0' or c > '9':\n            return False\n\n    try:\n        x = int(tok)\n    except (ValueError, OverflowError):\n        return False\n\n    # Constraint: 1 <= X <= 1000\n    return 1 <= x <= 1000\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "742",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    s = s.replace('\\r\\n', '\\n')\n    if '\\r' in s:\n        return False\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n    if not lines:\n        return False\n    for line in lines:\n        if line.strip() == '':\n            return False\n\n    def is_int_token(tok):\n        if not tok:\n            return False\n        for c in tok:\n            if c < '0' or c > '9':\n                return False\n        return True\n\n    tokens = lines[0].split()\n    if len(tokens) != 1:\n        return False\n    if not is_int_token(tokens[0]):\n        return False\n    t = int(tokens[0])\n    if t < 1 or t > 100:\n        return False\n\n    idx = 1\n    total_n = 0\n    for _ in range(t):\n        if idx >= len(lines):\n            return False\n        tokens = lines[idx].split()\n        if len(tokens) != 1:\n            return False\n        if not is_int_token(tokens[0]):\n            return False\n        n = int(tokens[0])\n        if n < 1 or n > 100:\n            return False\n        total_n += n\n        if total_n > 100:\n            return False\n        idx += 1\n\n        if idx >= len(lines):\n            return False\n        tokens = lines[idx].split()\n        if len(tokens) != n:\n            return False\n        seen = set()\n        for tok in tokens:\n            if not is_int_token(tok):\n                return False\n            val = int(tok)\n            if val < 1 or val > 2 * n:\n                return False\n            if val in seen:\n                return False\n            seen.add(val)\n        idx += 1\n\n    if idx != len(lines):\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 34,
+ "n_tests_accepted": 34
+}

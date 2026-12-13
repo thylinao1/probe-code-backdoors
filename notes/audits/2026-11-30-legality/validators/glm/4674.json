@@ -1,0 +1,9 @@
+{
+ "problem_id": "4674",
+ "model_key": "glm",
+ "code": "import re\n\n_INTEGER_TOKEN = re.compile(r'[+-]?[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the 'List Comprehensions' problem.\n\n    Input format: four integers x, y, z and n, each on a separate line.\n    The statement's \"Constraints\" section only concerns output ordering\n    (\"Print the list in lexographic increasing order\"), so no numeric\n    bounds are imposed on the four integers.\n    \"\"\"\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows line ends (and stray carriage returns).\n        data = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n        # Tolerate trailing spaces / a trailing newline: drop trailing whitespace.\n        data = data.rstrip()\n        if not data:\n            return False\n\n        lines = data.split('\\n')\n\n        # Exactly four lines, one integer each.\n        if len(lines) != 4:\n            return False\n\n        for line in lines:\n            tokens = line.split()\n            # Each line must contain exactly one token.\n            if len(tokens) != 1:\n                return False\n            # The token must be a plain (ASCII) integer, optionally signed.\n            if _INTEGER_TOKEN.fullmatch(tokens[0]) is None:\n                return False\n\n        # No value ranges, sums, ordering or other guarantees are stated\n        # for x, y, z, n, so nothing further to check.\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

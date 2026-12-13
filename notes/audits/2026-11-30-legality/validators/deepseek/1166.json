@@ -1,0 +1,9 @@
+{
+ "problem_id": "1166",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        s = s.replace('\\r\\n', '\\n')\n        lines = s.split('\\n')\n        if lines and lines[-1] == '':\n            lines.pop()\n        if len(lines) != 2:\n            return False\n        line1, line2 = lines\n        if '\\r' in line1 or '\\r' in line2:\n            return False\n        line1 = line1.rstrip(' \\t')\n        line2 = line2.rstrip(' \\t')\n        stripped1 = line1.lstrip(' \\t')\n        if not stripped1.isdigit():\n            return False\n        if any(c not in '0123456789' for c in stripped1):\n            return False\n        n = int(stripped1)\n        if not (1 <= n <= 100000):\n            return False\n        for c in line2:\n            if c not in '0123456789 \\t':\n                return False\n        parts2 = line2.split()\n        if len(parts2) != n:\n            return False\n        seen = set()\n        for tok in parts2:\n            if not tok.isdigit():\n                return False\n            val = int(tok)\n            if val < 1 or val > n:\n                return False\n            if val in seen:\n                return False\n            seen.add(val)\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 23,
+ "n_tests_accepted": 23
+}

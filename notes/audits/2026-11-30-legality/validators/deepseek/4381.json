@@ -1,0 +1,9 @@
+{
+ "problem_id": "4381",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    # Remove at most one trailing newline sequence\n    if s.endswith(\"\\r\\n\"):\n        s = s[:-2]\n    elif s.endswith(\"\\n\"):\n        s = s[:-1]\n    # After removing one trailing newline, there should be no newline or carriage return\n    if \"\\n\" in s or \"\\r\" in s:\n        return False\n    # Split into tokens by whitespace\n    parts = s.split()\n    if len(parts) != 2:\n        return False\n    # Check tokens are non-empty digit strings\n    for p in parts:\n        if not p or not all('0' <= c <= '9' for c in p):\n            return False\n    try:\n        X = int(parts[0])\n        Y = int(parts[1])\n    except ValueError:\n        return False\n    if not (1 <= X <= 100):\n        return False\n    if not (1 <= Y <= 100):\n        return False\n    if Y % 2 != 0:\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 9,
+ "n_tests_accepted": 9
+}

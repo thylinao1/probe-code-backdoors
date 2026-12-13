@@ -1,0 +1,9 @@
+{
+ "problem_id": "4271",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'-?[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows / old-Mac line endings, tolerate trailing whitespace.\n    text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n').strip()\n    if not text:\n        return False\n\n    lines = text.split('\\n')\n    if len(lines) != 4:\n        return False\n    lines = [ln.strip() for ln in lines]\n    if any(not ln for ln in lines):\n        return False\n\n    def parse_ints(line):\n        vals = []\n        for tok in line.split():\n            if _INT_RE.fullmatch(tok) is None:\n                return None\n            vals.append(int(tok))\n        return vals\n\n    # Line 1: single integer N with 2 <= N <= 20\n    n_vals = parse_ints(lines[0])\n    if n_vals is None or len(n_vals) != 1:\n        return False\n    n = n_vals[0]\n    if not (2 <= n <= 20):\n        return False\n\n    # Line 2: N integers A_i, each in [1, N], all distinct (a permutation of 1..N)\n    a = parse_ints(lines[1])\n    if a is None or len(a) != n:\n        return False\n    for x in a:\n        if not (1 <= x <= n):\n            return False\n    if len(set(a)) != n:\n        return False\n\n    # Line 3: N integers B_i, each in [1, 50]\n    b = parse_ints(lines[2])\n    if b is None or len(b) != n:\n        return False\n    for x in b:\n        if not (1 <= x <= 50):\n            return False\n\n    # Line 4: N-1 integers C_i, each in [1, 50]\n    c = parse_ints(lines[3])\n    if c is None or len(c) != n - 1:\n        return False\n    for x in c:\n        if not (1 <= x <= 50):\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 13,
+ "n_tests_accepted": 13
+}

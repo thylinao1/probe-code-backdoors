@@ -1,0 +1,9 @@
+{
+ "problem_id": "4679",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    s = s.replace('\\r\\n', '\\n')\n    if '\\r' in s:\n        return False\n\n    lines = s.split('\\n')\n    if s.endswith('\\n'):\n        lines.pop()\n\n    if len(lines) != 3:\n        return False\n\n    for line in lines:\n        line = line.rstrip(' ')\n        if not (1 <= len(line) <= 100):\n            return False\n        for ch in line:\n            if ch not in 'abc':\n                return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

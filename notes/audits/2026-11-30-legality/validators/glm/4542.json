@@ -1,0 +1,9 @@
+{
+ "problem_id": "4542",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Tolerate trailing spaces, trailing newlines, and Windows line ends (\\r\\n).\n    t = s.rstrip(' \\r\\n')\n\n    # Must contain the single token S (|S| >= 1).\n    if not t:\n        return False\n\n    # Exactly one line: no line-ending characters may remain in the middle.\n    if '\\n' in t or '\\r' in t:\n        return False\n\n    # Constraint: 1 <= |S| <= 10^5\n    if len(t) > 100000:\n        return False\n\n    # Constraint: every character of S is 'B' or 'W'.\n    # For a non-empty string, strip('BW') == '' iff all chars are 'B' or 'W'.\n    if t.strip('BW') != '':\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

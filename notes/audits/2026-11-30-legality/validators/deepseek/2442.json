@@ -1,0 +1,9 @@
+{
+ "problem_id": "2442",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n        lines = s.split('\\n')\n        if lines and lines[-1] == '':\n            lines.pop()\n        if not lines:\n            return False\n        idx = 0\n\n        def is_nonneg_int(tok: str) -> bool:\n            if not tok:\n                return False\n            for c in tok:\n                if c < '0' or c > '9':\n                    return False\n            return True\n\n        if idx >= len(lines):\n            return False\n        tokens = lines[idx].split()\n        idx += 1\n        if len(tokens) != 1:\n            return False\n        if not is_nonneg_int(tokens[0]):\n            return False\n        t = int(tokens[0])\n        if t < 1 or t > 100:\n            return False\n\n        for _ in range(t):\n            if idx >= len(lines):\n                return False\n            tokens = lines[idx].split()\n            idx += 1\n            if len(tokens) != 1:\n                return False\n            if not is_nonneg_int(tokens[0]):\n                return False\n            n = int(tokens[0])\n            if n < 1 or n > 100:\n                return False\n\n            if idx >= len(lines):\n                return False\n            tokens = lines[idx].split()\n            idx += 1\n            if len(tokens) != n:\n                return False\n            for tok in tokens:\n                if not is_nonneg_int(tok):\n                    return False\n                val = int(tok)\n                if val < 0 or val > 100:\n                    return False\n\n        if idx != len(lines):\n            return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

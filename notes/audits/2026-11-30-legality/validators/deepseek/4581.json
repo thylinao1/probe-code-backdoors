@@ -1,0 +1,9 @@
+{
+ "problem_id": "4581",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    t = s\n    if t.endswith(\"\\r\\n\"):\n        t = t[:-2]\n    elif t.endswith(\"\\n\"):\n        t = t[:-1]\n\n    t = t.rstrip(\" \")\n\n    if len(t) != 3:\n        return False\n\n    return all(c == 'o' or c == 'x' for c in t)\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

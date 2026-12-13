@@ -1,0 +1,9 @@
+{
+ "problem_id": "1649",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem:\n    A single line containing four integers A B C D with 1 <= A,B,C,D <= 10^8.\n    Tolerates trailing spaces, trailing newlines, and Windows line endings.\n    \"\"\"\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize line endings (Windows \\r\\n and old Mac \\r -> \\n)\n        t = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n        # Tolerate leading/trailing whitespace (trailing spaces, trailing newline(s))\n        t = t.strip()\n        if not t:\n            return False\n\n        # The format is a single line: \"A B C D\"\n        lines = t.split('\\n')\n        if len(lines) != 1:\n            return False\n\n        tokens = lines[0].split()\n        if len(tokens) != 4:\n            return False\n\n        for tok in tokens:\n            # Must be a plain non-negative integer literal (digits only,\n            # no signs, no decimal points, no underscores, etc.)\n            if not tok or not all('0' <= c <= '9' for c in tok):\n                return False\n            v = int(tok)\n            # Constraint: 1 <= value <= 10^8\n            if v < 1 or v > 100000000:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 14,
+ "n_tests_accepted": 14
+}

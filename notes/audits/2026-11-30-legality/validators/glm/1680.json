@@ -1,0 +1,9 @@
+{
+ "problem_id": "1680",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'-?[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerating Windows line ends and stray whitespace.\n        lines = [ln.strip() for ln in s.split('\\n')]\n\n        # Tolerate trailing newline(s) / trailing blank lines.\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        # Format is line based: exactly two lines expected.\n        if len(lines) != 2:\n            return False\n\n        # ---- First line: n and k ----\n        first = lines[0].split()\n        if len(first) != 2:\n            return False\n        for t in first:\n            if _INT_RE.fullmatch(t) is None:\n                return False\n        n = int(first[0])\n        k = int(first[1])\n        if not (2 <= n <= 10**5):\n            return False\n        if not (0 <= k <= 14):\n            return False\n\n        # ---- Second line: the sequence of n integers ----\n        second = lines[1].split()\n        if len(second) != n:\n            return False\n        for t in second:\n            if _INT_RE.fullmatch(t) is None:\n                return False\n            v = int(t)\n            if v < 0 or v > 10**4:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 13,
+ "n_tests_accepted": 13
+}

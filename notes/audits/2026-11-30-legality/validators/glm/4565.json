@@ -1,0 +1,9 @@
+{
+ "problem_id": "4565",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows line endings and stray carriage returns\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n        lines = text.split('\\n')\n\n        # Tolerate trailing whitespace / trailing newlines (drop trailing blank lines)\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Format: exactly two lines -> N, then S\n        if len(lines) != 2:\n            return False\n\n        n_line = lines[0].rstrip()\n        s_line = lines[1].rstrip()\n\n        if not n_line or not s_line:\n            return False\n\n        # N must be a plain non-negative integer token (ASCII digits only)\n        if any(c not in '0123456789' for c in n_line):\n            return False\n\n        n = int(n_line)\n\n        # Constraint: 2 <= N <= 3 * 10^5\n        if n < 2 or n > 300000:\n            return False\n\n        # |S| = N\n        if len(s_line) != n:\n            return False\n\n        # S consists only of 'E' or 'W'\n        if any(c not in 'EW' for c in s_line):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

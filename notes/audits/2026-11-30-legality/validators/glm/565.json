@@ -1,0 +1,9 @@
+{
+ "problem_id": "565",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        # Tolerate trailing spaces, trailing newlines and Windows line ends\n        text = s.strip()\n        if not text:\n            return False\n        lines = text.splitlines()\n        # Drop any trailing blank lines (tolerance for trailing newlines)\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n        # The only line must contain the three integers\n        if len(lines) != 1:\n            return False\n        tokens = lines[0].split()\n        if len(tokens) != 3:\n            return False\n        # Strict ASCII-integer parsing (optional sign, then ASCII digits only)\n        digits = set('0123456789')\n        vals = []\n        for tok in tokens:\n            body = tok[1:] if tok[0] in '+-' else tok\n            if not body:\n                return False\n            if any(c not in digits for c in body):\n                return False\n            vals.append(int(tok))\n        y, b, r = vals\n        # Stated value ranges\n        if not (1 <= y <= 100):\n            return False\n        if not (2 <= b <= 100):\n            return False\n        if not (3 <= r <= 100):\n            return False\n        # Guarantee: it must be possible to choose at least 6 (1+2+3) ornaments,\n        # i.e., there exists x >= 1 with x <= y, x+1 <= b, x+2 <= r,\n        # which is equivalent to y >= 1, b >= 2, r >= 3.\n        if not (y >= 1 and b >= 2 and r >= 3):\n            return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

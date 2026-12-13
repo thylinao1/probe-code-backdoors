@@ -1,0 +1,9 @@
+{
+ "problem_id": "269",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    lines = s.splitlines()\n    if len(lines) != 1:\n        return False\n    line = lines[0].rstrip(' ')\n    if not (4 <= len(line) <= 100):\n        return False\n    allowed = set('RBYG!')\n    if any(c not in allowed for c in line):\n        return False\n    for c in 'RBYG':\n        if c not in line:\n            return False\n    for r in range(4):\n        seen = None\n        for i in range(r, len(line), 4):\n            c = line[i]\n            if c != '!':\n                if seen is None:\n                    seen = c\n                elif seen != c:\n                    return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

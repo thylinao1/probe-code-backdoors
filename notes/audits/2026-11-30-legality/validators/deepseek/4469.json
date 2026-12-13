@@ -1,0 +1,9 @@
+{
+ "problem_id": "4469",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Normalize Windows line endings and reject lone carriage returns\n        if '\\r' in s:\n            s = s.replace('\\r\\n', '\\n')\n            if '\\r' in s:\n                return False\n        \n        # Remove a single trailing newline\n        if s.endswith('\\n'):\n            s = s[:-1]\n        \n        lines = s.split('\\n')\n        \n        # Parse first line\n        if not lines:\n            return False\n        first_parts = lines[0].split()\n        if len(first_parts) != 1:\n            return False\n        q_str = first_parts[0]\n        if not q_str or not all('0' <= c <= '9' for c in q_str):\n            return False\n        q = int(q_str)\n        if q < 1 or q > 200000:\n            return False\n        \n        # Check number of lines\n        if len(lines) != q + 1:\n            return False\n        \n        placed = set()\n        has_query = False\n        \n        for i in range(1, q + 1):\n            parts = lines[i].split()\n            if len(parts) != 2:\n                return False\n            typ, id_str = parts\n            if typ not in ('L', 'R', '?'):\n                return False\n            if not id_str or not all('0' <= c <= '9' for c in id_str):\n                return False\n            id_val = int(id_str)\n            if id_val < 1 or id_val > 200000:\n                return False\n            \n            if typ == 'L' or typ == 'R':\n                if id_val in placed:\n                    return False\n                placed.add(id_val)\n            else:  # typ == '?'\n                if id_val not in placed:\n                    return False\n                has_query = True\n        \n        return has_query\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

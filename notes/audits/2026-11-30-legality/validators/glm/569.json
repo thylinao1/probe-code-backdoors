@@ -1,0 +1,9 @@
+{
+ "problem_id": "569",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize line endings (Windows / old Mac), then split into lines.\n    text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n    lines = text.split('\\n')\n\n    # Tolerate trailing newline(s) / trailing blank lines.\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n\n    # Exactly two lines: n, then the string s.\n    if len(lines) != 2:\n        return False\n\n    # ---- First line: a single integer n, 1 <= n <= 100000 ----\n    line1 = lines[0].rstrip()\n    tokens = line1.split()\n    if len(tokens) != 1:\n        return False\n    tok = tokens[0]\n    if not tok:\n        return False\n    # Only ASCII digits allowed (no signs, no underscores, no unicode digits).\n    if any(c not in '0123456789' for c in tok):\n        return False\n    # Guard against absurdly long tokens (also avoids huge-int parsing issues).\n    if len(tok) > 20:\n        return False\n    try:\n        n = int(tok)\n    except ValueError:\n        return False\n    if not (1 <= n <= 100000):\n        return False\n\n    # ---- Second line: the string s of exactly n lowercase English letters ----\n    line2 = lines[1].rstrip()\n    if len(line2) != n:\n        return False\n    allowed = frozenset('abcdefghijklmnopqrstuvwxyz')\n    if not set(line2) <= allowed:\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

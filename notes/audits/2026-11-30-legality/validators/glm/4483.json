@@ -1,0 +1,9 @@
+{
+ "problem_id": "4483",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[+-]?[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the cake/donut shopping problem.\n\n    Expected format (line based):\n        X\n        A\n        B\n\n    Constraints:\n        1 <= A, B <= 1000\n        A + B <= X <= 10000\n        X, A, B are integers.\n    \"\"\"\n    try:\n        # Tolerate trailing whitespace / trailing newlines / Windows line ends:\n        # strip trailing whitespace of the whole input, split on '\\n', and\n        # strip each line (removes '\\r' and stray trailing spaces/tabs).\n        lines = s.rstrip().split('\\n')\n\n        # Exactly three lines are required.\n        if len(lines) != 3:\n            return False\n\n        vals = []\n        for ln in lines:\n            tokens = ln.split()\n            # Each line must contain exactly one token.\n            if len(tokens) != 1:\n                return False\n            tok = tokens[0]\n            # Token must be a plain (optionally signed) integer.\n            if not _INT_RE.fullmatch(tok):\n                return False\n            vals.append(int(tok))\n\n        X, A, B = vals\n\n        # 1 <= A, B <= 1000\n        if not (1 <= A <= 1000):\n            return False\n        if not (1 <= B <= 1000):\n            return False\n\n        # A + B <= X <= 10000\n        if not (A + B <= X <= 10000):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

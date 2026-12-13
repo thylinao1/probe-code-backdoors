@@ -1,0 +1,9 @@
+{
+ "problem_id": "2259",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerating Windows line ends and other line breaks.\n        lines = s.splitlines()\n\n        # Tolerate trailing whitespace-only lines (trailing newline(s)/spaces).\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Format: line 1 -> n, line 2 -> the n integers. Nothing else.\n        if len(lines) != 2:\n            return False\n\n        # ---- First line: exactly one token, an integer n with 2 <= n <= 10^5 ----\n        head = lines[0].split()\n        if len(head) != 1:\n            return False\n        t = head[0]\n        # Strict ASCII integer token (no signs, no underscores, no unicode digits).\n        if not (t.isascii() and t.isdigit()):\n            return False\n        n = int(t)\n        if n < 2 or n > 100000:\n            return False\n\n        # ---- Second line: exactly n tokens ----\n        toks = lines[1].split()\n        if len(toks) != n:\n            return False\n\n        # Each token: integer with 1 <= a_i <= n, and all n values distinct\n        # (together with the count this means a is a permutation of 1..n).\n        seen = set()\n        for t in toks:\n            if not (t.isascii() and t.isdigit()):\n                return False\n            v = int(t)\n            if v < 1 or v > n:\n                return False\n            if v in seen:\n                return False\n            seen.add(v)\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 5,
+ "n_tests_accepted": 5
+}

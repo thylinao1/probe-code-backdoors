@@ -1,0 +1,9 @@
+{
+ "problem_id": "966",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    # Handle Windows and Unix line endings\n    if s.endswith('\\r\\n'):\n        s = s[:-2]\n    elif s.endswith('\\n'):\n        s = s[:-1]\n    # No other newline or carriage return allowed\n    if '\\n' in s or '\\r' in s:\n        return False\n    # Allow trailing spaces and tabs\n    s = s.rstrip(' \\t')\n    # Must be exactly 4 ASCII digits, first digit non-zero\n    if len(s) != 4:\n        return False\n    if not all('0' <= c <= '9' for c in s):\n        return False\n    if s[0] == '0':\n        return False\n    y = int(s)\n    if not (1000 <= y <= 9000):\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 27,
+ "n_tests_accepted": 27
+}

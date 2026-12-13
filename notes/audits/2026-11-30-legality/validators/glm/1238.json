@@ -1,0 +1,9 @@
+{
+ "problem_id": "1238",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        # Normalize Windows / old-Mac line endings to '\\n'\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n        # Tolerate trailing whitespace / trailing newlines\n        text = text.rstrip()\n        if not text:\n            return False\n\n        lines = [ln.rstrip() for ln in text.split('\\n')]\n\n        # Drop trailing empty lines (result of trailing newlines)\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        # Format is line based: exactly two lines\n        if len(lines) != 2:\n            return False\n\n        # ---- First line: single integer n ----\n        first_tokens = lines[0].split()\n        if len(first_tokens) != 1:\n            return False\n        if not re.fullmatch(r'[0-9]+', first_tokens[0]):\n            return False\n        n = int(first_tokens[0])\n        if not (1 <= n <= 1000):\n            return False\n\n        # ---- Second line: exactly n integers ----\n        second_tokens = lines[1].split()\n        if len(second_tokens) != n:\n            return False\n\n        seen = set()\n        for tok in second_tokens:\n            if not re.fullmatch(r'[0-9]+', tok):\n                return False\n            v = int(tok)\n            if not (1 <= v <= 10**9):\n                return False\n            if v in seen:  # pairwise distinct\n                return False\n            seen.add(v)\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 21,
+ "n_tests_accepted": 21
+}

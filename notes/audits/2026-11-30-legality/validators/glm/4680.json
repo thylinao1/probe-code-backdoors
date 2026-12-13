@@ -1,0 +1,9 @@
+{
+ "problem_id": "4680",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Split into lines; tolerate Windows line endings and trailing newline(s)\n        lines = s.split('\\n')\n\n        # Remove trailing blank lines (caused by trailing newline / extra trailing whitespace)\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # The format is exactly one line: \"A B C\"\n        if len(lines) != 1:\n            return False\n\n        # Tokenize the single line (split() tolerates spaces, tabs, and stray '\\r')\n        tokens = lines[0].split()\n        if len(tokens) != 3:\n            return False\n\n        allowed = set('0123456789')\n        for tok in tokens:\n            # Must be a plain non-negative integer written in ASCII digits\n            # (rejects signs, underscores, unicode digits, empty tokens)\n            if not tok or any(c not in allowed for c in tok):\n                return False\n            v = int(tok)\n            # Constraint: 1 <= A, B, C <= 10\n            if v < 1 or v > 10:\n                return False\n\n        # No further guarantee (e.g. answer existence) is stated in the problem,\n        # so any triple of values in range is a legal input.\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

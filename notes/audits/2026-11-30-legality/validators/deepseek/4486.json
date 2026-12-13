@@ -1,0 +1,9 @@
+{
+ "problem_id": "4486",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    data = s\n    if data.endswith('\\r\\n'):\n        data = data[:-2]\n    elif data.endswith('\\n'):\n        data = data[:-1]\n    if '\\n' in data or '\\r' in data:\n        return False\n    data = data.rstrip(' ')\n    if not data or len(data) > 100000:\n        return False\n    for ch in data:\n        if ch < 'a' or ch > 'z':\n            return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

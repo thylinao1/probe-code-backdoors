@@ -1,0 +1,9 @@
+{
+ "problem_id": "1116",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    def is_int_token(tok: str) -> bool:\n        # Strict non-negative decimal integer: only ASCII digits, non-empty.\n        if not tok:\n            return False\n        for c in tok:\n            if c < '0' or c > '9':\n                return False\n        return True\n\n    # Split into lines; tolerate Windows line endings ('\\r' is whitespace for split()).\n    lines = s.split('\\n')\n\n    # Tolerate trailing whitespace-only lines (e.g., from a trailing newline).\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n\n    if not lines:\n        return False\n\n    # First line: exactly one token, the integer T.\n    first_tokens = lines[0].split()\n    if len(first_tokens) != 1:\n        return False\n    if not is_int_token(first_tokens[0]):\n        return False\n    T = int(first_tokens[0])\n    if not (1 <= T <= 1000):\n        return False\n\n    # Exactly T further lines must follow.\n    if len(lines) != T + 1:\n        return False\n\n    LIMIT = 10 ** 9\n    for i in range(1, T + 1):\n        tokens = lines[i].split()\n        if len(tokens) != 3:\n            return False\n        vals = []\n        for tok in tokens:\n            if not is_int_token(tok):\n                return False\n            vals.append(int(tok))\n        r, b, k = vals\n        if not (1 <= r <= LIMIT):\n            return False\n        if not (1 <= b <= LIMIT):\n            return False\n        if not (2 <= k <= LIMIT):\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 24,
+ "n_tests_accepted": 24
+}

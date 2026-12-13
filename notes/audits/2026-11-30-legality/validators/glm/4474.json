@@ -1,0 +1,9 @@
+{
+ "problem_id": "4474",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Split into lines, tolerating Windows line ends and other line breaks\n        lines = s.splitlines()\n        # Tolerate trailing whitespace-only lines (e.g., trailing newline(s))\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n        if not lines:\n            return False\n\n        # First line: exactly one integer q\n        t0 = lines[0].split()\n        if len(t0) != 1:\n            return False\n        qs = t0[0]\n        if not qs.isascii() or not qs.isdigit():\n            return False\n        q = int(qs)\n        if not (1 <= q <= 500):\n            return False\n\n        # Exactly q query lines must follow\n        if len(lines) != q + 1:\n            return False\n\n        limit = 10 ** 18\n        for i in range(1, q + 1):\n            tk = lines[i].split()\n            # Each query line contains exactly one integer n\n            if len(tk) != 1:\n                return False\n            ns = tk[0]\n            if not ns.isascii() or not ns.isdigit():\n                return False\n            n = int(ns)\n            if not (1 <= n <= limit):\n                return False\n\n        # A good number m >= n always exists for every valid n\n        # (e.g., 3^40 > 10^18 is representable as a sum of distinct powers of 3),\n        # so no additional existence check is needed.\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

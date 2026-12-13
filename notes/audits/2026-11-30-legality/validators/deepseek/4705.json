@@ -1,0 +1,9 @@
+{
+ "problem_id": "4705",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    if not re.fullmatch(r'[+-]?[0-9]+[ \\t]*(?:\\r\\n|\\n)?', s):\n        return False\n    m = re.match(r'[+-]?[0-9]+', s)\n    if not m:\n        return False\n    try:\n        n = int(m.group(0))\n    except ValueError:\n        return False\n    return 1 <= n <= 100\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

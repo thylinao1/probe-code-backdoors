@@ -1,0 +1,9 @@
+{
+ "problem_id": "1464",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    digits = frozenset('0123456789')\n    letters = frozenset('abcdefghijklmnopqrstuvwxyz')\n\n    # The format is line based: first line holds n, then n title lines follow.\n    lines = s.split('\\n')\n    # Tolerate trailing spaces/tabs and Windows-style carriage returns on each line.\n    lines = [ln.rstrip(' \\t\\r') for ln in lines]\n    # Tolerate a trailing newline (and trailing blank lines).\n    while lines and lines[-1] == '':\n        lines.pop()\n\n    if not lines:\n        return False\n\n    # First line: a single integer n with 1 <= n <= 30.\n    first = lines[0]\n    if not first or any(c not in digits for c in first):\n        return False\n\n    body = first.lstrip('0')\n    if not body:\n        # n would be 0 -> out of range\n        return False\n    if len(body) > 2:\n        # n >= 100 -> certainly out of range (n <= 30)\n        return False\n    n = int(body)\n    if n > 30:\n        return False\n\n    # Exactly n title lines must follow (no more, no fewer).\n    if len(lines) != n + 1:\n        return False\n\n    # Each title: 1 to 20 lowercase English letters, nothing else on its line.\n    for title in lines[1:]:\n        if not (1 <= len(title) <= 20):\n            return False\n        if any(c not in letters for c in title):\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 17,
+ "n_tests_accepted": 17
+}

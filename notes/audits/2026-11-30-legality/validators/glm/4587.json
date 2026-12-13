@@ -1,0 +1,9 @@
+{
+ "problem_id": "4587",
+ "model_key": "glm",
+ "code": "import re\n\n_DIGITS = re.compile(r'[0-9]+\\Z')\n\n\ndef validate(s: str) -> bool:\n    try:\n        lines = s.split('\\n')\n        # Tolerate trailing whitespace-only lines (trailing newline(s),\n        # trailing spaces; Windows line ends leave a bare '\\r' here,\n        # which .strip() and .split() handle).\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n        if len(lines) != 4:\n            return False\n\n        def check_line(line, count, lo, hi):\n            toks = line.split()\n            if len(toks) != count:\n                return False\n            max_len = len(str(hi))\n            for tok in toks:\n                # Strict ASCII integer literal: no sign, no underscores,\n                # no unicode digits (int() alone would accept some of those).\n                if _DIGITS.match(tok) is None:\n                    return False\n                if len(tok) > max_len:\n                    return False\n                v = int(tok)\n                if v < lo or v > hi:\n                    return False\n            return True\n\n        # Line 1: exactly one integer N with 1 <= N <= 10^5\n        if not check_line(lines[0], 1, 1, 100000):\n            return False\n        n = int(lines[0].split()[0])\n\n        # Lines 2-4: A, B, C \u2014 each exactly N integers in [1, 10^9]\n        for i in (1, 2, 3):\n            if not check_line(lines[i], n, 1, 10 ** 9):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "2006",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Split into lines; tolerate Windows line endings and trailing spaces\n    lines = [ln.rstrip() for ln in s.split('\\n')]\n\n    # Tolerate a trailing newline (and trailing blank lines) at the end of input\n    while lines and lines[-1] == '':\n        lines.pop()\n\n    if not lines:\n        return False\n\n    # First line: exactly two integers n and m\n    parts = lines[0].split()\n    if len(parts) != 2:\n        return False\n\n    vals = []\n    for tok in parts:\n        # Must be a plain non-negative decimal integer\n        if not tok or any(c < '0' or c > '9' for c in tok):\n            return False\n        # Guard against huge tokens (avoid int-conversion limits); valid values are <= 1000\n        core = tok.lstrip('0') or '0'\n        if len(core) > 4:\n            return False\n        vals.append(int(core))\n\n    n, m = vals\n    if n < 1 or n > 1000:\n        return False\n    if m < 2 or m > 1000:\n        return False\n\n    # Exactly n field lines must follow\n    if len(lines) != n + 1:\n        return False\n\n    need_stars = m - 2\n    for i in range(1, n + 1):\n        row = lines[i]\n        if len(row) != m:\n            return False\n        # Exactly one 'G', exactly one 'S', all other cells '*'\n        # (counts summing to len(row) guarantees no other characters)\n        if row.count('G') != 1:\n            return False\n        if row.count('S') != 1:\n            return False\n        if row.count('*') != need_stars:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 8,
+ "n_tests_accepted": 8
+}

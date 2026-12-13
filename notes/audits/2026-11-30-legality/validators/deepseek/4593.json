@@ -1,0 +1,9 @@
+{
+ "problem_id": "4593",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        if s.endswith('\\r\\n'):\n            s = s[:-2]\n        elif s.endswith('\\n'):\n            s = s[:-1]\n        if '\\n' in s or '\\r' in s:\n            return False\n        m = re.fullmatch(r'([0-9]+) *', s)\n        if not m:\n            return False\n        x = int(m.group(1))\n        return 1 <= x <= 1000\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "935",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    if s == \"\":\n        return False\n    if s.endswith(\"\\r\\n\"):\n        s = s[:-2]\n    elif s.endswith(\"\\n\"):\n        s = s[:-1]\n    if \"\\n\" in s or \"\\r\" in s:\n        return False\n    if s and s[0] in ' \\t':\n        return False\n    i = 0\n    n_len = len(s)\n    if i >= n_len or not s[i].isdigit():\n        return False\n    start = i\n    while i < n_len and s[i].isdigit():\n        i += 1\n    token1 = s[start:i]\n    if i >= n_len or s[i] != ' ':\n        return False\n    while i < n_len and s[i] == ' ':\n        i += 1\n    if i >= n_len or not s[i].isdigit():\n        return False\n    start = i\n    while i < n_len and s[i].isdigit():\n        i += 1\n    token2 = s[start:i]\n    while i < n_len:\n        if s[i] != ' ':\n            return False\n        i += 1\n    try:\n        n = int(token1)\n        m = int(token2)\n    except ValueError:\n        return False\n    if not (1 <= n <= 100 and 1 <= m <= 100):\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 28,
+ "n_tests_accepted": 28
+}

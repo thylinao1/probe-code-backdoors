@@ -1,0 +1,9 @@
+{
+ "problem_id": "4710",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[+-]?[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem:\n      - A single integer x with 1 <= x <= 3000.\n    Tolerates trailing spaces, trailing newlines, and Windows line endings.\n    Never raises; returns False for anything unparsable or out of constraints.\n    \"\"\"\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows / old-Mac line endings to '\\n'\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    # Tolerate trailing whitespace (trailing spaces and trailing newline(s))\n    s = s.rstrip()\n    if not s:\n        return False\n\n    # The format is a single line containing a single token\n    lines = s.split('\\n')\n    if len(lines) != 1:\n        return False\n\n    tokens = lines[0].split()\n    if len(tokens) != 1:\n        return False\n\n    tok = tokens[0]\n\n    # Must be a valid integer literal\n    if not _INT_RE.fullmatch(tok):\n        return False\n\n    try:\n        x = int(tok)\n    except ValueError:\n        return False\n\n    # Constraint: 1 <= x <= 3000\n    return 1 <= x <= 3000\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

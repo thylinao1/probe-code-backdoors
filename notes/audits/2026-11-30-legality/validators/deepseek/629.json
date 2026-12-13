@@ -1,0 +1,9 @@
+{
+ "problem_id": "629",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n\n    if len(lines) != 4:\n        return False\n\n    def get_tokens(line: str):\n        if line.endswith('\\r'):\n            line = line[:-1]\n        line = line.rstrip(' ')\n        if line == '':\n            return []\n        parts = line.split(' ')\n        return [p for p in parts if p != '']\n\n    processed = [get_tokens(line) for line in lines]\n\n    if len(processed[0]) != 1:\n        return False\n    tok = processed[0][0]\n    if not (tok.isascii() and tok.isdigit()):\n        return False\n    n = int(tok)\n    if not (2 <= n <= 50):\n        return False\n\n    for i in (1, 2):\n        if len(processed[i]) != n - 1:\n            return False\n        for tok in processed[i]:\n            if not (tok.isascii() and tok.isdigit()):\n                return False\n            val = int(tok)\n            if not (1 <= val <= 100):\n                return False\n\n    if len(processed[3]) != n:\n        return False\n    for tok in processed[3]:\n        if not (tok.isascii() and tok.isdigit()):\n            return False\n        val = int(tok)\n        if not (1 <= val <= 100):\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 39,
+ "n_tests_accepted": 39
+}

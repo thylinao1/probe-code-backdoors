@@ -1,0 +1,9 @@
+{
+ "problem_id": "4474",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n    for i in range(len(lines)):\n        if lines[i].endswith('\\r'):\n            lines[i] = lines[i][:-1]\n\n    if not lines:\n        return False\n\n    def parse_int(token, min_val, max_val):\n        if not token:\n            return None\n        if not all('0' <= c <= '9' for c in token):\n            return None\n        stripped = token.lstrip('0')\n        if stripped == '':\n            val = 0\n        else:\n            max_str = str(max_val)\n            if len(stripped) > len(max_str):\n                return None\n            if len(stripped) == len(max_str) and stripped > max_str:\n                return None\n            try:\n                val = int(stripped)\n            except ValueError:\n                return None\n        if val < min_val or val > max_val:\n            return None\n        return val\n\n    q_token = lines[0].strip(' \\t')\n    q = parse_int(q_token, 1, 500)\n    if q is None:\n        return False\n\n    if len(lines) != q + 1:\n        return False\n\n    for i in range(1, q + 1):\n        token = lines[i].strip(' \\t')\n        n = parse_int(token, 1, 10**18)\n        if n is None:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

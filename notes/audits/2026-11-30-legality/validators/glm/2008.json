@@ -1,0 +1,9 @@
+{
+ "problem_id": "2008",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Tolerate trailing spaces, trailing newlines and Windows line ends:\n    # strip all trailing whitespace, then split on '\\n' (a '\\r' left at a\n    # line's end is treated as whitespace by str.split()).\n    s = s.rstrip()\n    if not s:\n        return False\n    lines = s.split('\\n')\n\n    def to_int(tok):\n        # Strict decimal integer: nonempty, ASCII digits only (no signs,\n        # no underscores, no unicode digits). Never raises.\n        if not tok or not tok.isascii() or not tok.isdigit():\n            return None\n        t = tok.lstrip('0')\n        if not t:\n            return 0\n        if len(t) > 9:\n            # value >= 10^9, out of range for every bound in this problem\n            return -1\n        return int(t)\n\n    # First line: exactly one integer n, 1 <= n <= 10^5\n    first = lines[0].split()\n    if len(first) != 1:\n        return False\n    n = to_int(first[0])\n    if n is None or n < 1 or n > 100000:\n        return False\n\n    # Exactly n following lines, each with exactly two integers\n    if len(lines) != n + 1:\n        return False\n\n    for i in range(1, n + 1):\n        parts = lines[i].split()\n        if len(parts) != 2:\n            return False\n        a = to_int(parts[0])\n        if a is None or a < 1 or a > 100000000:\n            return False\n        b = to_int(parts[1])\n        if b is None or b < 1 or b > 100000000:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 8,
+ "n_tests_accepted": 8
+}

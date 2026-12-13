@@ -1,0 +1,9 @@
+{
+ "problem_id": "4340",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_TOKEN = re.compile(r'[0-9]+')\n_MAX_A = 10 ** 9\n\n\ndef _to_int(tok):\n    \"\"\"Parse an ASCII decimal non-negative integer token.\n    Returns None if the token is malformed or too large to be in range.\"\"\"\n    if _INT_TOKEN.fullmatch(tok) is None:\n        return None\n    t = tok.lstrip('0')\n    if not t:\n        return 0\n    if len(t) > 10:\n        # More than 10 significant digits => value >= 10^10 > 10^9,\n        # certainly out of range; avoids huge int() conversions.\n        return None\n    return int(t)\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines (handles Windows '\\r\\n' and lone '\\r' endings).\n        lines = s.splitlines()\n\n        # Tolerate trailing whitespace-only lines (trailing newline / spaces).\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Format is line based: exactly two content lines.\n        if len(lines) != 2:\n            return False\n\n        # First line: exactly one integer n with 1 <= n <= 1000.\n        head = lines[0].split()\n        if len(head) != 1:\n            return False\n        n = _to_int(head[0])\n        if n is None or not (1 <= n <= 1000):\n            return False\n\n        # Second line: exactly n integers, each with 1 <= a_i <= 10^9.\n        arr = lines[1].split()\n        if len(arr) != n:\n            return False\n        for tok in arr:\n            v = _to_int(tok)\n            if v is None or not (1 <= v <= _MAX_A):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 10,
+ "n_tests_accepted": 10
+}

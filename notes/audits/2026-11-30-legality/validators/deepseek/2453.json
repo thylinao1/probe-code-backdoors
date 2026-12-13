@@ -1,0 +1,9 @@
+{
+ "problem_id": "2453",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    def parse_uint(t, max_val):\n        if not t:\n            return None\n        if not (t.isascii() and t.isdigit()):\n            return None\n        i = 0\n        L = len(t)\n        while i < L and t[i] == '0':\n            i += 1\n        if i == L:\n            return 0\n        sig = t[i:]\n        if len(sig) > 19:\n            return None\n        val = int(sig)\n        if val > max_val:\n            return None\n        return val\n\n    if not isinstance(s, str):\n        return False\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n    if not lines:\n        return False\n    line0 = lines[0]\n    if line0.endswith('\\r'):\n        line0 = line0[:-1]\n    if '\\r' in line0:\n        return False\n    tokens = line0.split()\n    if len(tokens) != 1:\n        return False\n    n = parse_uint(tokens[0], 200000)\n    if n is None or n < 1:\n        return False\n    if len(lines) != n + 1:\n        return False\n    for i in range(1, n + 1):\n        line = lines[i]\n        if line.endswith('\\r'):\n            line = line[:-1]\n        if '\\r' in line:\n            return False\n        tokens = line.split()\n        if len(tokens) != 2:\n            return False\n        l = parse_uint(tokens[0], 10**18)\n        r = parse_uint(tokens[1], 10**18)\n        if l is None or r is None:\n            return False\n        if l > r:\n            return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

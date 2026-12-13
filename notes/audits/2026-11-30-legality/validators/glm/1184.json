@@ -1,0 +1,9 @@
+{
+ "problem_id": "1184",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Line-based parsing; tolerate Windows line ends and trailing whitespace.\n        lines = s.split('\\n')\n        first = lines[0].rstrip()  # strips trailing spaces, tabs and '\\r'\n\n        # The set must be on the first (and single) line:\n        # every following line must be blank (tolerated trailing newline(s)).\n        for ln in lines[1:]:\n            if ln.strip():\n                return False\n\n        # \"The length of the line doesn't exceed 1000.\"\n        if len(first) > 1000:\n            return False\n\n        # \"It is guaranteed that the line starts from an opening curved bracket\n        #  and ends with a closing curved bracket.\"\n        if len(first) < 2 or first[0] != '{' or first[-1] != '}':\n            return False\n\n        inner = first[1:-1]\n\n        # Empty set \"{}\" is legal (see example 3).\n        if not inner:\n            return True\n\n        # Between the braces: small English letters, separated by a comma,\n        # where each comma is followed by exactly one space.\n        for part in inner.split(', '):\n            if len(part) != 1 or not ('a' <= part <= 'z'):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 22,
+ "n_tests_accepted": 22
+}

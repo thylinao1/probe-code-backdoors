@@ -1,0 +1,9 @@
+{
+ "problem_id": "2560",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows line endings, tolerate trailing whitespace/newlines\n        data = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        data = data.rstrip()\n        if not data:\n            return False\n\n        lines = data.split('\\n')\n\n        # First line: exactly one token, the integer t\n        first_tokens = lines[0].split()\n        if len(first_tokens) != 1:\n            return False\n        tok = first_tokens[0]\n        if not tok or not all(c in '0123456789' for c in tok):\n            return False\n        t = int(tok)\n        if not (1 <= t <= 1000):\n            return False\n\n        # Exactly t more lines\n        if len(lines) != t + 1:\n            return False\n\n        LIMIT = 10 ** 9\n        for i in range(1, t + 1):\n            parts = lines[i].split()\n            if len(parts) != 3:\n                return False\n            vals = []\n            for p in parts:\n                if not p or not all(c in '0123456789' for c in p):\n                    return False\n                v = int(p)\n                vals.append(v)\n            n, l, r = vals\n            if not (1 <= n <= LIMIT):\n                return False\n            if not (1 <= l <= LIMIT):\n                return False\n            if not (1 <= r <= LIMIT):\n                return False\n            if l > r:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

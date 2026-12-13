@@ -1,0 +1,9 @@
+{
+ "problem_id": "347",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    s = s.replace('\\r\\n', '\\n')\n    if s.endswith('\\n'):\n        s = s[:-1]\n    lines = s.split('\\n')\n    if len(lines) != 3:\n        return False\n\n    def parse_line(line, expected_count):\n        tokens = [tok for tok in line.split(' ') if tok != '']\n        if len(tokens) != expected_count:\n            return None\n        vals = []\n        for tok in tokens:\n            if not tok:\n                return None\n            for c in tok:\n                if c < '0' or c > '9':\n                    return None\n            try:\n                val = int(tok)\n            except Exception:\n                return None\n            vals.append(val)\n        return vals\n\n    m = parse_line(lines[0], 5)\n    if m is None:\n        return False\n    w = parse_line(lines[1], 5)\n    if w is None:\n        return False\n    h = parse_line(lines[2], 2)\n    if h is None:\n        return False\n\n    for val in m:\n        if not (0 <= val <= 119):\n            return False\n    for val in w:\n        if not (0 <= val <= 10):\n            return False\n    hs, hu = h\n    if not (0 <= hs <= 20):\n        return False\n    if not (0 <= hu <= 20):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

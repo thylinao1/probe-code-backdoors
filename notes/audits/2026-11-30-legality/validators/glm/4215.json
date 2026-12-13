@@ -1,0 +1,9 @@
+{
+ "problem_id": "4215",
+ "model_key": "glm",
+ "code": "import re\n\n_DIGITS = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the curtain problem.\n\n    Expected format: a single line \"A B\" where A and B are integers\n    with 1 <= A <= 100 and 1 <= B <= 100.\n\n    Tolerates trailing spaces, a trailing newline (and trailing blank\n    lines), and Windows line endings ('\\r\\n').\n    \"\"\"\n    if not isinstance(s, str):\n        return False\n\n    # Split into lines, tolerating Windows line endings / stray '\\r'\n    lines = [ln.rstrip('\\r') for ln in s.split('\\n')]\n\n    # Tolerate trailing blank line(s) caused by trailing newline(s)\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n\n    # The format is line based: exactly one content line\n    if len(lines) != 1:\n        return False\n\n    tokens = lines[0].split()\n    if len(tokens) != 2:\n        return False\n\n    for t in tokens:\n        # Must be a plain (ASCII) non-negative integer literal\n        if _DIGITS.fullmatch(t) is None:\n            return False\n        # Strip leading zeros to bound the conversion size safely\n        t2 = t.lstrip('0')\n        if len(t2) > 3:\n            # More than 3 significant digits => value >= 1000 > 100\n            return False\n        v = int(t2) if t2 else 0\n        # Constraint: 1 <= value <= 100\n        if v < 1 or v > 100:\n            return False\n\n    # Both A and B satisfy all stated constraints; the answer\n    # max(0, A - 2*B) always exists, so no further checks are needed.\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 15,
+ "n_tests_accepted": 15
+}

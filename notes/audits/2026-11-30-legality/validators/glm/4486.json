@@ -1,0 +1,9 @@
+{
+ "problem_id": "4486",
+ "model_key": "glm",
+ "code": "import re\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerating Windows line ends and other line breaks.\n        lines = s.splitlines()\n\n        # Tolerate trailing blank lines (trailing newlines / whitespace-only lines).\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # The format is exactly one line containing the string s.\n        if len(lines) != 1:\n            return False\n\n        # Tolerate trailing spaces on the line.\n        line = lines[0].rstrip()\n\n        # Constraint: 1 <= |s| <= 10^5\n        if not (1 <= len(line) <= 100000):\n            return False\n\n        # Constraint: each character is a lowercase English letter\n        # (this also rejects any internal whitespace).\n        if re.fullmatch(r'[a-z]+', line) is None:\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "1451",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerating Windows line ends and other line breaks\n        lines = s.splitlines()\n\n        # Tolerate trailing whitespace-only lines (trailing newline(s) / spaces)\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Format is line based: exactly two lines (first: n k, second: n numbers)\n        if len(lines) != 2:\n            return False\n\n        def to_int(tok):\n            # Strict non-negative integer literal: ASCII digits only\n            if not tok or not all('0' <= c <= '9' for c in tok):\n                return None\n            return int(tok)\n\n        # ---- First line: n k ----\n        first = lines[0].split()\n        if len(first) != 2:\n            return False\n        n = to_int(first[0])\n        k = to_int(first[1])\n        if n is None or k is None:\n            return False\n        if not (1 <= n <= 100):\n            return False\n        if not (1 <= k <= 100):\n            return False\n\n        # ---- Second line: n integers a_i ----\n        second = lines[1].split()\n        if len(second) != n:\n            return False\n        limit = 10 ** 9\n        for tok in second:\n            v = to_int(tok)\n            if v is None:\n                return False\n            if v < 1 or v > limit:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 17,
+ "n_tests_accepted": 17
+}

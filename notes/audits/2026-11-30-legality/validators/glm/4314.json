@@ -1,0 +1,9 @@
+{
+ "problem_id": "4314",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize line endings (Windows / old Mac), tolerate trailing whitespace.\n        t = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        t = t.rstrip()\n        lines = t.split('\\n')\n\n        if not lines:\n            return False\n\n        # First line: exactly two tokens H and W (non-negative integers, digits only).\n        first = lines[0].split()\n        if len(first) != 2:\n            return False\n        nums = []\n        for tok in first:\n            if not tok or any(c < '0' or c > '9' for c in tok):\n                return False\n            nums.append(int(tok))\n        H, W = nums\n\n        # Value ranges.\n        if H < 1 or H > 100 or W < 1 or W > 100:\n            return False\n\n        # Exactly H row lines must follow (no extra non-blank lines, no missing lines).\n        if len(lines) != H + 1:\n            return False\n\n        has_black = False\n        for i in range(1, H + 1):\n            parts = lines[i].split()\n            # Each row line must be a single token (tolerating surrounding whitespace).\n            if len(parts) != 1:\n                return False\n            row = parts[0]\n            if len(row) != W:\n                return False\n            for ch in row:\n                if ch == '#':\n                    has_black = True\n                elif ch != '.':\n                    return False\n\n        # Guarantee: at least one black square in the whole grid.\n        return has_black\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 12,
+ "n_tests_accepted": 12
+}

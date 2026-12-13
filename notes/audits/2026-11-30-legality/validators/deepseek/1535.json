@@ -1,0 +1,9 @@
+{
+ "problem_id": "1535",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        # Normalize Windows line endings\n        s = s.replace('\\r\\n', '\\n')\n        # Remove trailing whitespace (spaces, tabs, newlines)\n        s = s.rstrip()\n        if not s:\n            return False\n\n        lines = s.split('\\n')\n        first = lines[0].split()\n        if len(first) != 3:\n            return False\n\n        def parse_int(tok: str) -> int:\n            if not re.fullmatch(r'[+-]?\\d+', tok):\n                raise ValueError\n            return int(tok)\n\n        n = parse_int(first[0])\n        x0 = parse_int(first[1])\n        y0 = parse_int(first[2])\n\n        if not (1 <= n <= 1000):\n            return False\n        if not (-10**4 <= x0 <= 10**4 and -10**4 <= y0 <= 10**4):\n            return False\n\n        if len(lines) != n + 1:\n            return False\n\n        for i in range(1, n + 1):\n            parts = lines[i].split()\n            if len(parts) != 2:\n                return False\n            xi = parse_int(parts[0])\n            yi = parse_int(parts[1])\n            if not (-10**4 <= xi <= 10**4 and -10**4 <= yi <= 10**4):\n                return False\n            if xi == x0 and yi == y0:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 15,
+ "n_tests_accepted": 15
+}

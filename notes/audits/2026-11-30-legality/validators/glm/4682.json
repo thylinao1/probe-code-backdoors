@@ -1,0 +1,9 @@
+{
+ "problem_id": "4682",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows line endings (and stray \\r) to \\n\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n        lines = [ln.strip() for ln in text.split('\\n')]\n\n        # Tolerate trailing blank lines (trailing newline / trailing whitespace)\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        # Exactly three lines: a, b, h\n        if len(lines) != 3:\n            return False\n\n        vals = []\n        for ln in lines:\n            if ln == '':\n                return False\n            parts = ln.split()\n            # Each line must contain exactly one token\n            if len(parts) != 1:\n                return False\n            tok = parts[0]\n            body = tok[1:] if tok[0] in '+-' else tok\n            if body == '':\n                return False\n            # Strict ASCII integer check (avoid unicode digit pitfalls)\n            if any(c not in '0123456789' for c in body):\n                return False\n            vals.append(int(tok))\n\n        a, b, h = vals\n\n        # Constraints: 1 <= a <= 100, 1 <= b <= 100, 1 <= h <= 100\n        if not (1 <= a <= 100):\n            return False\n        if not (1 <= b <= 100):\n            return False\n        if not (1 <= h <= 100):\n            return False\n\n        # h must be even (this also guarantees the area is an integer)\n        if h % 2 != 0:\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

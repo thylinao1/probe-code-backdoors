@@ -1,0 +1,9 @@
+{
+ "problem_id": "4183",
+ "model_key": "deepseek",
+ "code": "import math\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    \n    # Normalize Windows line endings\n    s = s.replace('\\r\\n', '\\n')\n    if '\\r' in s:\n        return False\n    \n    # Remove exactly one trailing newline if present\n    if s.endswith('\\n'):\n        s = s[:-1]\n    \n    lines = s.split('\\n')\n    \n    def parse_int_line(line: str):\n        stripped = line.strip()\n        if not stripped:\n            return None\n        if not stripped.isdigit() or not stripped.isascii():\n            return None\n        try:\n            val = int(stripped)\n        except ValueError:\n            return None\n        return val\n    \n    if len(lines) < 1:\n        return False\n    \n    n = parse_int_line(lines[0])\n    if n is None or not (1 <= n <= 100):\n        return False\n    \n    if len(lines) != n + 1:\n        return False\n    \n    T = []\n    for i in range(1, n + 1):\n        t = parse_int_line(lines[i])\n        if t is None or not (1 <= t <= 10**18):\n            return False\n        T.append(t)\n    \n    limit = 10**18\n    l = 1\n    for t in T:\n        g = math.gcd(l, t)\n        l = l // g * t\n        if l > limit:\n            return False\n    \n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 17,
+ "n_tests_accepted": 17
+}

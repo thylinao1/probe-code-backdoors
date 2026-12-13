@@ -1,0 +1,9 @@
+{
+ "problem_id": "1578",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem:\n    A single integer N with 1 <= N <= 10^9.\n\n    Tolerant of trailing spaces, trailing newlines, Windows line endings\n    and extra surrounding whitespace. Never raises an exception.\n    \"\"\"\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split on any whitespace (handles '\\n', '\\r\\n', spaces, tabs,\n        # trailing whitespace, blank lines).\n        tokens = s.split()\n\n        # The input must consist of exactly one token: N.\n        if len(tokens) != 1:\n            return False\n\n        tok = tokens[0]\n\n        # Must be a plain non-negative integer literal (digits only).\n        # This rejects signs, underscores, unicode digits, etc.\n        if not re.fullmatch(r'[0-9]+', tok):\n            return False\n\n        # 10^9 has 10 digits, so any valid N has at most 10 digits.\n        # This also avoids converting absurdly long digit strings.\n        if len(tok) > 10:\n            return False\n\n        n = int(tok)\n\n        # Constraint: 1 <= N <= 10^9\n        if n < 1 or n > 10**9:\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 15,
+ "n_tests_accepted": 15
+}

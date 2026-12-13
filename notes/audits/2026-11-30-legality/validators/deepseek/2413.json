@@ -1,0 +1,9 @@
+{
+ "problem_id": "2413",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Normalize Windows line endings\n        if '\\r' in s:\n            s = s.replace('\\r\\n', '\\n')\n            if '\\r' in s:\n                return False\n\n        lines = s.split('\\n')\n        # Allow exactly one trailing newline\n        if lines and lines[-1] == '':\n            lines.pop()\n\n        idx = 0\n        if idx >= len(lines):\n            return False\n\n        # Parse t\n        line = lines[idx]\n        stripped = line.rstrip(' ')\n        if not stripped or not stripped.isdigit():\n            return False\n        t = int(stripped)\n        if not (1 <= t <= 100):\n            return False\n        idx += 1\n\n        for _ in range(t):\n            if idx >= len(lines):\n                return False\n            line_n = lines[idx]\n            stripped_n = line_n.rstrip(' ')\n            if not stripped_n or not stripped_n.isdigit():\n                return False\n            n = int(stripped_n)\n            if not (1 <= n <= 1000):\n                return False\n            idx += 1\n\n            if idx >= len(lines):\n                return False\n            line_s = lines[idx]\n            stripped_s = line_s.rstrip(' ')\n            if len(stripped_s) != n:\n                return False\n            if any(c not in '01' for c in stripped_s):\n                return False\n            idx += 1\n\n        if idx != len(lines):\n            return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

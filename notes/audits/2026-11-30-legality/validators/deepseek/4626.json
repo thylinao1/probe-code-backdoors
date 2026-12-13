@@ -1,0 +1,9 @@
+{
+ "problem_id": "4626",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    # Check and normalize Windows line endings\n    if '\\r' in s:\n        n = len(s)\n        for i, ch in enumerate(s):\n            if ch == '\\r':\n                if i + 1 >= n or s[i + 1] != '\\n':\n                    return False\n        s = s.replace('\\r\\n', '\\n')\n    \n    # Split into lines, allowing exactly one trailing newline\n    if s.endswith('\\n'):\n        lines = s.split('\\n')[:-1]\n    else:\n        lines = s.split('\\n')\n    \n    if not lines:\n        return False\n    \n    def parse_int(token: str, min_val: int, max_val: int):\n        if not token:\n            return None\n        for c in token:\n            if c < '0' or c > '9':\n                return None\n        stripped = token.lstrip('0')\n        if stripped == '':\n            val = 0\n        else:\n            if len(stripped) > len(str(max_val)):\n                return None\n            val = int(stripped)\n        if min_val <= val <= max_val:\n            return val\n        return None\n    \n    # Parse q\n    q_parts = lines[0].split()\n    if len(q_parts) != 1:\n        return False\n    q = parse_int(q_parts[0], 1, 1000)\n    if q is None:\n        return False\n    \n    # Check number of lines\n    if len(lines) != q + 1:\n        return False\n    \n    # Parse test cases\n    for line in lines[1:]:\n        parts = line.split()\n        if len(parts) != 3:\n            return False\n        for token in parts:\n            if parse_int(token, 1, 10**9) is None:\n                return False\n    \n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

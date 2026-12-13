@@ -1,0 +1,9 @@
+{
+ "problem_id": "965",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerating Windows line ends and other line breaks.\n        lines = s.splitlines()\n\n        # Tolerate trailing empty lines (extra trailing newlines).\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Exactly two lines: n, then the status string.\n        if len(lines) != 2:\n            return False\n\n        # First line: exactly one token, a non-negative integer written in digits.\n        first_tokens = lines[0].split()\n        if len(first_tokens) != 1:\n            return False\n        tok = first_tokens[0]\n        if not tok or any(c not in '0123456789' for c in tok):\n            return False\n        n = int(tok)\n\n        # Constraint: 2 <= n <= 2*10^5\n        if n < 2 or n > 200000:\n            return False\n\n        # Second line: exactly n characters, each 'A', 'I' or 'F'.\n        # Tolerate trailing spaces (rstrip); internal whitespace makes it invalid.\n        second = lines[1].rstrip()\n        if len(second) != n:\n            return False\n        for c in second:\n            if c != 'A' and c != 'I' and c != 'F':\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 27,
+ "n_tests_accepted": 27
+}

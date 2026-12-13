@@ -1,0 +1,9 @@
+{
+ "problem_id": "724",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Tolerate trailing spaces, trailing newline(s) and Windows line ends.\n        stripped = s.rstrip()\n        if not stripped:\n            return False\n\n        lines = stripped.splitlines()\n        # Format: exactly two lines (first: n d, second: n coordinates).\n        if len(lines) != 2:\n            return False\n\n        # ---- First line: n and d ----\n        tokens1 = lines[0].split()\n        if len(tokens1) != 2:\n            return False\n        if not _INT_RE.fullmatch(tokens1[0]) or not _INT_RE.fullmatch(tokens1[1]):\n            return False\n        n = int(tokens1[0])\n        d = int(tokens1[1])\n        if not (1 <= n <= 100):\n            return False\n        if not (0 <= d <= 100):\n            return False\n\n        # ---- Second line: n space-separated coordinates ----\n        tokens2 = lines[1].split()\n        if len(tokens2) != n:\n            return False\n        for t in tokens2:\n            if not _INT_RE.fullmatch(t):\n                return False\n            x = int(t)\n            if x < 1 or x > 100:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 35,
+ "n_tests_accepted": 35
+}

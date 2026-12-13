@@ -1,0 +1,9 @@
+{
+ "problem_id": "421",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        lines = s.splitlines()\n        if not lines:\n            return False\n\n        first = lines[0].split()\n        if len(first) != 1:\n            return False\n\n        def parse_positive(tok, max_val):\n            if not tok.isascii() or not tok.isdigit():\n                return None\n            stripped = tok.lstrip('0')\n            if not stripped:\n                val = 0\n            else:\n                if len(stripped) > len(str(max_val)):\n                    return None\n                val = int(stripped)\n            if val < 1 or val > max_val:\n                return None\n            return val\n\n        n = parse_positive(first[0], 500000)\n        if n is None:\n            return False\n\n        if len(lines) != n + 1:\n            return False\n\n        for i in range(1, n + 1):\n            tokens = lines[i].split()\n            if len(tokens) != 2:\n                return False\n            l = parse_positive(tokens[0], 10**9)\n            if l is None:\n                return False\n            r = parse_positive(tokens[1], 10**9)\n            if r is None:\n                return False\n            if l > r:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

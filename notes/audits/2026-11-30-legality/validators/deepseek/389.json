@@ -1,0 +1,9 @@
+{
+ "problem_id": "389",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n        lines = s.splitlines()\n        if len(lines) != 1:\n            return False\n        line = lines[0].rstrip(' ')\n        m = re.fullmatch(r'([0-9]+) +([0-9]+)', line)\n        if not m:\n            return False\n        a_str, b_str = m.groups()\n        def valid_int(tok):\n            t = tok.lstrip('0')\n            if t == '':\n                return False\n            if len(t) > 10:\n                return False\n            if len(t) == 10 and t != '1000000000':\n                return False\n            return True\n        return valid_int(a_str) and valid_int(b_str)\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

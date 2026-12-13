@@ -1,0 +1,9 @@
+{
+ "problem_id": "2377",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[+-]?[0-9]+')\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows line ends and stray carriage returns\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n        # Split into lines, tolerate surrounding whitespace on each line\n        lines = [ln.strip() for ln in text.split('\\n')]\n\n        # Tolerate trailing newline(s): drop trailing empty lines\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        if not lines:\n            return False\n\n        # First line: N H\n        head = lines[0].split()\n        if len(head) != 2:\n            return False\n        if _INT_RE.fullmatch(head[0]) is None or _INT_RE.fullmatch(head[1]) is None:\n            return False\n        n = int(head[0])\n        h = int(head[1])\n\n        # Constraints on N and H\n        if not (1 <= n <= 100000):\n            return False\n        if not (1 <= h <= 1000000000):\n            return False\n\n        # Exactly N katana lines must follow\n        if len(lines) != n + 1:\n            return False\n\n        for i in range(1, n + 1):\n            parts = lines[i].split()\n            if len(parts) != 2:\n                return False\n            at, bt = parts\n            if _INT_RE.fullmatch(at) is None or _INT_RE.fullmatch(bt) is None:\n                return False\n            a = int(at)\n            b = int(bt)\n            # 1 <= a_i <= b_i <= 10^9\n            if a < 1 or b < a or b > 1000000000:\n                return False\n\n        # An answer always exists (a_i >= 1, so wielding suffices), nothing else to check\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

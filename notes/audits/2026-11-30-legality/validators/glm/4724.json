@@ -1,0 +1,9 @@
+{
+ "problem_id": "4724",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem:\n      Line 1: R (integer, 0 <= R <= 4500)\n      Line 2: G (integer, 0 <= G <= 4500)\n    Tolerates trailing spaces, trailing newlines, and Windows line endings.\n    \"\"\"\n    if not isinstance(s, str):\n        return False\n\n    # Split into lines; tolerate \\r\\n and trailing newlines/spaces.\n    lines = s.split('\\n')\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n\n    # Exactly two lines are required.\n    if len(lines) != 2:\n        return False\n\n    values = []\n    for line in lines:\n        token = line.strip()\n        # Each line must contain exactly one non-negative integer token.\n        if not _INT_RE.fullmatch(token):\n            return False\n        values.append(int(token))\n\n    R, G = values\n\n    # Constraints: 0 <= R, G <= 4500 (integers, already ensured by regex).\n    if not (0 <= R <= 4500):\n        return False\n    if not (0 <= G <= 4500):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

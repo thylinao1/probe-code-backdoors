@@ -1,0 +1,9 @@
+{
+ "problem_id": "4385",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    had_trailing_newline = s.endswith('\\n')\n    lines = s.split('\\n')\n    if had_trailing_newline:\n        if lines and lines[-1] == '':\n            lines.pop()\n    if len(lines) != 6:\n        return False\n    vals = []\n    for i, line in enumerate(lines):\n        if line.endswith('\\r') and (i < len(lines) - 1 or had_trailing_newline):\n            line = line[:-1]\n        line = line.rstrip(' ')\n        if not line or not line.isascii() or not line.isdigit():\n            return False\n        try:\n            val = int(line)\n        except ValueError:\n            return False\n        if val < 0 or val > 123:\n            return False\n        vals.append(val)\n    for i in range(4):\n        if vals[i] >= vals[i + 1]:\n            return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 9,
+ "n_tests_accepted": 9
+}

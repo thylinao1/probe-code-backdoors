@@ -1,0 +1,9 @@
+{
+ "problem_id": "4570",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        lines = s.splitlines()\n        if len(lines) != 1:\n            return False\n        line = lines[0]\n        parts = line.split()\n        if len(parts) != 3:\n            return False\n        for p in parts:\n            if not p or not all('0' <= c <= '9' for c in p):\n                return False\n        N, A, B = map(int, parts)\n        if not (1 <= N <= 20):\n            return False\n        if not (1 <= A <= 100):\n            return False\n        if not (1 <= B <= 2000):\n            return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

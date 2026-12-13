@@ -1,0 +1,9 @@
+{
+ "problem_id": "203",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Split into lines, tolerating Windows line ends and trailing whitespace\n        lines = s.split('\\n')\n        lines = [ln.rstrip() for ln in lines]\n\n        # Remove trailing empty lines (artifact of trailing newline(s))\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        # Format: exactly two lines\n        if len(lines) != 2:\n            return False\n\n        # First line: a single integer n\n        toks = lines[0].split()\n        if len(toks) != 1:\n            return False\n        tok = toks[0]\n        if not tok or not all('0' <= c <= '9' for c in tok):\n            return False\n        n = int(tok)\n        if n < 1 or n > 200000:\n            return False\n\n        # Second line: exactly one token, the string of n characters\n        toks2 = lines[1].split()\n        if len(toks2) != 1:\n            return False\n        t = toks2[0]\n\n        # Length must match n exactly\n        if len(t) != n:\n            return False\n\n        # Characters must all be 'D' or 'R'\n        if not set(t) <= {'D', 'R'}:\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

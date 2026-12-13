@@ -1,0 +1,9 @@
+{
+ "problem_id": "1169",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    if s.endswith('\\r\\n'):\n        s = s[:-2]\n    elif s.endswith('\\n'):\n        s = s[:-1]\n    if '\\n' in s or '\\r' in s:\n        return False\n    m = re.fullmatch(r'([0-9]+)[ \\t]+([0-9]+)[ \\t]*', s)\n    if not m:\n        return False\n    a = m.group(1).lstrip('0') or '0'\n    b = m.group(2).lstrip('0') or '0'\n    if len(a) > 6 or len(b) > 10:\n        return False\n    n = int(a)\n    edges = int(b)\n    if n < 1 or n > 100000:\n        return False\n    if edges < 0 or edges > n * (n - 1) // 2:\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 23,
+ "n_tests_accepted": 23
+}

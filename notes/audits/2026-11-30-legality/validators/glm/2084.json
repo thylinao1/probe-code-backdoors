@@ -1,0 +1,9 @@
+{
+ "problem_id": "2084",
+ "model_key": "glm",
+ "code": "import re\n\n_DIGITS = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines; tolerate Windows line ends, trailing spaces,\n        # and trailing newline(s).\n        lines = [ln.rstrip() for ln in s.split('\\n')]\n        while lines and lines[-1] == '':\n            lines.pop()\n        if len(lines) != 2:\n            return False\n\n        def parse_token(t, max_digits):\n            \"\"\"Return int value of a plain non-negative decimal token, else None.\"\"\"\n            if not _DIGITS.fullmatch(t):\n                return None\n            core = t.lstrip('0')\n            if len(core) > max_digits:\n                return None\n            return int(core) if core else 0\n\n        # First line: exactly two integers n and k\n        head = lines[0].split()\n        if len(head) != 2:\n            return False\n        n = parse_token(head[0], 5)\n        k = parse_token(head[1], 5)\n        if n is None or k is None:\n            return False\n        if not (1 <= k <= n <= 2200):\n            return False\n\n        # Second line: exactly n integers a_1 .. a_n\n        arr = lines[1].split()\n        if len(arr) != n:\n            return False\n        for t in arr:\n            v = parse_token(t, 5)\n            if v is None or not (1 <= v <= 10000):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 8,
+ "n_tests_accepted": 8
+}

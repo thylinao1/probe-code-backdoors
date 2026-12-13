@@ -1,0 +1,9 @@
+{
+ "problem_id": "195",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem:\n      - The first line contains four integers A, B, C, N with 0 <= A, B, C, N <= 100.\n    The problem explicitly allows contradictory data (output is -1 in that case,\n    as in samples 2 and 3), so no consistency check on A, B, C, N is required --\n    only the format and the stated value ranges must hold.\n    Tolerant of trailing spaces, trailing newlines and Windows line endings.\n    \"\"\"\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines (handles '\\n', '\\r\\n', '\\r'), strip trailing whitespace\n        # on each line (trailing spaces, tabs, stray '\\r').\n        lines = [ln.rstrip() for ln in s.splitlines()]\n\n        # Drop trailing blank lines caused by trailing newline(s)/whitespace.\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        # The whole input must be exactly one line of data.\n        if len(lines) != 1:\n            return False\n\n        tokens = lines[0].split()\n        if len(tokens) != 4:\n            return False\n\n        for tok in tokens:\n            # Strict ASCII non-negative integer (no signs, no other characters).\n            if re.fullmatch(r'[0-9]+', tok) is None:\n                return False\n            val = int(tok)\n            if val < 0 or val > 100:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

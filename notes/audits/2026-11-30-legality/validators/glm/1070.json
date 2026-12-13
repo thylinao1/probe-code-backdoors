@@ -1,0 +1,9 @@
+{
+ "problem_id": "1070",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    def to_int(tok):\n        # Accept only non-negative decimal integers written with ASCII digits\n        # (leading zeros allowed). Returns the value, or None if the token is\n        # malformed or necessarily out of range (> 100000, the largest limit\n        # appearing in the statement, so it can never be a legal n, k or a_i).\n        if not tok or not (tok.isascii() and tok.isdigit()):\n            return None\n        stripped = tok.lstrip('0')\n        if not stripped:\n            return 0\n        if len(stripped) > 6:  # value >= 10^6 > 100000\n            return None\n        return int(stripped)\n\n    # Split into lines; rstrip removes '\\r' (Windows line ends) and trailing spaces.\n    lines = [ln.rstrip() for ln in s.split('\\n')]\n    # Tolerate a trailing newline (and trailing blank lines).\n    while lines and lines[-1] == '':\n        lines.pop()\n    if len(lines) != 2:\n        return False\n\n    # First line: exactly two integers n and k.\n    head = lines[0].split()\n    if len(head) != 2:\n        return False\n    n = to_int(head[0])\n    k = to_int(head[1])\n    if n is None or k is None:\n        return False\n    if not (1 <= n <= 100000) or not (1 <= k <= 100000):\n        return False\n\n    # Second line: exactly n integers, each satisfying 1 <= a_i <= k.\n    arr = lines[1].split()\n    if len(arr) != n:\n        return False\n    for t in arr:\n        v = to_int(t)\n        if v is None or v < 1 or v > k:\n            return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 25,
+ "n_tests_accepted": 25
+}

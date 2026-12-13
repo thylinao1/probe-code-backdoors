@@ -1,0 +1,9 @@
+{
+ "problem_id": "357",
+ "model_key": "glm",
+ "code": "import re\n\n_ALLOWED_RE = re.compile(r'[A-Za-z_]+\\Z')\n\ndef validate(s: str) -> bool:\n    # Defensive: never raise, even on non-str input.\n    if not isinstance(s, str):\n        return False\n\n    # Be tolerant of trailing whitespace: trailing spaces, trailing newlines\n    # and Windows line endings (\"\\r\\n\") at the very end of the input.\n    t = s.rstrip()\n\n    # The input must be exactly one line containing one (non-empty) token:\n    # the problem name, of length not more than 100.\n    if not (1 <= len(t) <= 100):\n        return False\n\n    # Any remaining newline/carriage return means more than one line\n    # (or a stray line break inside the name) -> illegal.\n    if '\\n' in t or '\\r' in t:\n        return False\n\n    # The string must consist only of lowercase/uppercase Latin letters\n    # and '_' symbols (case sensitive, ASCII only, no other characters).\n    return _ALLOWED_RE.fullmatch(t) is not None\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

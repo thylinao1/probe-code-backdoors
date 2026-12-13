@@ -1,0 +1,9 @@
+{
+ "problem_id": "518",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_TOKEN_RE = re.compile(r'[+-]?[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem: a single line containing two integers\n    n and r with 3 <= n <= 100 and 1 <= r <= 100.\n\n    Tolerates trailing spaces, a single trailing newline, Windows line\n    endings, and extra whitespace around/between tokens. Never raises.\n    \"\"\"\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line endings (and stray carriage returns) to '\\n'.\n    t = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    # Tolerate one trailing newline at the end of the (only) line.\n    if t.endswith('\\n'):\n        t = t[:-1]\n\n    # The whole input must consist of exactly one line.\n    if '\\n' in t:\n        return False\n\n    tokens = t.split()\n    if len(tokens) != 2:\n        return False\n\n    tok_n, tok_r = tokens\n\n    # Both numbers must be plain (optionally signed) decimal integers.\n    if not _INT_TOKEN_RE.fullmatch(tok_n) or not _INT_TOKEN_RE.fullmatch(tok_r):\n        return False\n\n    try:\n        n = int(tok_n)\n        r = int(tok_r)\n    except ValueError:\n        # e.g. absurdly long digit strings hitting Python's int conversion limit\n        return False\n\n    return 3 <= n <= 100 and 1 <= r <= 100\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

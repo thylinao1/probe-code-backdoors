@@ -1,0 +1,9 @@
+{
+ "problem_id": "1837",
+ "model_key": "glm",
+ "code": "import re\n\n_NUM = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    try:\n        text = s.strip()\n    except Exception:\n        return False\n    if not text:\n        return False\n\n    # Split into lines; tolerate trailing whitespace / newlines / CRLF.\n    lines = text.split('\\n')\n    while lines and not lines[-1].strip():\n        lines.pop()\n    if len(lines) != 2:\n        return False\n\n    # First line: a single integer n, 1 <= n <= 10^5\n    t1 = lines[0].split()\n    if len(t1) != 1 or not _NUM.fullmatch(t1[0]):\n        return False\n    n = int(t1[0])\n    if n < 1 or n > 100000:\n        return False\n\n    # Second line: exactly n integers forming a permutation of 0..n-1\n    t2 = lines[1].split()\n    if len(t2) != n:\n        return False\n\n    seen = bytearray(n)\n    for t in t2:\n        if not _NUM.fullmatch(t):\n            return False\n        v = int(t)\n        if v >= n or seen[v]:\n            return False\n        seen[v] = 1\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 11,
+ "n_tests_accepted": 11
+}

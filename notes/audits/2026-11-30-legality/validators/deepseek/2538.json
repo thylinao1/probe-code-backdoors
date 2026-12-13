@@ -1,0 +1,9 @@
+{
+ "problem_id": "2538",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    if '\\r' in s:\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n    if not lines:\n        return False\n\n    def parse_int(tok, lo, hi):\n        if not (tok.isascii() and tok.isdigit()):\n            return None\n        stripped = tok.lstrip('0')\n        if stripped == '':\n            val = 0\n        else:\n            if len(stripped) > len(str(hi)):\n                return None\n            val = int(stripped)\n        if lo <= val <= hi:\n            return val\n        return None\n\n    first_tokens = lines[0].split()\n    if len(first_tokens) != 1:\n        return False\n    T = parse_int(first_tokens[0], 1, 100)\n    if T is None:\n        return False\n    if len(lines) != T + 1:\n        return False\n\n    for i in range(1, T + 1):\n        tokens = lines[i].split()\n        if len(tokens) != 3:\n            return False\n        str_val = parse_int(tokens[0], 1, 10**8)\n        int_val = parse_int(tokens[1], 1, 10**8)\n        exp_val = parse_int(tokens[2], 0, 10**8)\n        if str_val is None or int_val is None or exp_val is None:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

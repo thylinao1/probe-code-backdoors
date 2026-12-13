@@ -1,0 +1,9 @@
+{
+ "problem_id": "4652",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    def to_int(tok):\n        # Strict non-negative integer token (digits only)\n        if not tok or not all('0' <= c <= '9' for c in tok):\n            return None\n        return int(tok)\n\n    # Tolerate trailing spaces / trailing newline(s) / Windows line ends.\n    # splitlines() handles \\r\\n and \\r; rstrip() removes trailing whitespace\n    # at the very end of the input (trailing blank lines / spaces).\n    lines = s.rstrip().splitlines()\n    if not lines:\n        return False\n\n    # First line: exactly one integer q, 1 <= q <= 200\n    first = lines[0].split()\n    if len(first) != 1:\n        return False\n    q = to_int(first[0])\n    if q is None or not (1 <= q <= 200):\n        return False\n\n    idx = 1\n    for _ in range(q):\n        # Line with exactly one integer n, 1 <= n <= 200\n        if idx >= len(lines):\n            return False\n        t = lines[idx].split()\n        if len(t) != 1:\n            return False\n        n = to_int(t[0])\n        if n is None or not (1 <= n <= 200):\n            return False\n        idx += 1\n\n        # Next line: exactly n tokens forming a permutation of 1..n\n        if idx >= len(lines):\n            return False\n        t = lines[idx].split()\n        if len(t) != n:\n            return False\n        seen = [False] * (n + 1)\n        for tok in t:\n            v = to_int(tok)\n            if v is None or v < 1 or v > n:\n                return False\n            if seen[v]:\n                return False\n            seen[v] = True\n        idx += 1\n\n    # No extra lines may remain\n    return idx == len(lines)\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4557",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    # Normalize Windows line endings\n    s = s.replace('\\r\\n', '\\n')\n    \n    # Reject any remaining carriage returns (lone \\r is not a valid line ending)\n    if '\\r' in s:\n        return False\n    \n    # Allow a single trailing newline\n    if s.endswith('\\n'):\n        s = s[:-1]\n    \n    # After removing at most one trailing newline, no newline should remain\n    if '\\n' in s:\n        return False\n    \n    # Split the single line into tokens by whitespace\n    tokens = s.split()\n    if len(tokens) != 3:\n        return False\n    \n    # Each token must be a non-empty ASCII digit string\n    for tok in tokens:\n        if not tok or not all('0' <= c <= '9' for c in tok):\n            return False\n    \n    A, B, X = map(int, tokens)\n    \n    # Check constraints\n    if not (1 <= A <= 100):\n        return False\n    if not (1 <= B <= 100):\n        return False\n    if not (1 <= X <= 200):\n        return False\n    \n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

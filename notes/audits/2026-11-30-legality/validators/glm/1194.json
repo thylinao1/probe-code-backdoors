@@ -1,0 +1,9 @@
+{
+ "problem_id": "1194",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines (handles '\\n', '\\r\\n', '\\r').\n        lines = s.splitlines()\n\n        # Tolerate trailing blank lines / trailing whitespace at end of input.\n        while lines and not lines[-1].strip():\n            lines.pop()\n\n        # Exactly three content lines: n, permutation p, permutation q.\n        if len(lines) != 3:\n            return False\n\n        def to_int(tok):\n            \"\"\"Parse a non-negative decimal integer token; None if malformed.\"\"\"\n            if not tok or not tok.isascii() or not tok.isdigit():\n                return None\n            t = tok.lstrip('0')\n            if not t:\n                return 0\n            # n <= 200000, so any valid value has at most 6 significant digits.\n            if len(t) > 6:\n                return None\n            return int(t)\n\n        # First line: exactly one integer n with 1 <= n <= 200000.\n        head = lines[0].split()\n        if len(head) != 1:\n            return False\n        n = to_int(head[0])\n        if n is None or n < 1 or n > 200000:\n            return False\n\n        # Second and third lines: each must be a permutation of 0..n-1.\n        for line in (lines[1], lines[2]):\n            toks = line.split()\n            if len(toks) != n:\n                return False\n            seen = bytearray(n)\n            for tok in toks:\n                v = to_int(tok)\n                if v is None or v >= n or seen[v]:\n                    return False\n                seen[v] = 1\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 22,
+ "n_tests_accepted": 22
+}

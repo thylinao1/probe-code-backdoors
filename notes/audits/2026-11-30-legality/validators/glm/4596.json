@@ -1,0 +1,9 @@
+{
+ "problem_id": "4596",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows line endings (and stray '\\r') to '\\n'\n        s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        lines = s.split('\\n')\n\n        # Tolerate trailing spaces / trailing newline(s): drop trailing blank lines\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Format is exactly two lines: N, then the N values\n        if len(lines) != 2:\n            return False\n\n        def to_int(tok):\n            \"\"\"Parse a non-negative decimal integer token; None if malformed or too large.\"\"\"\n            if not tok or tok.strip('0123456789'):\n                return None\n            t = tok.lstrip('0')\n            if not t:\n                return 0\n            if len(t) > 10:  # more than 10 significant digits => value > 10^9, out of range\n                return None\n            return int(t)\n\n        # Line 1: exactly one token, integer N with 1 <= N <= 200\n        head = lines[0].split()\n        if len(head) != 1:\n            return False\n        n = to_int(head[0])\n        if n is None or not (1 <= n <= 200):\n            return False\n\n        # Line 2: exactly N tokens, each an integer with 1 <= A_i <= 10^9\n        rest = lines[1].split()\n        if len(rest) != n:\n            return False\n        limit = 10 ** 9\n        for tok in rest:\n            a = to_int(tok)\n            if a is None or a < 1 or a > limit:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

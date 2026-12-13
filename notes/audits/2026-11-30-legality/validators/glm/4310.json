@@ -1,0 +1,9 @@
+{
+ "problem_id": "4310",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[+-]?[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem:\n      - A single line containing three integers A_1 A_2 A_3\n      - 1 <= A_i <= 100 for each i\n    Tolerant of trailing spaces, trailing newlines, and Windows line ends.\n    Never raises; returns False for anything unparsable or out of constraints.\n    \"\"\"\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows (CRLF) and old-Mac (CR) line endings to '\\n'\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    # Tolerate trailing whitespace: trailing spaces and trailing newline(s)\n    s = s.rstrip()\n\n    if not s:\n        return False\n\n    # The format is a single line: \"A_1 A_2 A_3\".\n    # Any remaining internal newline means extra lines -> invalid.\n    if '\\n' in s:\n        return False\n\n    tokens = s.split()\n    if len(tokens) != 3:\n        return False\n\n    for tok in tokens:\n        # Must be a plain (ASCII) integer, optionally signed\n        if _INT_RE.fullmatch(tok) is None:\n            return False\n        try:\n            v = int(tok)\n        except ValueError:\n            # Extremely long digit strings may exceed int-parsing limits\n            return False\n        # Constraint: 1 <= A_i <= 100\n        if v < 1 or v > 100:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 12,
+ "n_tests_accepted": 12
+}

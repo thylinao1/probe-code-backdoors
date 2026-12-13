@@ -1,0 +1,9 @@
+{
+ "problem_id": "2387",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    n = len(s)\n    i = 0\n    # Read first line\n    j = s.find('\\n', i)\n    if j == -1:\n        first = s[i:]\n        i = n\n    else:\n        first = s[i:j]\n        if first.endswith('\\r'):\n            first = first[:-1]\n        i = j + 1\n\n    # Parse N\n    end = len(first)\n    while end > 0 and first[end-1] == ' ':\n        end -= 1\n    if end == 0:\n        return False\n    N = 0\n    for k in range(end):\n        c = first[k]\n        if c < '0' or c > '9':\n            return False\n        N = N * 10 + (ord(c) - 48)\n        if N > 10**6:\n            return False\n    if N < 1:\n        return False\n\n    total_len = 0\n    for _ in range(N):\n        if i >= n:\n            return False\n        j = s.find('\\n', i)\n        if j == -1:\n            line = s[i:]\n            i = n\n        else:\n            line = s[i:j]\n            if line.endswith('\\r'):\n                line = line[:-1]\n            i = j + 1\n\n        end = len(line)\n        while end > 0 and line[end-1] == ' ':\n            end -= 1\n        if end == 0:\n            return False\n        for k in range(end):\n            c = line[k]\n            if c != '(' and c != ')':\n                return False\n        total_len += end\n        if total_len > 10**6:\n            return False\n\n    if i < n:\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

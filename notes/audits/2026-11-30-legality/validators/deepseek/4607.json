@@ -1,0 +1,9 @@
+{
+ "problem_id": "4607",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not s.isascii():\n        return False\n    if s.endswith('\\r\\n'):\n        s = s[:-2]\n    elif s.endswith('\\n'):\n        s = s[:-1]\n    if '\\n' in s or '\\r' in s:\n        return False\n    tokens = s.split()\n    if len(tokens) != 2:\n        return False\n    a_str, b_str = tokens\n    if not (a_str.isdigit() and b_str.isdigit()):\n        return False\n    try:\n        a = int(a_str)\n        b = int(b_str)\n    except ValueError:\n        return False\n    if not (1 <= a <= 12):\n        return False\n    if not (1 <= b <= 31):\n        return False\n    days_in_month = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]\n    if b > days_in_month[a]:\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

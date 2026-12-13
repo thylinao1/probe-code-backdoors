@@ -1,0 +1,9 @@
+{
+ "problem_id": "4706",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the 3x3 grid diagonal problem.\n\n    Expected format:\n        c11c12c13\n        c21c22c23\n        c31c32c33\n\n    - Exactly 3 lines.\n    - Each line is exactly 3 lowercase English letters (a-z).\n    - Tolerates trailing spaces, a trailing newline (and blank trailing lines),\n      and Windows line endings (\\r\\n / \\r).\n    - Never raises; returns False on any parse/constraint violation.\n    \"\"\"\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows / old-Mac line endings to '\\n'.\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n        # Split into lines and tolerate trailing whitespace on each line.\n        lines = [ln.rstrip() for ln in text.split('\\n')]\n\n        # Drop trailing empty lines caused by a trailing newline / trailing spaces.\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        # Must be exactly 3 lines.\n        if len(lines) != 3:\n            return False\n\n        for ln in lines:\n            # Each line must be exactly 3 characters.\n            if len(ln) != 3:\n                return False\n            # Each character must be a lowercase English letter.\n            for ch in ln:\n                if ch < 'a' or ch > 'z':\n                    return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4677",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    raw = s\n    if '\\r' in raw:\n        raw = raw.replace('\\r\\n', '\\n')\n        if '\\r' in raw:\n            return False\n    lines = raw.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n    if len(lines) != 1:\n        return False\n    line = lines[0].rstrip(' ')\n    if not (1 <= len(line) <= 10):\n        return False\n    for ch in line:\n        if ch not in '01B':\n            return False\n    stack = []\n    for ch in line:\n        if ch == 'B':\n            if stack:\n                stack.pop()\n        else:\n            stack.append(ch)\n    if not stack:\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

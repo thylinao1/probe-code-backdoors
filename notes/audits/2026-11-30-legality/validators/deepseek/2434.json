@@ -1,0 +1,9 @@
+{
+ "problem_id": "2434",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        lines = s.splitlines()\n        if not lines:\n            return False\n\n        first_parts = lines[0].split()\n        if len(first_parts) != 1:\n            return False\n\n        t = int(first_parts[0])\n        if not (1 <= t <= 10000):\n            return False\n\n        if len(lines) != t + 1:\n            return False\n\n        for line in lines[1:]:\n            parts = line.split()\n            if len(parts) != 2:\n                return False\n\n            n = int(parts[0])\n            m = int(parts[1])\n\n            if not (3 <= m < n <= 100):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

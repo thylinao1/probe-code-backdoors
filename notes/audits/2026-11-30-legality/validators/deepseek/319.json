@@ -1,0 +1,9 @@
+{
+ "problem_id": "319",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    if '\\r' in s:\n        s2 = s.replace('\\r\\n', '\\n')\n        if '\\r' in s2:\n            return False\n    else:\n        s2 = s\n\n    lines = s2.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n\n    if not lines:\n        return False\n\n    first = lines[0].rstrip()\n    if first == '' or first[0].isspace():\n        return False\n\n    parts = first.split()\n    if len(parts) != 2:\n        return False\n\n    if not (all('0' <= c <= '9' for c in parts[0]) and\n            all('0' <= c <= '9' for c in parts[1])):\n        return False\n\n    try:\n        n = int(parts[0])\n        m = int(parts[1])\n    except ValueError:\n        return False\n\n    if not (1 <= n <= 2000 and 1 <= m <= 2000):\n        return False\n\n    if len(lines) != n + 1:\n        return False\n\n    col_counts = [0] * m\n    for i in range(1, n + 1):\n        line = lines[i].rstrip()\n        if len(line) != m:\n            return False\n        for j, ch in enumerate(line):\n            if ch == '1':\n                col_counts[j] += 1\n            elif ch != '0':\n                return False\n\n    for c in col_counts:\n        if c == 0:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

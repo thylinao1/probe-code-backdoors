@@ -1,0 +1,9 @@
+{
+ "problem_id": "4013",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[0-9]+\\Z')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize line endings (Windows \\r\\n, old Mac \\r) to \\n\n        s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n        # Split into lines, tolerating trailing spaces on each line\n        lines = [ln.rstrip() for ln in s.split('\\n')]\n\n        # Tolerate trailing newline(s) / blank trailing lines\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        # Format is strictly line based: line 1 -> n, line 2 -> n integers\n        if len(lines) != 2:\n            return False\n\n        # ---- First line: exactly one integer n, 2 <= n <= 10^5 ----\n        first = lines[0].split()\n        if len(first) != 1:\n            return False\n        if not _INT_RE.match(first[0]):\n            return False\n        n = int(first[0])\n        if n < 2 or n > 100000:\n            return False\n\n        # ---- Second line: exactly n integers, each 1 <= a_i <= 10^5 ----\n        second = lines[1].split()\n        if len(second) != n:\n            return False\n        for tok in second:\n            if not _INT_RE.match(tok):\n                return False\n            v = int(tok)\n            if v < 1 or v > 100000:\n                return False\n\n        # n >= 2 guarantees removing one element is possible; the answer\n        # (min instability after removing exactly one element) always exists,\n        # so no further check is needed.\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

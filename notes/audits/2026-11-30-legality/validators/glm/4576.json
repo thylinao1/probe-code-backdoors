@@ -1,0 +1,9 @@
+{
+ "problem_id": "4576",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines; strip() handles trailing spaces, '\\r' (Windows line\n        # ends), tabs and other surrounding whitespace on each line.\n        lines = s.split('\\n')\n        toks = [ln.strip() for ln in lines]\n\n        # Tolerate trailing empty lines (e.g. final newline(s)), but nothing else.\n        while toks and toks[-1] == '':\n            toks.pop()\n\n        # Format: exactly 4 lines, each with exactly one token.\n        if len(toks) != 4:\n            return False\n\n        vals = []\n        for t in toks:\n            # Must be a single integer token (no internal whitespace).\n            if not re.fullmatch(r'[+-]?[0-9]+', t):\n                return False\n            vals.append(int(t))\n\n        A, B, C, X = vals\n\n        # 0 <= A, B, C <= 50\n        if not (0 <= A <= 50):\n            return False\n        if not (0 <= B <= 50):\n            return False\n        if not (0 <= C <= 50):\n            return False\n\n        # A + B + C >= 1\n        if A + B + C < 1:\n            return False\n\n        # 50 <= X <= 20000\n        if not (50 <= X <= 20000):\n            return False\n\n        # X is a multiple of 50\n        if X % 50 != 0:\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

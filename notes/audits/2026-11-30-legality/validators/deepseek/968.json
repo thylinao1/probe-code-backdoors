@@ -1,0 +1,9 @@
+{
+ "problem_id": "968",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n    for i in range(len(lines)):\n        if lines[i].endswith('\\r'):\n            lines[i] = lines[i][:-1]\n        if '\\r' in lines[i]:\n            return False\n    if not lines:\n        return False\n    tokens = lines[0].split()\n    if len(tokens) != 1:\n        return False\n    tok = tokens[0]\n    if not (tok.isdigit() and tok.isascii()):\n        return False\n    n = int(tok)\n    if not (1 <= n <= 100000):\n        return False\n    expected_lines = n + 2\n    if len(lines) != expected_lines:\n        return False\n    seen_strings = set()\n    for i in range(1, n + 1):\n        line = lines[i]\n        tokens = line.split()\n        if len(tokens) != 2:\n            return False\n        for token in tokens:\n            if not (1 <= len(token) <= 50):\n                return False\n            for c in token:\n                if c < 'a' or c > 'z':\n                    return False\n            if token in seen_strings:\n                return False\n            seen_strings.add(token)\n    line = lines[n + 1]\n    tokens = line.split()\n    if len(tokens) != n:\n        return False\n    seen_p = [False] * (n + 1)\n    for token in tokens:\n        if not (token.isdigit() and token.isascii()):\n            return False\n        val = int(token)\n        if val < 1 or val > n:\n            return False\n        if seen_p[val]:\n            return False\n        seen_p[val] = True\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 27,
+ "n_tests_accepted": 27
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4619",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines (handles \\n, \\r\\n, \\r), strip surrounding whitespace\n        lines = [ln.strip() for ln in s.splitlines()]\n        # Tolerate trailing newline(s): drop trailing empty lines\n        while lines and lines[-1] == '':\n            lines.pop()\n        if not lines:\n            return False\n\n        def to_int(tok):\n            # Strict non-negative integer token (ASCII digits only)\n            if not tok or not all(c in '0123456789' for c in tok):\n                return None\n            return int(tok)\n\n        # First line: W H N\n        first = lines[0].split()\n        if len(first) != 3:\n            return False\n        W = to_int(first[0])\n        H = to_int(first[1])\n        N = to_int(first[2])\n        if W is None or H is None or N is None:\n            return False\n        if not (1 <= W <= 100 and 1 <= H <= 100 and 1 <= N <= 100):\n            return False\n\n        # Exactly N point lines must follow\n        if len(lines) != 1 + N:\n            return False\n\n        for i in range(1, N + 1):\n            parts = lines[i].split()\n            if len(parts) != 3:\n                return False\n            x = to_int(parts[0])\n            y = to_int(parts[1])\n            a = to_int(parts[2])\n            if x is None or y is None or a is None:\n                return False\n            if not (0 <= x <= W and 0 <= y <= H):\n                return False\n            if a not in (1, 2, 3, 4):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

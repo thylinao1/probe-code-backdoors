@@ -1,0 +1,9 @@
+{
+ "problem_id": "1932",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize line endings: Windows CRLF -> LF, stray CR -> LF.\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n    lines = s.split('\\n')\n\n    # Tolerate trailing whitespace: drop trailing blank (whitespace-only) lines.\n    while lines and not lines[-1].strip():\n        lines.pop()\n\n    if not lines:\n        return False\n\n    # First line: exactly one token, which must be a non-negative integer literal.\n    first = lines[0].split()\n    if len(first) != 1:\n        return False\n    tok = first[0]\n    if not tok or not all('0' <= c <= '9' for c in tok):\n        return False\n    n = int(tok)\n    if n < 1 or n > 200000:\n        return False\n\n    # Exactly n polyhedron-name lines must follow.\n    if len(lines) != n + 1:\n        return False\n\n    names = frozenset((\n        'Tetrahedron',\n        'Cube',\n        'Octahedron',\n        'Dodecahedron',\n        'Icosahedron',\n    ))\n\n    for i in range(1, n + 1):\n        # Each line must contain exactly one token equal to a valid name\n        # (strip tolerates surrounding whitespace; any internal whitespace\n        # or extra token prevents the set match).\n        if lines[i].strip() not in names:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 9,
+ "n_tests_accepted": 9
+}

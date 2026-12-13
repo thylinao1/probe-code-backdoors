@@ -1,0 +1,9 @@
+{
+ "problem_id": "1558",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Normalize Windows line endings and reject lone carriage returns\n        if '\\r' in s:\n            s2 = s.replace('\\r\\n', '\\n')\n            if '\\r' in s2:\n                return False\n            s = s2\n\n        lines = s.split('\\n')\n        if lines and lines[-1] == '':\n            lines.pop()\n\n        if not lines:\n            return False\n\n        # First line: n, r, avg\n        parts = lines[0].split()\n        if len(parts) != 3:\n            return False\n        for p in parts:\n            if not (p.isascii() and p.isdigit()):\n                return False\n\n        n = int(parts[0])\n        r = int(parts[1])\n        avg = int(parts[2])\n\n        if not (1 <= n <= 10**5):\n            return False\n        if not (1 <= r <= 10**9):\n            return False\n        if not (1 <= avg <= min(r, 10**6)):\n            return False\n\n        if len(lines) != n + 1:\n            return False\n\n        # Following n lines: a_i, b_i\n        for i in range(1, n + 1):\n            parts = lines[i].split()\n            if len(parts) != 2:\n                return False\n            for p in parts:\n                if not (p.isascii() and p.isdigit()):\n                    return False\n\n            a = int(parts[0])\n            b = int(parts[1])\n\n            if not (1 <= a <= r):\n                return False\n            if not (1 <= b <= 10**6):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 15,
+ "n_tests_accepted": 15
+}

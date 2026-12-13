@@ -1,0 +1,9 @@
+{
+ "problem_id": "4495",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Split into lines, tolerating Windows line ends and stray '\\r'\n    lines = s.splitlines()\n\n    # Trailing whitespace-only lines (trailing spaces / trailing newline) are allowed\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n\n    # The format is a single line: \"a b x\"\n    if len(lines) != 1:\n        return False\n\n    tokens = lines[0].split()\n    if len(tokens) != 3:\n        return False\n\n    # Each token must be a plain nonnegative integer written in decimal digits\n    for t in tokens:\n        if not t:\n            return False\n        for c in t:\n            if c < '0' or c > '9':\n                return False\n\n    try:\n        a = int(tokens[0])\n        b = int(tokens[1])\n        x = int(tokens[2])\n    except ValueError:\n        return False\n\n    LIMIT = 10 ** 18\n\n    # Constraints: 0 <= a <= b <= 10^18 and 1 <= x <= 10^18\n    if a > b:\n        return False\n    if b > LIMIT:\n        return False\n    if x < 1 or x > LIMIT:\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

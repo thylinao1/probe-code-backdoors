@@ -1,0 +1,9 @@
+{
+ "problem_id": "4557",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines; tolerate Windows line endings and trailing blank lines.\n        lines = s.split('\\n')\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Format: a single line \"A B X\"\n        if len(lines) != 1:\n            return False\n\n        tokens = lines[0].split()\n        if len(tokens) != 3:\n            return False\n\n        vals = []\n        for t in tokens:\n            # Must be an integer written with ASCII digits (optional sign)\n            if re.fullmatch(r'[+-]?[0-9]+', t) is None:\n                return False\n            vals.append(int(t))\n\n        a, b, x = vals\n\n        # Constraints: 1 <= A <= 100, 1 <= B <= 100, 1 <= X <= 200\n        if not (1 <= a <= 100):\n            return False\n        if not (1 <= b <= 100):\n            return False\n        if not (1 <= x <= 200):\n            return False\n\n        # No further guarantees in the statement: X may or may not be\n        # achievable (A <= X <= A+B); both YES and NO are valid outputs,\n        # so no extra relation between A, B, X is required.\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

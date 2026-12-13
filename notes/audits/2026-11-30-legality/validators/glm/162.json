@@ -1,0 +1,9 @@
+{
+ "problem_id": "162",
+ "model_key": "glm",
+ "code": "import re\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerating trailing whitespace / newlines / \\r\\n\n        lines = s.split('\\n')\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Format: exactly two lines\n        if len(lines) != 2:\n            return False\n\n        # ---- Line 1: n and k ----\n        tok1 = lines[0].split()\n        if len(tok1) != 2:\n            return False\n        for t in tok1:\n            if not re.fullmatch(r'[0-9]+', t):\n                return False\n        n = int(tok1[0])\n        k = int(tok1[1])\n        if not (1 <= n <= 100):\n            return False\n        if not (1 <= k <= 100):\n            return False\n\n        # ---- Line 2: n integers a_i ----\n        tok2 = lines[1].split()\n        if len(tok2) != n:\n            return False\n        for t in tok2:\n            if not re.fullmatch(r'[0-9]+', t):\n                return False\n        a = [int(t) for t in tok2]\n        for x in a:\n            if x < 1 or x > 100:\n                return False\n\n        # ---- Guarantee: some bucket allows watering in an integer number\n        # of hours.  Each hour exactly a_i length is watered without\n        # overlap, so covering length k requires a_i * t = k, i.e. a_i | k.\n        if not any(k % x == 0 for x in a):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

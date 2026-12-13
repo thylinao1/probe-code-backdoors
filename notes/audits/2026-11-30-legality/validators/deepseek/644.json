@@ -1,0 +1,9 @@
+{
+ "problem_id": "644",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n    if not lines:\n        return False\n    first = lines[0].rstrip()\n    if not first:\n        return False\n    if first[0].isspace():\n        return False\n    tokens = first.split()\n    if len(tokens) != 1:\n        return False\n    l_str = tokens[0]\n    if not l_str.isdigit():\n        return False\n    l = int(l_str)\n    if not (1 <= l <= 100000):\n        return False\n    if len(lines) != l + 1:\n        return False\n    depth = 0\n    for i in range(1, l + 1):\n        line = lines[i].rstrip()\n        if not line:\n            return False\n        if line[0].isspace():\n            return False\n        tokens = line.split()\n        if len(tokens) == 1:\n            cmd = tokens[0]\n            if cmd == 'add':\n                pass\n            elif cmd == 'end':\n                if depth == 0:\n                    return False\n                depth -= 1\n            else:\n                return False\n        elif len(tokens) == 2:\n            if tokens[0] != 'for':\n                return False\n            n_str = tokens[1]\n            if not n_str.isdigit():\n                return False\n            n = int(n_str)\n            if not (1 <= n <= 100):\n                return False\n            depth += 1\n        else:\n            return False\n    if depth != 0:\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 38,
+ "n_tests_accepted": 38
+}

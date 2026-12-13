@@ -1,0 +1,9 @@
+{
+ "problem_id": "4548",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        lines = s.splitlines()\n        if len(lines) != 2:\n            return False\n        \n        tokens1 = lines[0].split()\n        if len(tokens1) != 3:\n            return False\n        for tok in tokens1:\n            if not tok or not all('0' <= c <= '9' for c in tok):\n                return False\n        \n        N = int(tokens1[0])\n        M = int(tokens1[1])\n        X = int(tokens1[2])\n        \n        if not (1 <= N <= 100):\n            return False\n        if not (1 <= M <= 100):\n            return False\n        if not (1 <= X <= N - 1):\n            return False\n        \n        tokens2 = lines[1].split()\n        if len(tokens2) != M:\n            return False\n        \n        A = []\n        for tok in tokens2:\n            if not tok or not all('0' <= c <= '9' for c in tok):\n                return False\n            A.append(int(tok))\n        \n        prev = 0\n        for a in A:\n            if not (1 <= a <= N):\n                return False\n            if a <= prev:\n                return False\n            if a == X or a == N:\n                return False\n            prev = a\n        \n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4211",
+ "model_key": "glm",
+ "code": "import re\n\n_DIGITS = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows / old-Mac line endings, then tolerate trailing\n        # spaces and a trailing newline.\n        s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        s = s.rstrip()\n        if not s:\n            return False\n\n        lines = s.split('\\n')\n\n        # Format is strictly line based: line 1 -> N, line 2 -> B_1..B_{N-1}\n        if len(lines) != 2:\n            return False\n\n        # ---- First line: single integer N, 2 <= N <= 100 ----\n        first = lines[0].split()\n        if len(first) != 1:\n            return False\n        if not _DIGITS.fullmatch(first[0]):\n            return False\n        n = int(first[0])\n        if n < 2 or n > 100:\n            return False\n\n        # ---- Second line: exactly N-1 integers B_i, 0 <= B_i <= 10^5 ----\n        second = lines[1].split()\n        if len(second) != n - 1:\n            return False\n        for t in second:\n            if not _DIGITS.fullmatch(t):\n                return False\n            # B_i >= 0 is guaranteed by the digits-only pattern; check upper bound.\n            if int(t) > 100000:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 15,
+ "n_tests_accepted": 15
+}

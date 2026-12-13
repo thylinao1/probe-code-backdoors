@@ -1,0 +1,9 @@
+{
+ "problem_id": "50",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if '\\r' in s:\n            s2 = s.replace('\\r\\n', '\\n')\n            if '\\r' in s2:\n                return False\n        else:\n            s2 = s\n\n        lines = s2.split('\\n')\n        if lines and lines[-1] == '':\n            lines.pop()\n        if len(lines) != 3:\n            return False\n\n        def is_int_token(t: str) -> bool:\n            if not t:\n                return False\n            for c in t:\n                if c < '0' or c > '9':\n                    return False\n            return True\n\n        parts = lines[0].split()\n        if len(parts) != 3:\n            return False\n        for p in parts:\n            if not is_int_token(p):\n                return False\n        n = int(parts[0])\n        m = int(parts[1])\n        r = int(parts[2])\n        if not (1 <= n <= 30 and 1 <= m <= 30 and 1 <= r <= 1000):\n            return False\n\n        parts = lines[1].split()\n        if len(parts) != n:\n            return False\n        for p in parts:\n            if not is_int_token(p):\n                return False\n            v = int(p)\n            if not (1 <= v <= 1000):\n                return False\n\n        parts = lines[2].split()\n        if len(parts) != m:\n            return False\n        for p in parts:\n            if not is_int_token(p):\n                return False\n            v = int(p)\n            if not (1 <= v <= 1000):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

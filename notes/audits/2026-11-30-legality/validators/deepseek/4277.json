@@ -1,0 +1,9 @@
+{
+ "problem_id": "4277",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line endings\n    s = s.replace('\\r\\n', '\\n')\n    lines = s.split('\\n')\n\n    # Allow exactly one trailing newline\n    if lines and lines[-1] == '':\n        lines.pop()\n\n    if len(lines) != 1:\n        return False\n\n    line = lines[0]\n    tokens = line.split()\n    if len(tokens) != 3:\n        return False\n\n    for tok in tokens:\n        if not (tok.isascii() and tok.isdigit()):\n            return False\n\n    try:\n        N = int(tokens[0])\n        A = int(tokens[1])\n        B = int(tokens[2])\n    except ValueError:\n        return False\n\n    if not (1 <= N <= 20):\n        return False\n    if not (1 <= A <= 50):\n        return False\n    if not (1 <= B <= 50):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 13,
+ "n_tests_accepted": 13
+}

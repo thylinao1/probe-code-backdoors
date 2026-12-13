@@ -1,0 +1,9 @@
+{
+ "problem_id": "357",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    n = len(s)\n    if n == 0:\n        return False\n    i = n - 1\n    # Check for trailing newline (and optional preceding \\r for Windows)\n    if s[i] == '\\n':\n        i -= 1\n        if i >= 0 and s[i] == '\\r':\n            i -= 1\n    # Remove trailing spaces\n    while i >= 0 and s[i] == ' ':\n        i -= 1\n    length = i + 1\n    if length < 1 or length > 100:\n        return False\n    for j in range(length):\n        c = s[j]\n        if not (('a' <= c <= 'z') or ('A' <= c <= 'Z') or c == '_'):\n            return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

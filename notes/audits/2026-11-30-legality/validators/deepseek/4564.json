@@ -1,0 +1,9 @@
+{
+ "problem_id": "4564",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    return re.fullmatch(r'[a-z]{2,26} *(?:\\r\\n|\\n)?', s) is not None\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

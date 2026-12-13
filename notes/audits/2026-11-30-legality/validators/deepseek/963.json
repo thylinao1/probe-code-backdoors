@@ -1,0 +1,9 @@
+{
+ "problem_id": "963",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    s = s.replace('\\r\\n', '\\n')\n    if s.endswith('\\n'):\n        s = s[:-1]\n    lines = s.split('\\n')\n    if not lines:\n        return False\n    first_tokens = lines[0].split()\n    if len(first_tokens) != 2:\n        return False\n\n    def parse_int(tok):\n        if not tok.isdigit() or not tok.isascii():\n            return None\n        return int(tok)\n\n    N = parse_int(first_tokens[0])\n    K = parse_int(first_tokens[1])\n    if N is None or K is None:\n        return False\n    if not (2 <= N <= 200000):\n        return False\n    if not (1 <= K <= min(N, 10)):\n        return False\n    if len(lines) != K + 1:\n        return False\n\n    segments = []\n    for i in range(1, K + 1):\n        tokens = lines[i].split()\n        if len(tokens) != 2:\n            return False\n        L = parse_int(tokens[0])\n        R = parse_int(tokens[1])\n        if L is None or R is None:\n            return False\n        if not (1 <= L <= R <= N):\n            return False\n        segments.append((L, R))\n\n    for i in range(K):\n        L1, R1 = segments[i]\n        for j in range(i + 1, K):\n            L2, R2 = segments[j]\n            if max(L1, L2) <= min(R1, R2):\n                return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 28,
+ "n_tests_accepted": 28
+}

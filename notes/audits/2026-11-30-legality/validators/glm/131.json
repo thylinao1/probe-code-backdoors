@@ -1,0 +1,9 @@
+{
+ "problem_id": "131",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerating Windows line ends and other line breaks.\n        lines = s.splitlines()\n\n        # Tolerate trailing blank lines / trailing whitespace-only lines.\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Exactly three lines: n, the x array, the y array.\n        if len(lines) != 3:\n            return False\n\n        # ---- Line 1: single integer n, 1 <= n <= 50 ----\n        t1 = lines[0].split()\n        if len(t1) != 1:\n            return False\n        if not _INT_RE.fullmatch(t1[0]):\n            return False\n        n = int(t1[0])\n        if not (1 <= n <= 50):\n            return False\n\n        # ---- Lines 2 and 3: exactly n integers each, 0 <= value <= 1000 ----\n        for line in (lines[1], lines[2]):\n            toks = line.split()\n            if len(toks) != n:\n                return False\n            for tok in toks:\n                if not _INT_RE.fullmatch(tok):\n                    return False\n                v = int(tok)\n                if v < 0 or v > 1000:\n                    return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

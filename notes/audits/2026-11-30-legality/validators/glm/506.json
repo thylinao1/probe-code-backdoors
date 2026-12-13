@@ -1,0 +1,9 @@
+{
+ "problem_id": "506",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    try:\n        lines = s.split('\\n')\n    except Exception:\n        return False\n\n    # Tolerate trailing spaces and Windows line ends on each line\n    lines = [ln.rstrip() for ln in lines]\n\n    # Tolerate a trailing newline (drop trailing empty lines)\n    while lines and lines[-1] == '':\n        lines.pop()\n\n    # The format is line based: exactly one line containing two integers\n    if len(lines) != 1:\n        return False\n\n    tokens = lines[0].split()\n    if len(tokens) != 2:\n        return False\n\n    allowed = set('0123456789')\n    vals = []\n    for t in tokens:\n        # Strict integer tokens: ASCII digits only (no signs, spaces, unicode digits)\n        if not t or any(c not in allowed for c in t):\n            return False\n        core = t.lstrip('0')\n        # Values up to 10^12 have at most 13 significant digits;\n        # anything longer cannot satisfy a <= 10^12 (also avoids huge int parsing)\n        if len(core) > 13:\n            return False\n        vals.append(int(core) if core else 0)\n\n    a, b = vals\n\n    # Constraint: 1 <= b < a <= 10^12\n    if not (1 <= b < a <= 10 ** 12):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

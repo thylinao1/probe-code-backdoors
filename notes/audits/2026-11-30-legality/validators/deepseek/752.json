@@ -1,0 +1,9 @@
+{
+ "problem_id": "752",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        lines = s.split('\\n')\n        if lines and lines[-1] == '':\n            lines.pop()\n        if not lines:\n            return False\n\n        first = lines[0].strip()\n        parts = first.split()\n        if len(parts) != 1:\n            return False\n        n_str = parts[0]\n        if not n_str or not all('0' <= c <= '9' for c in n_str):\n            return False\n        n = int(n_str)\n        if not (1 <= n <= 100):\n            return False\n\n        if len(lines) != 1 + 2 * n:\n            return False\n\n        valid_sizes = {\n            \"M\", \"S\", \"L\",\n            \"XS\", \"XL\",\n            \"XXS\", \"XXL\",\n            \"XXXS\", \"XXXL\"\n        }\n\n        a_lengths = []\n        b_lengths = []\n\n        for i in range(n):\n            line = lines[1 + i].strip()\n            parts = line.split()\n            if len(parts) != 1:\n                return False\n            size = parts[0]\n            if size not in valid_sizes:\n                return False\n            a_lengths.append(len(size))\n\n        for i in range(n):\n            line = lines[1 + n + i].strip()\n            parts = line.split()\n            if len(parts) != 1:\n                return False\n            size = parts[0]\n            if size not in valid_sizes:\n                return False\n            b_lengths.append(len(size))\n\n        if sorted(a_lengths) != sorted(b_lengths):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 34,
+ "n_tests_accepted": 34
+}

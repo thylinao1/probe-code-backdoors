@@ -1,0 +1,9 @@
+{
+ "problem_id": "4564",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines (handles '\\n', '\\r\\n', '\\r'), tolerate trailing\n        # whitespace on each line, and drop trailing empty lines.\n        lines = s.splitlines()\n        lines = [ln.rstrip() for ln in lines]\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        # The input must consist of exactly one line: \"S\".\n        if len(lines) != 1:\n            return False\n\n        tokens = lines[0].split()\n        # Exactly one token is allowed on that line.\n        if len(tokens) != 1:\n            return False\n\n        S = tokens[0]\n\n        # Constraint: 2 <= |S| <= 26\n        if not (2 <= len(S) <= 26):\n            return False\n\n        # S consists of lowercase English letters only.\n        if re.fullmatch(r'[a-z]+', S) is None:\n            return False\n\n        # Note: whether all characters are distinct is the QUESTION the\n        # program must answer, not a guarantee about the input, so we\n        # deliberately do NOT check distinctness here.\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

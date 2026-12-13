@@ -1,0 +1,9 @@
+{
+ "problem_id": "4509",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Split into lines; splitlines handles \\n, \\r\\n, \\r\n        lines = s.splitlines()\n\n        # Tolerate trailing whitespace-only lines (trailing newline(s), spaces)\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        if not lines:\n            return False\n\n        # First line: exactly one token, the integer t\n        first = lines[0].split()\n        if len(first) != 1:\n            return False\n        tok = first[0]\n        if not tok or any(c not in '0123456789' for c in tok):\n            return False\n        t = int(tok)\n        if t < 1 or t > 1000:\n            return False\n\n        # Exactly t more lines, one test case per line\n        if len(lines) != t + 1:\n            return False\n\n        for i in range(1, t + 1):\n            parts = lines[i].split()\n            if len(parts) != 2:\n                return False\n            vals = []\n            for p in parts:\n                # Only plain ASCII digits (positive integers, no signs)\n                if not p or any(c not in '0123456789' for c in p):\n                    return False\n                vals.append(int(p))\n            n, k = vals\n            # Constraints: 2 <= n <= 10^9, 1 <= k <= 10^9\n            if n < 2 or n > 10**9:\n                return False\n            if k < 1 or k > 10**9:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

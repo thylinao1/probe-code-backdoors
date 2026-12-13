@@ -1,0 +1,9 @@
+{
+ "problem_id": "3861",
+ "model_key": "glm",
+ "code": "import re\nfrom math import isqrt\n\n_INT_RE = re.compile(r'-?[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows / old-Mac line endings to '\\n'\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        lines = text.split('\\n')\n\n        # Tolerate trailing spaces / trailing newline(s): drop trailing blank lines\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Format is line based: exactly two lines\n        if len(lines) != 2:\n            return False\n\n        # ---- First line: a single integer n, 1 <= n <= 1000 ----\n        first = lines[0].split()\n        if len(first) != 1:\n            return False\n        if not _INT_RE.fullmatch(first[0]):\n            return False\n        n = int(first[0])\n        if n < 1 or n > 1000:\n            return False\n\n        # ---- Second line: exactly n integers ----\n        rest = lines[1].split()\n        if len(rest) != n:\n            return False\n\n        has_non_square = False\n        for tok in rest:\n            if not _INT_RE.fullmatch(tok):\n                return False\n            v = int(tok)\n            if v < -1000000 or v > 1000000:\n                return False\n            # A perfect square is x = y^2 for some integer y:\n            # negative numbers are never perfect squares.\n            if v < 0:\n                has_non_square = True\n            else:\n                r = isqrt(v)\n                if r * r != v:\n                    has_non_square = True\n\n        # Guarantee: at least one element is not a perfect square\n        return has_non_square\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 35,
+ "n_tests_accepted": 35
+}

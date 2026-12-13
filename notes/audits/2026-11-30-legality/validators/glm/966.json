@@ -1,0 +1,9 @@
+{
+ "problem_id": "966",
+ "model_key": "glm",
+ "code": "import re\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem: a single line containing an integer y\n    with 1000 <= y <= 9000.\n\n    Tolerant of trailing spaces, trailing newlines and Windows line ends.\n    Never raises; returns False for anything malformed or out of range.\n    \"\"\"\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line endings (and old Mac CR) to '\\n'.\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    # Allow trailing whitespace / trailing newlines.\n    s = s.rstrip()\n\n    if not s:\n        return False\n\n    # The format is a single line, so after stripping trailing whitespace\n    # there must be exactly one line.\n    lines = s.split('\\n')\n    if len(lines) != 1:\n        return False\n\n    # The single line must contain exactly one token.\n    tokens = lines[0].split()\n    if len(tokens) != 1:\n        return False\n\n    token = tokens[0]\n\n    # Must be a plain non-negative integer literal (digits only):\n    # rejects signs, underscores, floats, non-ASCII digits, etc.\n    if not re.fullmatch(r'[0-9]+', token):\n        return False\n\n    try:\n        y = int(token)\n    except ValueError:\n        # e.g. absurdly long digit strings hitting Python's int limit\n        return False\n\n    # Stated constraint: 1000 <= y <= 9000.\n    # (For every such y the answer is guaranteed to exist, e.g. 9012 works\n    # for the whole range, so no extra existence check is needed.)\n    return 1000 <= y <= 9000\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 27,
+ "n_tests_accepted": 27
+}

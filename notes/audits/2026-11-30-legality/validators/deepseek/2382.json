@@ -1,0 +1,9 @@
+{
+ "problem_id": "2382",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if '\\r' in s:\n            s = s.replace('\\r\\n', '\\n')\n            if '\\r' in s:\n                return False\n        lines = s.split('\\n')\n        if lines and lines[-1] == '':\n            lines.pop()\n        if len(lines) != 2:\n            return False\n        line1, line2 = lines\n        tokens1 = line1.split()\n        if len(tokens1) != 1:\n            return False\n        tokenN = tokens1[0]\n        if not all('0' <= c <= '9' for c in tokenN):\n            return False\n        strippedN = tokenN.lstrip('0')\n        if strippedN == '':\n            return False\n        if len(strippedN) > 2:\n            return False\n        if len(strippedN) == 2 and strippedN > '18':\n            return False\n        N = int(strippedN)\n        if N < 1 or N > 18:\n            return False\n        tokens2 = line2.split()\n        expected = 1 << N\n        if len(tokens2) != expected:\n            return False\n        for token in tokens2:\n            if not all('0' <= c <= '9' for c in token):\n                return False\n            stripped = token.lstrip('0')\n            if stripped == '':\n                return False\n            if len(stripped) > 10:\n                return False\n            if len(stripped) == 10 and stripped != '1000000000':\n                return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

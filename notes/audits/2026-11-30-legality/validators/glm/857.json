@@ -1,0 +1,9 @@
+{
+ "problem_id": "857",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Split into lines (handles \\n, \\r\\n, \\r), strip trailing whitespace per line,\n    # and drop trailing empty lines (trailing newline / blank lines at the end).\n    lines = [ln.rstrip() for ln in s.splitlines()]\n    while lines and lines[-1] == '':\n        lines.pop()\n\n    # The format is exactly three lines.\n    if len(lines) != 3:\n        return False\n\n    def parse_ints(line):\n        \"\"\"Return list of ints if every token is a plain non-negative integer literal, else None.\"\"\"\n        vals = []\n        for t in line.split():\n            if not t or not all('0' <= c <= '9' for c in t):\n                return None\n            vals.append(int(t))\n        return vals\n\n    # Line 1: exactly two integers n and m, with 1 <= n, m <= 10.\n    first = parse_ints(lines[0])\n    if first is None or len(first) != 2:\n        return False\n    n, m = first\n    if not (1 <= n <= 10 and 1 <= m <= 10):\n        return False\n\n    # Line 2: exactly n distinct integers, each in [0, 9].\n    xs = parse_ints(lines[1])\n    if xs is None or len(xs) != n:\n        return False\n    if any(v < 0 or v > 9 for v in xs):\n        return False\n    if len(set(xs)) != n:\n        return False\n\n    # Line 3: exactly m distinct integers, each in [0, 9].\n    ys = parse_ints(lines[2])\n    if ys is None or len(ys) != m:\n        return False\n    if any(v < 0 or v > 9 for v in ys):\n        return False\n    if len(set(ys)) != m:\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 31,
+ "n_tests_accepted": 31
+}

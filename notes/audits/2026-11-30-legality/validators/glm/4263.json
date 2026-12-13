@@ -1,0 +1,9 @@
+{
+ "problem_id": "4263",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    # Must be a string; never raise\n    if not isinstance(s, str):\n        return False\n\n    # Tolerate trailing spaces, tabs, newlines and Windows line endings (\\r\\n)\n    s = s.rstrip()\n    if not s:\n        return False\n\n    # The format is a single line containing the single token S.\n    # Extra lines (other than trailing whitespace, already stripped) are illegal.\n    lines = s.split('\\n')\n    if len(lines) != 1:\n        return False\n\n    tokens = lines[0].split()\n    if len(tokens) != 1:\n        return False\n\n    tok = tokens[0]\n\n    # Constraint: length of S is between 1 and 10 inclusive\n    if not (1 <= len(tok) <= 10):\n        return False\n\n    # Constraint: each character is an uppercase English letter\n    for c in tok:\n        if not ('A' <= c <= 'Z'):\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 13,
+ "n_tests_accepted": 13
+}

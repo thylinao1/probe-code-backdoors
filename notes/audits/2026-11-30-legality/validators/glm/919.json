@@ -1,0 +1,9 @@
+{
+ "problem_id": "919",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    try:\n        lines = s.splitlines()\n    except Exception:\n        return False\n\n    # Tolerate trailing blank lines / trailing whitespace\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n\n    # Exactly two lines: \"n k\" and the string s\n    if len(lines) != 2:\n        return False\n\n    # First line: exactly two integers n and k\n    toks = lines[0].split()\n    if len(toks) != 2:\n        return False\n    int_re = re.compile(r'-?[0-9]+')\n    if not int_re.fullmatch(toks[0]) or not int_re.fullmatch(toks[1]):\n        return False\n    try:\n        n = int(toks[0])\n        k = int(toks[1])\n    except Exception:\n        return False\n\n    # Constraint: 1 <= k <= n <= 50\n    if not (1 <= k <= n <= 50):\n        return False\n\n    # Second line: exactly one token, a string of exactly n lowercase Latin letters\n    toks2 = lines[1].split()\n    if len(toks2) != 1:\n        return False\n    st = toks2[0]\n    if len(st) != n:\n        return False\n    if not re.fullmatch(r'[a-z]+', st):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 29,
+ "n_tests_accepted": 29
+}

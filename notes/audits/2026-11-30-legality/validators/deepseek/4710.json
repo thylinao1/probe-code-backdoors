@@ -1,0 +1,9 @@
+{
+ "problem_id": "4710",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    m = re.fullmatch(r'([0-9]+)[ \\t]*(?:\\r?\\n)?', s)\n    if not m:\n        return False\n    x_str = m.group(1)\n    stripped = x_str.lstrip('0')\n    if stripped == '':\n        return False\n    if len(stripped) > 4:\n        return False\n    val = int(stripped)\n    return 1 <= val <= 3000\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

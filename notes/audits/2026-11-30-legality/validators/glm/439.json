@@ -1,0 +1,9 @@
+{
+ "problem_id": "439",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'^[+-]?[0-9]+$')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize line endings (Windows / old Mac), then split into lines.\n        t = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        lines = t.split('\\n')\n\n        # Tolerate trailing whitespace / trailing newline(s): drop trailing blank lines.\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Exactly two lines: one for n, one for m.\n        if len(lines) != 2:\n            return False\n\n        vals = []\n        for line in lines:\n            tokens = line.split()  # tolerant of leading/trailing spaces on a line\n            if len(tokens) != 1:\n                return False\n            tok = tokens[0]\n            # Must be a plain integer token (no underscores, no unicode digits, etc.)\n            if not _INT_RE.match(tok):\n                return False\n            try:\n                v = int(tok)\n            except Exception:\n                return False\n            vals.append(v)\n\n        n, m = vals\n\n        # Stated constraints: 1 <= n <= 10^8 and 1 <= m <= 10^8.\n        if not (1 <= n <= 10**8):\n            return False\n        if not (1 <= m <= 10**8):\n            return False\n\n        # The answer (m mod 2^n) always exists for these ranges; nothing else to check.\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

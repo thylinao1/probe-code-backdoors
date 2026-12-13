@@ -1,0 +1,9 @@
+{
+ "problem_id": "4579",
+ "model_key": "glm",
+ "code": "import re\n\n_LINE_RE = re.compile(r'[a-z]{1,10}')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerating Windows line endings (\\r\\n).\n        lines = [ln[:-1] if ln.endswith('\\r') else ln for ln in s.split('\\n')]\n\n        # Tolerate trailing whitespace: drop trailing blank/whitespace-only lines.\n        while lines and not lines[-1].strip():\n            lines.pop()\n\n        if not lines:\n            return False\n\n        # First line: exactly one token, a non-negative integer written in ASCII digits.\n        head = lines[0].split()\n        if len(head) != 1:\n            return False\n        ntok = head[0]\n        if not ntok or any(c < '0' or c > '9' for c in ntok):\n            return False\n\n        # Avoid huge int conversions; N <= 2*10^5 so at most 6 significant digits.\n        nz = ntok.lstrip('0')\n        if not nz or len(nz) > 6:\n            return False\n        n = int(nz)\n        if n < 1 or n > 200000:\n            return False\n\n        # Exactly N string lines must follow (no extra, no missing).\n        rest = lines[1:]\n        if len(rest) != n:\n            return False\n\n        # Each S_i: 1..10 lowercase English letters, single token per line.\n        fullmatch = _LINE_RE.fullmatch\n        for ln in rest:\n            t = ln.strip()\n            if fullmatch(t) is None:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

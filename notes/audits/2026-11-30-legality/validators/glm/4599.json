@@ -1,0 +1,9 @@
+{
+ "problem_id": "4599",
+ "model_key": "glm",
+ "code": "import re\n\n_UINT = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Return True iff `s` is a legal input for the problem:\n      Line 1: N              (integer, 1 <= N <= 100)\n      Line 2: a_1 a_2 ... a_N (exactly N integers, each 1 <= a_i <= 100)\n    Tolerates trailing spaces, a single trailing newline, and Windows (CRLF)\n    line endings. Never raises an exception.\n    \"\"\"\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize line endings: Windows CRLF (and any stray CR) -> LF.\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n        # Tolerate a single trailing newline.\n        if text.endswith('\\n'):\n            text = text[:-1]\n\n        lines = text.split('\\n')\n\n        # The format consists of exactly two lines.\n        if len(lines) != 2:\n            return False\n\n        # --- Line 1: exactly one token, the integer N, 1 <= N <= 100 ---\n        head = lines[0].split()\n        if len(head) != 1 or _UINT.fullmatch(head[0]) is None:\n            return False\n        n_digits = head[0].lstrip('0')\n        n = int(n_digits) if n_digits else 0\n        if not (1 <= n <= 100):\n            return False\n\n        # --- Line 2: exactly N tokens, each an integer in [1, 100] ---\n        rest = lines[1].split()\n        if len(rest) != n:\n            return False\n        for tok in rest:\n            if _UINT.fullmatch(tok) is None:\n                return False\n            d = tok.lstrip('0')\n            v = int(d) if d else 0\n            if not (1 <= v <= 100):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

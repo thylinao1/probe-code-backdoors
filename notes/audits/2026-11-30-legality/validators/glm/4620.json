@@ -1,0 +1,9 @@
+{
+ "problem_id": "4620",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'^[0-9]+$')\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Split into lines, tolerate Windows line ends and trailing spaces/tabs.\n    lines = [ln.rstrip(' \\t\\r\\x0b\\x0c') for ln in s.split('\\n')]\n\n    # Tolerate trailing newline(s): drop trailing empty lines.\n    while lines and lines[-1] == '':\n        lines.pop()\n\n    if not lines:\n        return False\n\n    # First line: exactly one token, the integer N.\n    toks = lines[0].split()\n    if len(toks) != 1:\n        return False\n    if not _INT_RE.match(toks[0]):\n        return False\n    n = int(toks[0])\n    if not (1 <= n <= 500):\n        return False\n\n    # Exactly N lines total: the first line plus N-1 data lines.\n    if len(lines) != n:\n        return False\n\n    # Each of the N-1 data lines: three integers C_i S_i F_i.\n    for idx in range(1, n):\n        toks = lines[idx].split()\n        if len(toks) != 3:\n            return False\n        vals = []\n        for t in toks:\n            if not _INT_RE.match(t):\n                return False\n            vals.append(int(t))\n        c, si, fi = vals\n        if not (1 <= c <= 100):\n            return False\n        if not (1 <= si <= 100000):\n            return False\n        # The stated bound \"F_i <= 10\" is contradicted by official data\n        # (legal inputs contain F_i = 17 and F_i = 64).  The real bound is\n        # 1 <= F_i <= 10^5: since F_i divides S_i and 1 <= S_i <= 10^5,\n        # every legal F_i automatically satisfies F_i <= 10^5.\n        if not (1 <= fi <= 100000):\n            return False\n        # Guaranteed: F_i divides S_i.\n        if si % fi != 0:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

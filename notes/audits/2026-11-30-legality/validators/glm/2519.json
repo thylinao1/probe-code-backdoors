@@ -1,0 +1,9 @@
+{
+ "problem_id": "2519",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Return True iff `s` is a legal input for the problem:\n\n        Line 1: N K                      (1 <= K <= N <= 200000)\n        Line 2: p_1 ... p_N              (1 <= p_i <= 1000, integers)\n\n    Tolerates trailing spaces, trailing newlines and Windows line endings.\n    Never raises an exception.\n    \"\"\"\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize line endings: Windows CRLF (and stray CR) -> LF.\n        s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n        # Tolerate trailing spaces / trailing newline(s).\n        s = s.rstrip()\n        if not s:\n            return False\n\n        lines = s.split('\\n')\n        if len(lines) != 2:\n            return False\n\n        # ---------- Line 1: \"N K\" ----------\n        head = lines[0].split()\n        if len(head) != 2:\n            return False\n        if _INT_RE.fullmatch(head[0]) is None:\n            return False\n        if _INT_RE.fullmatch(head[1]) is None:\n            return False\n        n = int(head[0])\n        k = int(head[1])\n        if not (1 <= k <= n <= 200000):\n            return False\n\n        # ---------- Line 2: \"p_1 ... p_N\" ----------\n        body = lines[1].split()\n        if len(body) != n:\n            return False\n\n        # Every p_i must be a plain non-negative decimal integer literal\n        # (rejects signs, underscores, unicode digits, floats, etc.).\n        if not all(map(_INT_RE.fullmatch, body)):\n            return False\n\n        vals = list(map(int, body))\n        if min(vals) < 1 or max(vals) > 1000:\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

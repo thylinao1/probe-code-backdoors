@@ -1,0 +1,9 @@
+{
+ "problem_id": "1189",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines using '\\n' only; '\\r' characters (Windows line ends)\n        # are treated as ordinary whitespace by the token splitter below.\n        lines = s.split('\\n')\n\n        # Tolerate trailing newline / trailing blank lines.\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # The format consists of exactly one line.\n        if len(lines) != 1:\n            return False\n\n        tokens = lines[0].split()\n        if len(tokens) != 2:\n            return False\n\n        vals = []\n        for t in tokens:\n            # Must be a plain non-negative integer literal (digits only).\n            if not re.fullmatch(r'[0-9]+', t):\n                return False\n            t2 = t.lstrip('0')\n            # Any value with more than 7 significant digits exceeds both bounds;\n            # this also avoids expensive big-int conversions.\n            if len(t2) > 7:\n                return False\n            vals.append(int(t2) if t2 else 0)\n\n        n, c = vals\n\n        # Stated constraints: 1 <= n <= 500000, 1 <= C <= 200000.\n        if not (1 <= n <= 500000):\n            return False\n        if not (1 <= c <= 200000):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 22,
+ "n_tests_accepted": 22
+}

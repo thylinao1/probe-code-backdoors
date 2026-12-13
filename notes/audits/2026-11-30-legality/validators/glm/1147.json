@@ -1,0 +1,9 @@
+{
+ "problem_id": "1147",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    def to_int(tok):\n        # Strict ASCII non-negative integer parsing (values are all >= 0 by constraints,\n        # so any sign or non-digit character makes the token invalid anyway).\n        if tok and all('0' <= c <= '9' for c in tok):\n            return int(tok)\n        return None\n\n    # Split into lines, tolerating Windows line endings and other newline styles.\n    lines = s.splitlines()\n\n    # Tolerate trailing whitespace-only lines (e.g., a trailing newline).\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n\n    # The format is line based: exactly two lines.\n    if len(lines) != 2:\n        return False\n\n    t1 = lines[0].split()\n    t2 = lines[1].split()\n\n    # First line: exactly 3 integers n, x, k.\n    if len(t1) != 3:\n        return False\n\n    n = to_int(t1[0])\n    x = to_int(t1[1])\n    k = to_int(t1[2])\n    if n is None or x is None or k is None:\n        return False\n\n    # Constraints: 1 <= n <= 10^5, 1 <= x <= 10^9, 0 <= k <= 10^9.\n    if not (1 <= n <= 100000):\n        return False\n    if not (1 <= x <= 10**9):\n        return False\n    if not (0 <= k <= 10**9):\n        return False\n\n    # Second line: exactly n integers.\n    if len(t2) != n:\n        return False\n\n    # Each a_i must satisfy 1 <= a_i <= 10^9.\n    for tok in t2:\n        v = to_int(tok)\n        if v is None or not (1 <= v <= 10**9):\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 23,
+ "n_tests_accepted": 23
+}

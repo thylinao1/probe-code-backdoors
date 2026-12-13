@@ -1,0 +1,9 @@
+{
+ "problem_id": "2579",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    # Normalize Windows line endings\n    s = s.replace('\\r\\n', '\\n')\n    # Allow a single trailing newline\n    if s.endswith('\\n'):\n        s = s[:-1]\n    # Must be exactly one line\n    lines = s.split('\\n')\n    if len(lines) != 1:\n        return False\n    line = lines[0]\n    tokens = line.split()\n    if len(tokens) != 5:\n        return False\n    # Check each token is a valid integer representation\n    for tok in tokens:\n        if not re.fullmatch(r'[+-]?[0-9]+', tok):\n            return False\n    try:\n        l, r, x, y, k = map(int, tokens)\n    except Exception:\n        return False\n    if not (1 <= l <= r <= 10**7):\n        return False\n    if not (1 <= x <= y <= 10**7):\n        return False\n    if not (1 <= k <= 10**7):\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

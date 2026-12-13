@@ -1,0 +1,9 @@
+{
+ "problem_id": "262",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    DIGITS = frozenset('0123456789')\n\n    # splitlines handles '\\n', '\\r\\n' and '\\r' line ends\n    lines = s.splitlines()\n\n    # Tolerate trailing whitespace-only lines (trailing newline / spaces at end)\n    while lines and not lines[-1].strip():\n        lines.pop()\n    if not lines:\n        return False\n\n    # First line: exactly one token, the integer n\n    first = lines[0].split()\n    if len(first) != 1:\n        return False\n    t = first[0]\n    if not t or not DIGITS.issuperset(t):\n        return False\n    try:\n        n = int(t)\n    except ValueError:\n        return False\n    if n < 1 or n > 500:\n        return False\n\n    # Exactly n grid lines must follow\n    if len(lines) != n + 1:\n        return False\n\n    LIMIT = 10 ** 9\n    zeros = 0\n    for idx in range(1, n + 1):\n        toks = lines[idx].split()\n        if len(toks) != n:\n            return False\n        for tok in toks:\n            if not tok or not DIGITS.issuperset(tok):\n                return False\n            try:\n                v = int(tok)\n            except ValueError:\n                return False\n            # a_{i,j} must be 0 or 1 <= a_{i,j} <= 10^9\n            if v > LIMIT:\n                return False\n            if v == 0:\n                zeros += 1\n                if zeros > 1:\n                    return False\n\n    # Exactly one empty cell is guaranteed\n    return zeros == 1\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

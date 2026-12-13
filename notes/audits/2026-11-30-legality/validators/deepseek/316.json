@@ -1,0 +1,9 @@
+{
+ "problem_id": "316",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        if s == \"\":\n            return False\n        if s.endswith(\"\\r\\n\"):\n            s2 = s[:-2]\n        elif s.endswith(\"\\n\"):\n            s2 = s[:-1]\n        else:\n            s2 = s\n        if \"\\n\" in s2 or \"\\r\" in s2:\n            return False\n        if not re.fullmatch(r\"[0-9]+[ \\t]*\", s2):\n            return False\n        token = s2.rstrip(\" \\t\")\n        n = int(token)\n        return 1 <= n <= 100\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

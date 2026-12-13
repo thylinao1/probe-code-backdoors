@@ -1,0 +1,9 @@
+{
+ "problem_id": "4590",
+ "model_key": "glm",
+ "code": "import re\n\n_LINE_RE = re.compile(r'[0-9]+(?:\\s+[0-9]+)*')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows (and old-Mac) line endings, then split into lines.\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        lines = text.split('\\n')\n\n        # Tolerate a trailing newline / trailing whitespace-only lines.\n        while lines and not lines[-1].strip():\n            lines.pop()\n        if len(lines) != 3:\n            return False\n\n        # ---- Line 1: \"N M K\" ----\n        h = lines[0].strip()\n        if not _LINE_RE.fullmatch(h):\n            return False\n        head = h.split()\n        if len(head) != 3:\n            return False\n        n = int(head[0])\n        m = int(head[1])\n        k = int(head[2])\n        if not (1 <= n <= 200000):\n            return False\n        if not (1 <= m <= 200000):\n            return False\n        if not (1 <= k <= 10 ** 9):\n            return False\n\n        # ---- Line 2: \"A_1 ... A_N\" ----\n        a = lines[1].strip()\n        if not _LINE_RE.fullmatch(a):\n            return False\n        a_tok = a.split()\n        if len(a_tok) != n:\n            return False\n        for tok in a_tok:\n            v = int(tok)\n            if v < 1 or v > 10 ** 9:\n                return False\n\n        # ---- Line 3: \"B_1 ... B_M\" ----\n        b = lines[2].strip()\n        if not _LINE_RE.fullmatch(b):\n            return False\n        b_tok = b.split()\n        if len(b_tok) != m:\n            return False\n        for tok in b_tok:\n            v = int(tok)\n            if v < 1 or v > 10 ** 9:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

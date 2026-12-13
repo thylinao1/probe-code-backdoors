@@ -1,0 +1,9 @@
+{
+ "problem_id": "1993",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Tolerate trailing spaces/tabs/newlines/carriage returns at the very end.\n        data = s.rstrip(' \\t\\r\\n')\n        if not data:\n            return False\n\n        # Line-based reading; strip trailing whitespace on each line\n        # (handles Windows '\\r' line endings and trailing spaces).\n        lines = [ln.rstrip(' \\t\\r') for ln in data.split('\\n')]\n\n        # ---- First line: exactly two integers n and m ----\n        head = lines[0].split()\n        if len(head) != 2:\n            return False\n        vals = []\n        for tok in head:\n            # Strict ASCII-digit integer token (no signs, no other characters).\n            if not tok or any(c not in '0123456789' for c in tok):\n                return False\n            core = tok.lstrip('0') or '0'\n            if len(core) > 4:  # value would be >= 10000 > 1000\n                return False\n            vals.append(int(core))\n        n, m = vals\n        if not (1 <= n <= 1000 and 1 <= m <= 1000):\n            return False\n\n        # ---- Exactly n grid lines must follow (no extra content) ----\n        if len(lines) != n + 1:\n            return False\n\n        # ---- Each grid line: exactly m symbols, each '.' or '*' ----\n        for i in range(1, n + 1):\n            row = lines[i]\n            if len(row) != m:\n                return False\n            # sum of counts equals m iff every character is '.' or '*'\n            if row.count('.') + row.count('*') != m:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 9,
+ "n_tests_accepted": 9
+}

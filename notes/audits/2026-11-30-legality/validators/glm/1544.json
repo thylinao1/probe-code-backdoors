@@ -1,0 +1,9 @@
+{
+ "problem_id": "1544",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        # Tolerant of trailing spaces, trailing newlines, Windows line ends:\n        # split on any whitespace and ignore empty pieces.\n        tokens = s.split()\n    except Exception:\n        return False\n\n    # The input must consist of exactly one token: the integer n.\n    if len(tokens) != 1:\n        return False\n\n    t = tokens[0]\n\n    # Must be a plain (ASCII) integer literal, optionally signed.\n    if not re.fullmatch(r'[+-]?[0-9]+', t):\n        return False\n\n    try:\n        n = int(t)\n    except Exception:\n        return False\n\n    # Constraint from the statement: 1 <= n <= 500.\n    return 1 <= n <= 500\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 15,
+ "n_tests_accepted": 15
+}

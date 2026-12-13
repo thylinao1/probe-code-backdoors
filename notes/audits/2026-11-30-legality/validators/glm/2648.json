@@ -1,0 +1,9 @@
+{
+ "problem_id": "2648",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Normalize line endings (tolerate Windows and old-Mac line ends)\n        s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        lines = s.split('\\n')\n\n        # Tolerate trailing blank lines (trailing newline / trailing spaces)\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Format: exactly two lines\n        if len(lines) != 2:\n            return False\n\n        # ---- Line 1: a single integer N ----\n        head = lines[0].split()\n        if len(head) != 1:\n            return False\n        tok = head[0]\n        # must be plain ASCII digits (rejects signs, unicode digits, underscores)\n        if not (tok.isascii() and tok.isdigit()):\n            return False\n        core = tok.lstrip('0')\n        if len(core) > 6:\n            # value would be >= 10^6 > 10^5 (also avoids huge-int conversion issues)\n            return False\n        n = int(core) if core else 0\n        if n < 3 or n > 100000 or n % 2 == 0:\n            return False\n\n        # ---- Line 2: exactly N integers A_1 ... A_N ----\n        vals = lines[1].split()\n        if len(vals) != n:\n            return False\n        for v in vals:\n            if not (v.isascii() and v.isdigit()):\n                return False\n            c = v.lstrip('0')\n            if len(c) > 6:\n                # value would be >= 10^6 > 10^5\n                return False\n            x = int(c) if c else 0\n            if x < 1 or x > 100000:\n                return False\n\n        # All stated constraints satisfied. The guarantee \"at least one card\n        # can be kept\" follows automatically from N being odd, so no extra check.\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

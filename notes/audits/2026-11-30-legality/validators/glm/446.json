@@ -1,0 +1,9 @@
+{
+ "problem_id": "446",
+ "model_key": "glm",
+ "code": "import re\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line ends and stray carriage returns\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    # Tolerate trailing spaces / trailing newlines\n    s = s.rstrip()\n    if not s:\n        return False\n\n    # The input consists of exactly one line\n    if '\\n' in s:\n        return False\n\n    # That line must contain exactly one token\n    tokens = s.split()\n    if len(tokens) != 1:\n        return False\n\n    tok = tokens[0]\n\n    # Must be a plain non-negative integer written in ASCII digits\n    if not re.fullmatch(r'[0-9]+', tok):\n        return False\n\n    # Avoid huge int conversions (and Python's digit-limit errors):\n    # strip leading zeros, then bound the remaining length.\n    stripped = tok.lstrip('0')\n    if not stripped:\n        # The value is 0, which violates n >= 1\n        return False\n    if len(stripped) > 6:\n        # Value is at least 10^6 > 10^5\n        return False\n\n    n = int(stripped)\n\n    # Range constraint from the statement: 1 <= n <= 10^5\n    # (For every such n a beautiful divisor exists, e.g. 1, so no extra check.)\n    return 1 <= n <= 100000\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "2321",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        lines = s.splitlines()\n        if not lines:\n            return False\n\n        t_line = lines[0].strip()\n        if not t_line or not all('0' <= c <= '9' for c in t_line):\n            return False\n        t = int(t_line)\n        if not (1 <= t <= 100):\n            return False\n\n        if len(lines) != 1 + 2 * t:\n            return False\n\n        idx = 1\n        for _ in range(t):\n            n_line = lines[idx].strip()\n            idx += 1\n            if not n_line or not all('0' <= c <= '9' for c in n_line):\n                return False\n            n = int(n_line)\n            if not (1 <= n <= 100):\n                return False\n\n            s_line = lines[idx].strip()\n            idx += 1\n            if len(s_line) != n:\n                return False\n            if any(c not in '<>' for c in s_line):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

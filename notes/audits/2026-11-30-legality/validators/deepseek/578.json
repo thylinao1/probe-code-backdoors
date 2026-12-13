@@ -1,0 +1,9 @@
+{
+ "problem_id": "578",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    # Remove optional trailing newline (and preceding \\r)\n    if s.endswith('\\n'):\n        s = s[:-1]\n        if s.endswith('\\r'):\n            s = s[:-1]\n    # Check for any newline or carriage return\n    if '\\n' in s or '\\r' in s:\n        return False\n    # Remove trailing spaces\n    s = s.rstrip(' ')\n    if not s:\n        return False\n    # Check exactly one 'e'\n    if s.count('e') != 1:\n        return False\n    left, b_str = s.split('e')\n    # Check exactly one '.' in left\n    if left.count('.') != 1:\n        return False\n    a_str, d_str = left.split('.')\n    # Check a_str: exactly one digit\n    if len(a_str) != 1 or not a_str.isdigit():\n        return False\n    a = int(a_str)\n    # Check d_str: non-empty, all digits\n    if not d_str or not d_str.isdigit():\n        return False\n    # Check b_str: non-empty, all digits\n    if not b_str or not b_str.isdigit():\n        return False\n    # Check b_str no leading zeros\n    if len(b_str) > 1 and b_str[0] == '0':\n        return False\n    # b <= 100\n    if len(b_str) > 3:\n        return False\n    b = int(b_str)\n    if b < 0 or b > 100:\n        return False\n    # Check a and b relation\n    if a == 0 and b != 0:\n        return False\n    # Check d_str constraints\n    if d_str != \"0\" and d_str[-1] == '0':\n        return False\n    # Check d < 10^100 by stripping leading zeros\n    sig = d_str.lstrip('0')\n    if sig == '':\n        sig = '0'\n    if len(sig) > 100:\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4684",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    # Tolerate trailing spaces, trailing newlines, and Windows line ends (\\r\\n)\n    t = s.rstrip()\n    if not t:\n        return False\n    # The format is a single line: \"r g b\"\n    lines = t.split('\\n')\n    if len(lines) != 1:\n        return False\n    tokens = lines[0].split()\n    if len(tokens) != 3:\n        return False\n    for tok in tokens:\n        # Each value must be an integer between 1 and 9 inclusive.\n        # Strictly, a valid token here is exactly one digit '1'..'9'\n        # (no signs, no leading zeros, no other characters).\n        if len(tok) != 1 or tok not in '123456789':\n            return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

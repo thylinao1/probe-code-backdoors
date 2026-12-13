@@ -1,0 +1,9 @@
+{
+ "problem_id": "1600",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Split into lines; tolerate Windows line endings and trailing spaces\n    # by stripping trailing whitespace (including '\\r') from each line.\n    lines = [ln.rstrip() for ln in s.split('\\n')]\n\n    # Tolerate trailing newline(s): drop trailing empty lines only.\n    while lines and lines[-1] == '':\n        lines.pop()\n\n    # Format is strictly line-based: line 1 -> n, line 2 -> n integers.\n    if len(lines) != 2:\n        return False\n\n    # ---- First line: exactly one integer n, 1 <= n <= 100000 ----\n    head = lines[0].split()\n    if len(head) != 1:\n        return False\n    n_tok = head[0]\n    if _INT_RE.fullmatch(n_tok) is None:\n        return False\n    n = int(n_tok)\n    if n < 1 or n > 100000:\n        return False\n\n    # ---- Second line: exactly n integers, each 1 <= h_i <= 10^9 ----\n    vals = lines[1].split()\n    if len(vals) != n:\n        return False\n\n    limit = 10 ** 9\n    for t in vals:\n        if _INT_RE.fullmatch(t) is None:\n            return False\n        v = int(t)\n        if v < 1 or v > limit:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 14,
+ "n_tests_accepted": 14
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "935",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    # Never raise: guard against non-string input\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line ends (and lone carriage returns) to '\\n'\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    # Tolerate trailing spaces / trailing newline(s): strip trailing whitespace\n    s = s.rstrip()\n\n    if not s:\n        return False\n\n    # The format is line based: exactly one line containing the two integers\n    lines = s.split('\\n')\n    if len(lines) != 1:\n        return False\n\n    tokens = lines[0].split()\n    if len(tokens) != 2:\n        return False\n\n    for t in tokens:\n        # Must be a plain non-negative integer written in ASCII digits\n        if not t or not all('0' <= c <= '9' for c in t):\n            return False\n        v = int(t)\n        # Constraint: 1 <= n, m <= 100\n        if v < 1 or v > 100:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 28,
+ "n_tests_accepted": 28
+}

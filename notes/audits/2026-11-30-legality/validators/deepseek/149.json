@@ -1,0 +1,9 @@
+{
+ "problem_id": "149",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        t = s.replace('\\r\\n', '\\n')\n        if t.endswith('\\n'):\n            t = t[:-1]\n        if '\\n' in t or '\\r' in t:\n            return False\n        m = re.fullmatch(r'([0-9]+)[ \\t]+([0-9]+)[ \\t]+([0-9]+)[ \\t]+([0-9]+)[ \\t]*', t)\n        if not m:\n            return False\n        \n        def parse_int(tok):\n            tok = tok.lstrip('0')\n            if tok == '':\n                return 0\n            if len(tok) > 19:\n                return None\n            return int(tok)\n        \n        x = parse_int(m.group(1))\n        y = parse_int(m.group(2))\n        l = parse_int(m.group(3))\n        r = parse_int(m.group(4))\n        if x is None or y is None or l is None or r is None:\n            return False\n        if not (2 <= x <= 10**18):\n            return False\n        if not (2 <= y <= 10**18):\n            return False\n        if not (1 <= l <= r <= 10**18):\n            return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

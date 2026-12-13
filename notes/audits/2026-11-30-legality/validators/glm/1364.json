@@ -1,0 +1,9 @@
+{
+ "problem_id": "1364",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize line endings: tolerate Windows line ends and lone '\\r'\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n    lines = s.split('\\n')\n\n    # Tolerate trailing newline / trailing blank (possibly spaced) lines\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n\n    # The format is line based: exactly two lines\n    if len(lines) != 2:\n        return False\n\n    # ---- First line: a single integer n, 2 <= n <= 100000 ----\n    first = lines[0].split()\n    if len(first) != 1:\n        return False\n    n_tok = first[0]\n    # Must be a plain ASCII-digit integer (no signs, no weird unicode digits)\n    if not n_tok or any(c < '0' or c > '9' for c in n_tok):\n        return False\n    core = n_tok.lstrip('0')\n    if len(core) > 6:  # 100000 has 6 digits; longer is certainly out of range\n        return False\n    n = int(core) if core else 0\n    if n < 2 or n > 100000:\n        return False\n\n    # ---- Second line: exactly n tokens, each being 1 or 2 ----\n    second = lines[1].split()\n    if len(second) != n:\n        return False\n\n    has1 = False\n    has2 = False\n    for tok in second:\n        if tok == '1':\n            has1 = True\n        elif tok == '2':\n            has2 = True\n        else:\n            return False\n\n    # Guarantee: at least one piece of each type.  This also guarantees a\n    # valid segment exists (two adjacent pieces of different types form one),\n    # so no further existence check is needed.\n    return has1 and has2\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 19,
+ "n_tests_accepted": 19
+}

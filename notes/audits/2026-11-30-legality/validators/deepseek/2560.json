@@ -1,0 +1,9 @@
+{
+ "problem_id": "2560",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        s = s.rstrip(' \\t')\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n        if s.endswith('\\n'):\n            s = s[:-1]\n        lines = s.split('\\n')\n        if not lines:\n            return False\n        line0 = lines[0]\n        for ch in line0:\n            if not (ch in '0123456789' or ch == ' ' or ch == '\\t'):\n                return False\n        first_tokens = line0.split()\n        if len(first_tokens) != 1:\n            return False\n        t_token = first_tokens[0]\n        if not t_token.isdigit() or not t_token.isascii():\n            return False\n        t = int(t_token)\n        if t < 1 or t > 1000:\n            return False\n        if len(lines) != t + 1:\n            return False\n        for i in range(1, t + 1):\n            line = lines[i]\n            for ch in line:\n                if not (ch in '0123456789' or ch == ' ' or ch == '\\t'):\n                    return False\n            tokens = line.split()\n            if len(tokens) != 3:\n                return False\n            for tok in tokens:\n                if not tok.isdigit() or not tok.isascii():\n                    return False\n            n = int(tokens[0])\n            l = int(tokens[1])\n            r = int(tokens[2])\n            if not (1 <= n <= 10**9):\n                return False\n            if not (1 <= l <= 10**9):\n                return False\n            if not (1 <= r <= 10**9):\n                return False\n            if l > r:\n                return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

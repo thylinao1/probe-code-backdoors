@@ -1,0 +1,9 @@
+{
+ "problem_id": "4428",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerating \\n, \\r\\n, \\r line ends\n        lines = s.splitlines()\n\n        # Tolerate trailing whitespace / trailing newline(s): drop trailing blank lines\n        while lines and not lines[-1].strip():\n            lines.pop()\n\n        # Format is strictly line based: line 1 -> n, line 2 -> the array\n        if len(lines) != 2:\n            return False\n\n        # ---- First line: exactly one integer n, 1 <= n <= 2*10^5 ----\n        toks1 = lines[0].split()\n        if len(toks1) != 1:\n            return False\n        t = toks1[0]\n        # must be a non-empty ASCII digit string (plain non-negative integer)\n        if not (t.isascii() and t.isdigit()):\n            return False\n        # avoid huge int conversions; n <= 200000 has at most 6 digits\n        if len(t) > 7:\n            return False\n        n = int(t)\n        if n < 1 or n > 200000:\n            return False\n\n        # ---- Second line: exactly n integers, each 1 <= d_i <= 10^9 ----\n        toks2 = lines[1].split()\n        if len(toks2) != n:\n            return False\n        for t in toks2:\n            if not (t.isascii() and t.isdigit()):\n                return False\n            # d_i <= 10^9 has at most 10 digits; avoid huge int conversions\n            if len(t) > 10:\n                return False\n            v = int(t)\n            if v < 1 or v > 1000000000:\n                return False\n\n        # A valid split is always guaranteed to exist (a = c = 0, b = n),\n        # so no additional feasibility check is required.\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 6,
+ "n_tests_accepted": 6
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4331",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerating \\n, \\r\\n, \\r line ends\n        lines = s.splitlines()\n\n        # Tolerate trailing whitespace / trailing newlines: drop trailing empty lines\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # The input format is exactly one line: \"N\"\n        if len(lines) != 1:\n            return False\n\n        tokens = lines[0].split()\n        if len(tokens) != 1:\n            return False\n\n        tok = tokens[0]\n\n        # N must be a three-digit integer: 100 <= N <= 999\n        # (no signs, no leading zeros, exactly three digits)\n        if re.fullmatch(r'[1-9][0-9]{2}', tok) is None:\n            return False\n\n        n = int(tok)\n        return 100 <= n <= 999\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 11,
+ "n_tests_accepted": 11
+}

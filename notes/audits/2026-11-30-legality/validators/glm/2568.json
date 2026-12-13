@@ -1,0 +1,9 @@
+{
+ "problem_id": "2568",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Split into lines; rstrip each line to tolerate trailing spaces,\n        # tabs and Windows carriage returns.\n        lines = s.split('\\n')\n        lines = [ln.rstrip() for ln in lines]\n        # Tolerate trailing newline(s) / trailing blank lines at the end.\n        while lines and lines[-1] == '':\n            lines.pop()\n        if not lines:\n            return False\n\n        # First line: the integer t.\n        first = lines[0].strip()\n        if not first or not set(first) <= set('0123456789'):\n            return False\n        t = int(first)\n        if not (1 <= t <= 1000):\n            return False\n\n        # Exactly t string lines must follow (no extra non-empty lines).\n        if len(lines) != t + 1:\n            return False\n\n        total = 0\n        for st in lines[1:]:\n            n = len(st)\n            # 1 <= |s| <= 10^6\n            if n < 1 or n > 1000000:\n                return False\n            total += n\n            # sum of |s| over all test cases <= 10^6\n            if total > 1000000:\n                return False\n            # s consists only of '+' and '-' (any other character,\n            # including embedded whitespace, makes it invalid).\n            if st.strip('+-') != '':\n                return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4665",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[+-]?[0-9]+\\Z')\n_COLS = frozenset(('ID', 'MARKS', 'CLASS', 'NAME'))\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Tolerate trailing spaces, trailing newlines and Windows line ends.\n        lines = s.rstrip().splitlines()\n        if len(lines) < 2:\n            return False\n\n        # First line: a single integer N with 0 < N <= 100.\n        first = lines[0].split()\n        if len(first) != 1 or not _INT_RE.match(first[0]):\n            return False\n        n = int(first[0])\n        if n <= 0 or n > 100:\n            return False\n\n        # Second line: exactly the four column names ID, MARKS, CLASS, NAME\n        # (exact spelling/case), each once, in any order.\n        cols = lines[1].split()\n        if len(cols) != 4 or set(cols) != _COLS:\n            return False\n\n        # Exactly N data lines must follow (no extra, no missing).\n        if len(lines) != 2 + n:\n            return False\n\n        # Every column except NAME holds an integer (ID, MARKS, CLASS).\n        numeric = [i for i, c in enumerate(cols) if c != 'NAME']\n\n        for line in lines[2:]:\n            tokens = line.split()\n            if len(tokens) != 4:\n                return False\n            for i in numeric:\n                if not _INT_RE.match(tokens[i]):\n                    return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

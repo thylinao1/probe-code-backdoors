@@ -1,0 +1,9 @@
+{
+ "problem_id": "1021",
+ "model_key": "glm",
+ "code": "import re\n\n_TOKEN_RE = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the magic stones problem.\n\n    Format:\n      line 1: one integer n, 2 <= n <= 10^5\n      line 2: n integers c_i, 0 <= c_i <= 2*10^9\n      line 3: n integers t_i, 0 <= t_i <= 2*10^9\n\n    Tolerates trailing spaces, trailing newline(s) and Windows line ends.\n    \"\"\"\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows line endings (and stray carriage returns).\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        lines = text.split('\\n')\n\n        # Tolerate trailing blank lines caused by trailing newline(s)/spaces.\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        if len(lines) != 3:\n            return False\n\n        line1, line2, line3 = (ln.strip() for ln in lines)\n\n        # --- Line 1: exactly one integer n with 2 <= n <= 10^5 ---\n        head = line1.split()\n        if len(head) != 1:\n            return False\n        if _TOKEN_RE.fullmatch(head[0]) is None:\n            return False\n        n = int(head[0])\n        if n < 2 or n > 100000:\n            return False\n\n        limit = 2 * 10 ** 9\n\n        # --- Lines 2 and 3: exactly n integers each, each in [0, 2*10^9] ---\n        for line in (line2, line3):\n            toks = line.split()\n            if len(toks) != n:\n                return False\n            for tok in toks:\n                if _TOKEN_RE.fullmatch(tok) is None:\n                    return False\n                if int(tok) > limit:\n                    return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 26,
+ "n_tests_accepted": 26
+}

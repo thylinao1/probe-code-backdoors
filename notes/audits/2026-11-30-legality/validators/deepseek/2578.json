@@ -1,0 +1,9 @@
+{
+ "problem_id": "2578",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    # Normalize Windows line endings\n    if '\\r' in s:\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n    if not lines:\n        return False\n    first_tokens = lines[0].split()\n    if len(first_tokens) != 2:\n        return False\n    if not (first_tokens[0].isascii() and first_tokens[0].isdigit() and\n            first_tokens[1].isascii() and first_tokens[1].isdigit()):\n        return False\n    n = int(first_tokens[0])\n    m = int(first_tokens[1])\n    if not (1 <= n <= 500000 and 1 <= m <= 500000):\n        return False\n    if len(lines) != m + 1:\n        return False\n    seen = [0] * (n + 1)\n    group_id = 0\n    total_k = 0\n    for i in range(1, m + 1):\n        tokens = lines[i].split()\n        if not tokens:\n            return False\n        if not (tokens[0].isascii() and tokens[0].isdigit()):\n            return False\n        k = int(tokens[0])\n        if not (0 <= k <= n):\n            return False\n        if len(tokens) != k + 1:\n            return False\n        total_k += k\n        if total_k > 500000:\n            return False\n        group_id += 1\n        for j in range(1, k + 1):\n            tok = tokens[j]\n            if not (tok.isascii() and tok.isdigit()):\n                return False\n            u = int(tok)\n            if not (1 <= u <= n):\n                return False\n            if seen[u] == group_id:\n                return False\n            seen[u] = group_id\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "2361",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Only allow digits, spaces, tabs, newlines, and carriage returns.\n    for c in s:\n        if c not in '0123456789 \\t\\n\\r':\n            return False\n\n    # Normalize Windows line endings and reject lone carriage returns.\n    s2 = s.replace('\\r\\n', '\\n')\n    if '\\r' in s2:\n        return False\n\n    lines = s2.split('\\n')\n    if s2.endswith('\\n'):\n        lines.pop()\n\n    if not lines:\n        return False\n\n    def is_uint(tok: str) -> bool:\n        if not tok:\n            return False\n        for ch in tok:\n            if ch < '0' or ch > '9':\n                return False\n        return True\n\n    first_parts = lines[0].split()\n    if len(first_parts) != 1:\n        return False\n    if not is_uint(first_parts[0]):\n        return False\n\n    t = int(first_parts[0])\n    if not (1 <= t <= 500):\n        return False\n\n    if len(lines) != t + 1:\n        return False\n\n    for i in range(1, t + 1):\n        parts = lines[i].split()\n        if len(parts) != 3:\n            return False\n        for tok in parts:\n            if not is_uint(tok):\n                return False\n\n        n = int(parts[0])\n        m = int(parts[1])\n        k = int(parts[2])\n\n        if not (2 <= n <= 50):\n            return False\n        if not (0 <= m <= n):\n            return False\n        if not (2 <= k <= n):\n            return False\n        if n % k != 0:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

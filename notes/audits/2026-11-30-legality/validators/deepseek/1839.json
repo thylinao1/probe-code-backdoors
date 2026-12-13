@@ -1,0 +1,9 @@
+{
+ "problem_id": "1839",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line endings\n    if '\\r' in s:\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n\n    # Remove at most one trailing newline\n    if s.endswith('\\n'):\n        s = s[:-1]\n\n    lines = s.split('\\n')\n\n    def parse_int(tok, max_val):\n        if not tok:\n            return None\n        for c in tok:\n            if c < '0' or c > '9':\n                return None\n        stripped = tok.lstrip('0')\n        if stripped == '':\n            val = 0\n        else:\n            if len(stripped) > len(str(max_val)):\n                return None\n            val = int(stripped)\n        if 1 <= val <= max_val:\n            return val\n        return None\n\n    if not lines:\n        return False\n\n    first_tokens = lines[0].split()\n    if len(first_tokens) != 1:\n        return False\n    n = parse_int(first_tokens[0], 50)\n    if n is None:\n        return False\n\n    total_lines = 1 + n * n\n    if len(lines) != total_lines:\n        return False\n\n    seen = set()\n    for i in range(1, total_lines):\n        tokens = lines[i].split()\n        if len(tokens) != 2:\n            return False\n        h = parse_int(tokens[0], n)\n        v = parse_int(tokens[1], n)\n        if h is None or v is None:\n            return False\n        pair = (h, v)\n        if pair in seen:\n            return False\n        seen.add(pair)\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 11,
+ "n_tests_accepted": 11
+}

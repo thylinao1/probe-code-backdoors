@@ -1,0 +1,9 @@
+{
+ "problem_id": "1624",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'-?[0-9]+\\Z')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows line ends (and stray carriage returns)\n        s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n        # Tolerate trailing spaces / trailing newline(s) at the very end\n        s = s.rstrip(' \\t\\n\\x0b\\x0c')\n        if not s:\n            return False\n\n        lines = s.split('\\n')\n\n        # Exactly two lines: first with n, second with the n integers\n        if len(lines) != 2:\n            return False\n\n        # ---- First line: single even integer n, 2 <= n <= 3*10^5 ----\n        toks1 = lines[0].split()\n        if len(toks1) != 1:\n            return False\n        t = toks1[0]\n        if not _INT_RE.match(t):\n            return False\n        n = int(t)\n        if n < 2 or n > 3 * 10**5:\n            return False\n        if n % 2 != 0:\n            return False\n\n        # ---- Second line: exactly n integers, each 1 <= a_i <= 10^4 ----\n        toks2 = lines[1].split()\n        if len(toks2) != n:\n            return False\n        for tok in toks2:\n            if not _INT_RE.match(tok):\n                return False\n            v = int(tok)\n            if v < 1 or v > 10**4:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 14,
+ "n_tests_accepted": 14
+}

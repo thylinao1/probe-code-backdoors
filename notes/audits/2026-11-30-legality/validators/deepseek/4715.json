@@ -1,0 +1,9 @@
+{
+ "problem_id": "4715",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    if not s:\n        return False\n    # Normalize Windows line endings\n    s = s.replace('\\r\\n', '\\n')\n    if '\\r' in s:\n        return False\n    # Allow exactly one trailing newline\n    if s.endswith('\\n'):\n        s = s[:-1]\n    if '\\n' in s:\n        return False\n    # Now s is a single line (may have trailing spaces)\n    match = re.fullmatch(r'([0-9]+) +([0-9]+) +([0-9]+) *', s)\n    if not match:\n        return False\n    a, b, c = map(int, match.groups())\n    return 1 <= a <= 100 and 1 <= b <= 100 and 1 <= c <= 100\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

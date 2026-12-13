@@ -1,0 +1,9 @@
+{
+ "problem_id": "4152",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Tolerate trailing spaces / newlines / CRLF: strip trailing whitespace,\n        # then split into lines and strip trailing whitespace (incl. '\\r') per line.\n        text = s.rstrip()\n        if not text:\n            return False\n        lines = [ln.rstrip() for ln in text.split('\\n')]\n\n        # Format is line based: exactly two lines.\n        if len(lines) != 2:\n            return False\n\n        def parse(tok, max_digits):\n            # Token must be a non-empty ASCII decimal integer (no signs, no\n            # underscores, no unicode digits). Leading zeros are tolerated.\n            if not (tok.isascii() and tok.isdigit()):\n                return None\n            t = tok.lstrip('0')\n            if not t:               # value would be 0 (out of range for n and a_i)\n                return None\n            if len(t) > max_digits:  # definitely too large; avoids huge int() parsing\n                return None\n            return int(t)\n\n        # First line: a single integer n with 1 <= n <= 120000.\n        head = lines[0].split()\n        if len(head) != 1:\n            return False\n        n = parse(head[0], 6)  # 120000 has 6 digits\n        if n is None or not (1 <= n <= 120000):\n            return False\n\n        # Second line: exactly n integers, each 1 <= a_i <= 10^9.\n        tail = lines[1].split()\n        if len(tail) != n:\n            return False\n        for tok in tail:\n            v = parse(tok, 10)  # 10^9 has 10 digits\n            if v is None or v > 1000000000:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 19,
+ "n_tests_accepted": 19
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4687",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        # Normalize Windows line endings\n        if '\\r' in s:\n            s2 = s.replace('\\r\\n', '\\n')\n            if '\\r' in s2:\n                return False\n            s = s2\n        \n        lines = s.split('\\n')\n        # Allow exactly one trailing newline\n        if lines and lines[-1] == '':\n            lines.pop()\n        \n        if not lines:\n            return False\n        \n        def parse_int(tok):\n            if not tok or not tok.isascii():\n                return None\n            try:\n                return int(tok)\n            except Exception:\n                return None\n        \n        first_tokens = lines[0].split()\n        if len(first_tokens) != 2:\n            return False\n        N = parse_int(first_tokens[0])\n        K = parse_int(first_tokens[1])\n        if N is None or K is None:\n            return False\n        if not (1 <= N <= 100000):\n            return False\n        if K < 1:\n            return False\n        \n        if len(lines) != N + 1:\n            return False\n        \n        total_b = 0\n        for i in range(1, N + 1):\n            tokens = lines[i].split()\n            if len(tokens) != 2:\n                return False\n            a = parse_int(tokens[0])\n            b = parse_int(tokens[1])\n            if a is None or b is None:\n                return False\n            if not (1 <= a <= 100000):\n                return False\n            if not (1 <= b <= 100000):\n                return False\n            total_b += b\n        \n        if K > total_b:\n            return False\n        \n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

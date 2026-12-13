@@ -1,0 +1,9 @@
+{
+ "problem_id": "4498",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'^[0-9]+$')\n\ndef validate(s: str) -> bool:\n    # Must be a string\n    if not isinstance(s, str):\n        return False\n\n    # Tolerate trailing spaces, trailing newline(s), Windows line ends:\n    # strip all trailing whitespace first.\n    stripped = s.rstrip()\n    if not stripped:\n        return False\n\n    # The format is a single line \"a b c d\"; any remaining line break\n    # (in the middle or leading blank lines) means extra/missing lines.\n    if '\\n' in stripped or '\\r' in stripped:\n        return False\n\n    tokens = stripped.split()\n    if len(tokens) != 4:\n        return False\n\n    vals = []\n    for t in tokens:\n        # Strict integer token: digits only (no signs, no underscores,\n        # no non-ASCII digits, no floats).\n        if not _INT_RE.match(t):\n            return False\n        vals.append(int(t))\n\n    a, b, c, d = vals\n\n    # Constraints: 1 <= a,b,c <= 100 and 1 <= d <= 100\n    if not (1 <= a <= 100):\n        return False\n    if not (1 <= b <= 100):\n        return False\n    if not (1 <= c <= 100):\n        return False\n    if not (1 <= d <= 100):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

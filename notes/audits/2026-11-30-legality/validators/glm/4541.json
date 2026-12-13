@@ -1,0 +1,9 @@
+{
+ "problem_id": "4541",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem: a single lowercase English letter c.\n\n    Format: one line containing exactly one character c.\n    Constraint: c must be a lowercase English letter ('a'-'z').\n\n    Tolerant of trailing spaces, trailing newlines, and Windows line ends.\n    Never raises an exception.\n    \"\"\"\n    try:\n        if not isinstance(s, str):\n            return False\n        # Tolerate trailing whitespace (spaces, tabs, \\r, \\n, etc.)\n        t = s.rstrip()\n        # Must be exactly one character after removing trailing whitespace\n        if len(t) != 1:\n            return False\n        ch = t[0]\n        # Must be a lowercase English letter\n        return 'a' <= ch <= 'z'\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

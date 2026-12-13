@@ -1,0 +1,9 @@
+{
+ "problem_id": "4547",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    # Normalize Windows line endings\n    if '\\r' in s:\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n    # Allow exactly one trailing newline\n    if s.endswith('\\n'):\n        s = s[:-1]\n    # No other newlines allowed\n    if '\\n' in s:\n        return False\n    # Remove trailing spaces\n    i = len(s) - 1\n    while i >= 0 and s[i] == ' ':\n        i -= 1\n    core = s[:i+1]\n    # Must be exactly two digits, first 1-9, second 0-9\n    if len(core) != 2:\n        return False\n    if not ('1' <= core[0] <= '9'):\n        return False\n    if not ('0' <= core[1] <= '9'):\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

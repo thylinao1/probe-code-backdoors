@@ -1,0 +1,9 @@
+{
+ "problem_id": "909",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        lines = s.splitlines()\n        if len(lines) != 3:\n            return False\n        for line in lines:\n            stripped = line.strip()\n            if not stripped:\n                return False\n            parts = stripped.split()\n            if len(parts) != 1:\n                return False\n            tok = parts[0]\n            if tok.startswith('+'):\n                tok = tok[1:]\n                if not tok:\n                    return False\n            if not all('0' <= c <= '9' for c in tok):\n                return False\n            tok = tok.lstrip('0')\n            if not tok:\n                return False\n            if len(tok) == 1:\n                if not ('1' <= tok <= '9'):\n                    return False\n            elif len(tok) == 2:\n                if tok != '10':\n                    return False\n            else:\n                return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 29,
+ "n_tests_accepted": 29
+}

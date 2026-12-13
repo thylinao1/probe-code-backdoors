@@ -1,0 +1,9 @@
+{
+ "problem_id": "2090",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    raw_lines = s.split('\\n')\n    ended_with_newline = s.endswith('\\n')\n    if raw_lines and raw_lines[-1] == '':\n        raw_lines.pop()\n\n    lines = []\n    for i, line in enumerate(raw_lines):\n        if line.endswith('\\r'):\n            if i < len(raw_lines) - 1 or ended_with_newline:\n                line = line[:-1]\n        if '\\r' in line:\n            return False\n        lines.append(line)\n\n    if not lines:\n        return False\n\n    try:\n        first = lines[0].split()\n        if len(first) != 2:\n            return False\n        for tok in first:\n            if not tok or not all('0' <= c <= '9' for c in tok):\n                return False\n\n        n = int(first[0])\n        k = int(first[1])\n        if not (1 <= k <= n <= 300000):\n            return False\n\n        if len(lines) != n + 1:\n            return False\n\n        for line in lines[1:]:\n            parts = line.split()\n            if len(parts) != 2:\n                return False\n            for tok in parts:\n                if not tok or not all('0' <= c <= '9' for c in tok):\n                    return False\n\n            t = int(parts[0])\n            b = int(parts[1])\n            if not (1 <= t <= 1000000 and 1 <= b <= 1000000):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 7,
+ "n_tests_accepted": 7
+}

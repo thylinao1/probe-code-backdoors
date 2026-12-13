@@ -1,0 +1,9 @@
+{
+ "problem_id": "316",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        tokens = s.split()\n    except Exception:\n        return False\n    if len(tokens) != 1:\n        return False\n    t = tokens[0]\n    if not t or not all('0' <= c <= '9' for c in t):\n        return False\n    try:\n        n = int(t)\n    except Exception:\n        return False\n    return 1 <= n <= 100\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

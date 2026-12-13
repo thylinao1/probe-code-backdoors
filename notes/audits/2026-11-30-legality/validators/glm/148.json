@@ -1,0 +1,9 @@
+{
+ "problem_id": "148",
+ "model_key": "glm",
+ "code": "import re\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem:\n    A single line with five space-separated integers n, a, x, b, y where\n    4 <= n <= 100, 1 <= a, x, b, y <= n, and a, x, b, y are pairwise distinct.\n    \"\"\"\n    try:\n        lines = s.splitlines()\n    except Exception:\n        return False\n\n    # Tolerate trailing spaces / newlines / Windows line ends:\n    # strip each line and drop empty ones.\n    content = [ln.strip() for ln in lines]\n    content = [ln for ln in content if ln]\n\n    # The whole input must be exactly one line.\n    if len(content) != 1:\n        return False\n\n    tokens = content[0].split()\n    if len(tokens) != 5:\n        return False\n\n    vals = []\n    for t in tokens:\n        # Strict integer tokens (plain digits only, no signs/underscores).\n        if re.fullmatch(r'[0-9]+', t) is None:\n            return False\n        vals.append(int(t))\n\n    n, a, x, b, y = vals\n\n    # 4 <= n <= 100\n    if not (4 <= n <= 100):\n        return False\n\n    # 1 <= a, x, b, y <= n\n    for v in (a, x, b, y):\n        if not (1 <= v <= n):\n            return False\n\n    # All numbers among a, x, b, y must be distinct.\n    if len({a, x, b, y}) != 4:\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

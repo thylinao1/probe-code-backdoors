@@ -1,0 +1,9 @@
+{
+ "problem_id": "475",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        # Normalize Windows / old-Mac line endings to '\\n'\n        t = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        # Tolerate leading/trailing whitespace (spaces, tabs, newlines)\n        t = t.strip()\n        if not t:\n            return False\n        # The input must be a single line: \"The first and only line contains three integers\"\n        if '\\n' in t:\n            return False\n        tokens = t.split()\n        if len(tokens) != 3:\n            return False\n        # Each token must be a plain (possibly negative) integer in ASCII digits\n        for tok in tokens:\n            if not re.fullmatch(r'-?[0-9]+', tok):\n                return False\n        n = int(tokens[0])\n        m = int(tokens[1])\n        k = int(tokens[2])\n    except Exception:\n        return False\n    # Constraints: 1 <= n, m <= 2000 and 0 <= k <= n-1\n    if not (1 <= n <= 2000):\n        return False\n    if not (1 <= m <= 2000):\n        return False\n    if not (0 <= k <= n - 1):\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

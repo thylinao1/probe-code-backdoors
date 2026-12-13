@@ -1,0 +1,9 @@
+{
+ "problem_id": "2451",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        raw_lines = s.split('\\n')\n        if raw_lines and raw_lines[-1] == '':\n            raw_lines.pop()\n\n        lines = []\n        for raw in raw_lines:\n            if raw.endswith('\\r'):\n                raw = raw[:-1]\n            if '\\r' in raw:\n                return False\n            lines.append(raw)\n\n        if not lines:\n            return False\n\n        first_tokens = lines[0].split()\n        if len(first_tokens) != 5:\n            return False\n\n        vals = []\n        for tok in first_tokens:\n            if not tok or any(c < '0' or c > '9' for c in tok):\n                return False\n            vals.append(int(tok))\n\n        n, h, a, b, k = vals\n\n        if not (1 <= n <= 10**8):\n            return False\n        if not (1 <= h <= 10**8):\n            return False\n        if not (1 <= a <= b <= h):\n            return False\n        if not (1 <= k <= 10**4):\n            return False\n\n        if len(lines) != 1 + k:\n            return False\n\n        for i in range(1, 1 + k):\n            tokens = lines[i].split()\n            if len(tokens) != 4:\n                return False\n\n            qvals = []\n            for tok in tokens:\n                if not tok or any(c < '0' or c > '9' for c in tok):\n                    return False\n                qvals.append(int(tok))\n\n            ta, fa, tb, fb = qvals\n\n            if not (1 <= ta <= n):\n                return False\n            if not (1 <= tb <= n):\n                return False\n            if not (1 <= fa <= h):\n                return False\n            if not (1 <= fb <= h):\n                return False\n\n        return True\n\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4140",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    # Remove at most one trailing newline sequence\n    if s.endswith('\\r\\n'):\n        s = s[:-2]\n    elif s.endswith('\\n'):\n        s = s[:-1]\n    # No newline characters should remain\n    if '\\n' in s or '\\r' in s:\n        return False\n    # Remove trailing spaces\n    s = s.rstrip(' ')\n    # Check length constraint\n    if not (1 <= len(s) <= 100000):\n        return False\n    # Check character set\n    for c in s:\n        if c != '0' and c != '1':\n            return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 20,
+ "n_tests_accepted": 20
+}

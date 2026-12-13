@@ -1,0 +1,9 @@
+{
+ "problem_id": "149",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        # Tolerate trailing spaces, trailing newlines, Windows line ends,\n        # and surrounding whitespace in general.\n        text = s.strip()\n        if not text:\n            return False\n        lines = text.splitlines()\n        # The whole input is a single line containing four integers.\n        if len(lines) != 1:\n            return False\n        tokens = lines[0].split()\n        if len(tokens) != 4:\n            return False\n        # Each token must be a plain non-negative integer literal\n        # (digits only: rejects signs, underscores, hex, unicode digits...).\n        for t in tokens:\n            if re.fullmatch(r'[0-9]+', t) is None:\n                return False\n        x = int(tokens[0])\n        y = int(tokens[1])\n        l = int(tokens[2])\n        r = int(tokens[3])\n    except Exception:\n        return False\n\n    LIMIT = 10 ** 18\n    # 2 <= x, y <= 10^18\n    if not (2 <= x <= LIMIT):\n        return False\n    if not (2 <= y <= LIMIT):\n        return False\n    # 1 <= l <= r <= 10^18\n    if not (1 <= l <= r <= LIMIT):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

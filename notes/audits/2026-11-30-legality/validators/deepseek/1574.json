@@ -1,0 +1,9 @@
+{
+ "problem_id": "1574",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    s = s.replace('\\r\\n', '\\n')\n    if '\\r' in s:\n        return False\n    \n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n    \n    if not lines:\n        return False\n    \n    pattern = re.compile(r'^[0-9]+ +[0-9]+ *$')\n    \n    if not pattern.match(lines[0]):\n        return False\n    parts = lines[0].split()\n    if len(parts) != 2:\n        return False\n    try:\n        n = int(parts[0])\n        m = int(parts[1])\n    except ValueError:\n        return False\n    \n    if not (3 <= n <= 4000):\n        return False\n    if not (0 <= m <= 4000):\n        return False\n    \n    if len(lines) - 1 != m:\n        return False\n    \n    seen = set()\n    for i in range(1, len(lines)):\n        line = lines[i]\n        if not pattern.match(line):\n            return False\n        parts = line.split()\n        if len(parts) != 2:\n            return False\n        try:\n            a = int(parts[0])\n            b = int(parts[1])\n        except ValueError:\n            return False\n        if not (1 <= a <= n and 1 <= b <= n):\n            return False\n        if a == b:\n            return False\n        if a > b:\n            a, b = b, a\n        if (a, b) in seen:\n            return False\n        seen.add((a, b))\n    \n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 15,
+ "n_tests_accepted": 15
+}

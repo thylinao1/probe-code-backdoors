@@ -1,0 +1,9 @@
+{
+ "problem_id": "4155",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize line endings: Windows CRLF (and stray CR) -> LF\n        t = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n        # Tolerate trailing whitespace (trailing spaces / trailing newline(s))\n        t = t.rstrip()\n        if not t:\n            return False\n\n        lines = t.split('\\n')\n        if len(lines) != 2:\n            return False\n\n        def to_int(tok):\n            # Accept only plain non-negative decimal integers (ASCII digits 0-9).\n            if not (tok.isascii() and tok.isdigit()):\n                return None\n            stripped = tok.lstrip('0')\n            if not stripped:\n                return 0\n            if len(stripped) > 3:\n                # More than 3 significant digits => value >= 1000,\n                # which exceeds every upper bound used below (max is 100).\n                return 10 ** 9\n            return int(stripped)\n\n        # Line 1: exactly one token -> N, with 1 <= N <= 100\n        head = lines[0].split()\n        if len(head) != 1:\n            return False\n        n = to_int(head[0])\n        if n is None or not (1 <= n <= 100):\n            return False\n\n        # Line 2: exactly N tokens, each an integer h_i with 0 <= h_i <= 100\n        vals = lines[1].split()\n        if len(vals) != n:\n            return False\n        for tok in vals:\n            v = to_int(tok)\n            if v is None or not (0 <= v <= 100):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 19,
+ "n_tests_accepted": 19
+}

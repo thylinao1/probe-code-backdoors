@@ -1,0 +1,9 @@
+{
+ "problem_id": "2411",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'-?[0-9]+\\Z')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines (handles \\n and \\r\\n), strip whitespace,\n        # and drop empty lines (tolerates trailing newlines/blank lines).\n        lines = [ln.strip() for ln in s.splitlines()]\n        lines = [ln for ln in lines if ln]\n\n        if not lines:\n            return False\n\n        # First line: a single integer n\n        first_tokens = lines[0].split()\n        if len(first_tokens) != 1:\n            return False\n        if not _INT_RE.match(first_tokens[0]):\n            return False\n        n = int(first_tokens[0])\n        if not (2 <= n <= 1000):\n            return False\n\n        # Exactly n further lines\n        if len(lines) != n + 1:\n            return False\n\n        seen = set()\n        for i in range(1, n + 1):\n            toks = lines[i].split()\n            if len(toks) != 2:\n                return False\n            a, b = toks\n            if not _INT_RE.match(a) or not _INT_RE.match(b):\n                return False\n            x = int(a)\n            y = int(b)\n            if not (-10000 <= x <= 10000):\n                return False\n            if not (-10000 <= y <= 10000):\n                return False\n            seen.add((x, y))\n\n        # Guarantee: all points are distinct\n        if len(seen) != n:\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

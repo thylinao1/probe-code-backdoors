@@ -1,0 +1,9 @@
+{
+ "problem_id": "4112",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        # Normalize Windows line endings\n        s = s.replace('\\r\\n', '\\n')\n        # Remove a single trailing newline if present\n        if s.endswith('\\n'):\n            s = s[:-1]\n        lines = s.split('\\n')\n        if len(lines) != 2:\n            return False\n        \n        def is_positive_int(tok: str) -> bool:\n            if not tok:\n                return False\n            for c in tok:\n                if c < '0' or c > '9':\n                    return False\n            return True\n        \n        tokens1 = lines[0].split()\n        if len(tokens1) != 3:\n            return False\n        for tok in tokens1:\n            if not is_positive_int(tok):\n                return False\n        n = int(tokens1[0])\n        k = int(tokens1[1])\n        x = int(tokens1[2])\n        if not (1 <= k <= n <= 5000):\n            return False\n        if not (1 <= x <= n):\n            return False\n        \n        tokens2 = lines[1].split()\n        if len(tokens2) != n:\n            return False\n        for tok in tokens2:\n            if not is_positive_int(tok):\n                return False\n            val = int(tok)\n            if not (1 <= val <= 10**9):\n                return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 23,
+ "n_tests_accepted": 23
+}

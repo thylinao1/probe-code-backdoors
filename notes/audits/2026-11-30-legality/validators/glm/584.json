@@ -1,0 +1,9 @@
+{
+ "problem_id": "584",
+ "model_key": "glm",
+ "code": "import re\nimport string as _string\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows / old-Mac line endings to '\\n'\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        lines = text.split('\\n')\n\n        # Tolerate trailing newline(s) / trailing blank lines\n        while lines and not lines[-1].strip():\n            lines.pop()\n\n        # Format: line 1 -> n, line 2 -> the string; nothing else may remain\n        if len(lines) != 2:\n            return False\n\n        # Line 1: a single integer n with 1 <= n <= 255\n        first = lines[0].strip()\n        if re.fullmatch(r'[+-]?[0-9]+', first) is None:\n            return False\n        n = int(first)\n        if n < 1 or n > 255:\n            return False\n\n        # Line 2: the string itself (tolerate trailing spaces)\n        data = lines[1].rstrip()\n        if len(data) != n:\n            return False\n\n        # Character set: English letters, underscore, parentheses only\n        allowed = set(_string.ascii_letters + '_()')\n        if not set(data) <= allowed:\n            return False\n\n        # Parentheses guarantee: every '(' is matched by a succeeding ')',\n        # every ')' by a preceding '(', and pairs are never nested.\n        # This is equivalent to: depth stays in {0, 1}, never negative, ends at 0.\n        depth = 0\n        for ch in data:\n            if ch == '(':\n                depth += 1\n                if depth > 1:\n                    return False\n            elif ch == ')':\n                depth -= 1\n                if depth < 0:\n                    return False\n        return depth == 0\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

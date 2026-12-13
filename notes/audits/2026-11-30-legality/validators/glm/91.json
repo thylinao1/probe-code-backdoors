@@ -1,0 +1,9 @@
+{
+ "problem_id": "91",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line ends and stray carriage returns.\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n    # Tolerate trailing spaces on each line.\n    lines = [ln.rstrip() for ln in s.split('\\n')]\n    # Tolerate a trailing newline (drop trailing empty lines).\n    while lines and lines[-1] == '':\n        lines.pop()\n    if not lines:\n        return False\n\n    def tokens_of(line):\n        toks = line.split()\n        for t in toks:\n            if not _INT_RE.fullmatch(t):\n                return None\n        return toks\n\n    # First line: exactly one integer T.\n    first = tokens_of(lines[0])\n    if first is None or len(first) != 1:\n        return False\n    T = int(first[0])\n    if not (1 <= T <= 1000):\n        return False\n\n    # Exactly 2T more lines: two lines per test case.\n    if len(lines) != 1 + 2 * T:\n        return False\n\n    idx = 1\n    limit = 10 ** 16\n    for _ in range(T):\n        # First line of the test case: exactly two integers n and k.\n        toks = tokens_of(lines[idx])\n        if toks is None or len(toks) != 2:\n            return False\n        n = int(toks[0])\n        k = int(toks[1])\n        if not (1 <= n <= 30):\n            return False\n        if not (2 <= k <= 100):\n            return False\n        idx += 1\n\n        # Second line: exactly n integers a_i with 0 <= a_i <= 10^16.\n        toks = tokens_of(lines[idx])\n        if toks is None or len(toks) != n:\n            return False\n        for t in toks:\n            a = int(t)\n            if a < 0 or a > limit:\n                return False\n        idx += 1\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

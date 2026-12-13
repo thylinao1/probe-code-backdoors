@@ -1,0 +1,9 @@
+{
+ "problem_id": "927",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if '\\r' in s:\n            s = s.replace('\\r\\n', '\\n')\n            if '\\r' in s:\n                return False\n        lines = s.split('\\n')\n        if lines and lines[-1] == '':\n            lines.pop()\n        if len(lines) != 2:\n            return False\n        line1, line2 = lines\n        line1 = line1.rstrip(' ')\n        line2 = line2.rstrip(' ')\n        if not line1 or not line2:\n            return False\n        if line1[0].isspace() or line2[0].isspace():\n            return False\n        tokens1 = line1.split()\n        tokens2 = line2.split()\n        if len(tokens1) != 2:\n            return False\n        for tok in tokens1:\n            if not tok.isascii() or not tok.isdigit():\n                return False\n        N = int(tokens1[0])\n        M = int(tokens1[1])\n        if not (2 <= N <= 10**4):\n            return False\n        if not (1 <= M <= 9):\n            return False\n        if len(tokens2) != M:\n            return False\n        A = []\n        for tok in tokens2:\n            if not tok.isascii() or not tok.isdigit():\n                return False\n            val = int(tok)\n            if not (1 <= val <= 9):\n                return False\n            A.append(val)\n        if len(set(A)) != M:\n            return False\n        costs = {1:2, 2:5, 3:5, 4:4, 5:5, 6:6, 7:3, 8:7, 9:6}\n        allowed_costs = [costs[d] for d in A]\n        dp = [False] * (N + 1)\n        dp[0] = True\n        for i in range(1, N + 1):\n            for c in allowed_costs:\n                if i >= c and dp[i - c]:\n                    dp[i] = True\n                    break\n        if not dp[N]:\n            return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 29,
+ "n_tests_accepted": 29
+}

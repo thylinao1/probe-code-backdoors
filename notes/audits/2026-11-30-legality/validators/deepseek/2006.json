@@ -1,0 +1,9 @@
+{
+ "problem_id": "2006",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not s:\n        return False\n    lines = s.splitlines()\n    if len(lines) < 1:\n        return False\n    first = lines[0].rstrip(' ')\n    if first and first[0] in ' \\t':\n        return False\n    if not first or not first[-1].isdigit():\n        return False\n    parts = first.split()\n    if len(parts) != 2:\n        return False\n    vals = []\n    for p in parts:\n        if not p.isascii() or not p.isdigit():\n            return False\n        stripped = p.lstrip('0')\n        if stripped == '':\n            val = 0\n        else:\n            if len(stripped) > 4:\n                return False\n            val = int(stripped)\n        vals.append(val)\n    n, m = vals[0], vals[1]\n    if not (1 <= n <= 1000):\n        return False\n    if not (2 <= m <= 1000):\n        return False\n    if len(lines) != n + 1:\n        return False\n    for i in range(1, n + 1):\n        line = lines[i].rstrip(' ')\n        if len(line) != m:\n            return False\n        g_count = 0\n        s_count = 0\n        for c in line:\n            if c == 'G':\n                g_count += 1\n            elif c == 'S':\n                s_count += 1\n            elif c != '*':\n                return False\n        if g_count != 1 or s_count != 1:\n            return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 8,
+ "n_tests_accepted": 8
+}

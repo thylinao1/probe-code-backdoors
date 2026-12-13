@@ -1,0 +1,9 @@
+{
+ "problem_id": "2647",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        lines = s.splitlines()\n        if not lines:\n            return False\n        \n        # Parse first line\n        first_line = lines[0].strip()\n        if not first_line:\n            return False\n        tokens = first_line.split()\n        if len(tokens) != 2:\n            return False\n        try:\n            H = int(tokens[0])\n            W = int(tokens[1])\n        except ValueError:\n            return False\n        if H <= 0 or W <= 0:\n            return False\n        \n        # Check if there are enough lines\n        if len(lines) < 1 + H:\n            return False\n        \n        # Check the H grid lines\n        for i in range(1, 1 + H):\n            line = lines[i].rstrip()\n            if len(line) != W:\n                return False\n            for c in line:\n                if c != '.' and c != '#':\n                    return False\n        \n        # Check that any remaining lines are whitespace-only\n        for i in range(1 + H, len(lines)):\n            if lines[i].strip() != '':\n                return False\n        \n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

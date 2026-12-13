@@ -1,0 +1,9 @@
+{
+ "problem_id": "4523",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    def to_int(tok):\n        # Strict ASCII non-negative integer literal (no signs, no unicode digits)\n        if tok and all('0' <= c <= '9' for c in tok):\n            return int(tok)\n        return None\n\n    def line_single_int(line):\n        parts = line.split()\n        if len(parts) != 1:\n            return None\n        return to_int(parts[0])\n\n    # Split into lines; strip handles trailing spaces and Windows '\\r'\n    lines = [ln.strip() for ln in s.split('\\n')]\n    # Tolerate trailing newline(s): drop trailing blank lines\n    while lines and lines[-1] == '':\n        lines.pop()\n    if not lines:\n        return False\n\n    # First line: exactly one integer t, 1 <= t <= 1000\n    t = line_single_int(lines[0])\n    if t is None or not (1 <= t <= 1000):\n        return False\n\n    idx = 1\n    for _ in range(t):\n        # Line with n: exactly one integer, 1 <= n <= 50\n        if idx >= len(lines):\n            return False\n        n = line_single_int(lines[idx])\n        if n is None or not (1 <= n <= 50):\n            return False\n        idx += 1\n\n        # Line with exactly n integers, each 1 <= a_i <= 100\n        if idx >= len(lines):\n            return False\n        parts = lines[idx].split()\n        if len(parts) != n:\n            return False\n        for p in parts:\n            v = to_int(p)\n            if v is None or v < 1 or v > 100:\n                return False\n        idx += 1\n\n    # No extra non-empty lines may remain\n    return idx == len(lines)\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

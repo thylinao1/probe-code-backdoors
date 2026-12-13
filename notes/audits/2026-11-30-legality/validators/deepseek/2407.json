@@ -1,0 +1,9 @@
+{
+ "problem_id": "2407",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if '\\r' in s:\n            s = s.replace('\\r\\n', '\\n')\n            if '\\r' in s:\n                return False\n        lines = s.split('\\n')\n        if lines and lines[-1] == '':\n            lines.pop()\n        if not lines:\n            return False\n        first_tokens = lines[0].split()\n        if len(first_tokens) != 1:\n            return False\n        try:\n            q = int(first_tokens[0])\n        except ValueError:\n            return False\n        if not (1 <= q <= 100000):\n            return False\n        if len(lines) != 1 + 2 * q:\n            return False\n        total_n = 0\n        idx = 1\n        for _ in range(q):\n            tokens = lines[idx].split()\n            idx += 1\n            if len(tokens) != 2:\n                return False\n            try:\n                n = int(tokens[0])\n                r = int(tokens[1])\n            except ValueError:\n                return False\n            if not (1 <= n <= 100000 and 1 <= r <= 100000):\n                return False\n            total_n += n\n            if total_n > 100000:\n                return False\n            tokens = lines[idx].split()\n            idx += 1\n            if len(tokens) != n:\n                return False\n            for tok in tokens:\n                try:\n                    x = int(tok)\n                except ValueError:\n                    return False\n                if not (1 <= x <= 100000):\n                    return False\n        if idx != len(lines):\n            return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

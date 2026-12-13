@@ -1,0 +1,9 @@
+{
+ "problem_id": "1255",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    def is_int(tok: str) -> bool:\n        # Strictly ASCII digits (rejects '+', '-', '_', unicode digits, empty)\n        return tok.isascii() and tok.isdigit()\n\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows / old-Mac line endings to '\\n'\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n    # Tolerate trailing spaces and trailing newlines\n    s = s.rstrip()\n    if not s:\n        return False\n\n    lines = s.split('\\n')\n\n    # ---- First line: single integer n, 1 <= n <= 10^5 ----\n    first = lines[0].split()\n    if len(first) != 1 or not is_int(first[0]):\n        return False\n    n = int(first[0])\n    if n < 1 or n > 100000:\n        return False\n\n    # ---- Exactly n more lines ----\n    if len(lines) != n + 1:\n        return False\n\n    # ---- Each line: two integers h m with 0<=h<=23, 0<=m<=59,\n    #      times in chronological (non-decreasing) order ----\n    prev = -1\n    for i in range(1, n + 1):\n        parts = lines[i].split()\n        if len(parts) != 2:\n            return False\n        ht, mt = parts\n        if not (is_int(ht) and is_int(mt)):\n            return False\n        h = int(ht)\n        m = int(mt)\n        # is_int guarantees non-negative, so only upper bounds need checking\n        if h > 23 or m > 59:\n            return False\n        t = h * 60 + m\n        if t < prev:\n            return False\n        prev = t\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 21,
+ "n_tests_accepted": 21
+}

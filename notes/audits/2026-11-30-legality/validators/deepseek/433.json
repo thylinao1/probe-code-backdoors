@@ -1,0 +1,9 @@
+{
+ "problem_id": "433",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        lines = s.splitlines()\n        if len(lines) != 1:\n            return False\n        tokens = lines[0].split()\n        if len(tokens) != 3:\n            return False\n        for tok in tokens:\n            if not re.fullmatch(r'-?[0-9]+', tok):\n                return False\n        n, a, b = map(int, tokens)\n        if not (1 <= n <= 100):\n            return False\n        if not (1 <= a <= n):\n            return False\n        if not (-100 <= b <= 100):\n            return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

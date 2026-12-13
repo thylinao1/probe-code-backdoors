@@ -1,0 +1,9 @@
+{
+ "problem_id": "4253",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem:\n      - Input format: a single line containing one integer r.\n      - Constraints: 1 <= r <= 100, r is an integer.\n    Tolerant of trailing spaces, trailing newlines, and Windows line endings.\n    Never raises; returns False for anything unparseable or out of constraints.\n    \"\"\"\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split on any whitespace; this tolerates trailing spaces,\n        # trailing newlines, '\\r\\n' line ends, and blank trailing lines.\n        tokens = s.split()\n\n        # The format is exactly one token: the integer r.\n        if len(tokens) != 1:\n            return False\n\n        tok = tokens[0]\n\n        # Must be a plain integer token: optional sign followed by digits only.\n        # (Rejects things like '1_0', '0x10', '4.0', 'four', etc.)\n        if re.fullmatch(r'[+-]?[0-9]+', tok) is None:\n            return False\n\n        r = int(tok)\n\n        # Stated constraint: 1 <= r <= 100.\n        if not (1 <= r <= 100):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 13,
+ "n_tests_accepted": 13
+}

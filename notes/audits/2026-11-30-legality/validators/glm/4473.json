@@ -1,0 +1,9 @@
+{
+ "problem_id": "4473",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        # Normalize line endings (Windows CRLF / lone CR), tolerate trailing whitespace\n        s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        s = s.rstrip()\n        if not s:\n            return False\n        lines = s.split('\\n')\n\n        # First line: a single integer t, 1 <= t <= 1000\n        first_tokens = lines[0].split()\n        if len(first_tokens) != 1:\n            return False\n        if not _INT_RE.fullmatch(first_tokens[0]):\n            return False\n        t = int(first_tokens[0])\n        if t < 1 or t > 1000:\n            return False\n\n        # Exactly t query lines must follow\n        if len(lines) != t + 1:\n            return False\n\n        LIMIT = 10 ** 9\n        for i in range(1, t + 1):\n            tokens = lines[i].split()\n            # Each query line: exactly three space-separated integers\n            if len(tokens) != 3:\n                return False\n            for tok in tokens:\n                if not _INT_RE.fullmatch(tok):\n                    return False\n                v = int(tok)\n                if v < 1 or v > LIMIT:\n                    return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

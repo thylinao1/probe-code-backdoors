@@ -1,0 +1,9 @@
+{
+ "problem_id": "2060",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'-?[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerating Windows line ends and trailing newline(s).\n        lines = s.split('\\n')\n        # Drop trailing empty lines (tolerant of trailing newline(s)).\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n        if not lines:\n            return False\n\n        # Tolerate leading/trailing whitespace on each line.\n        lines = [ln.strip() for ln in lines]\n\n        # First line: integer n with 1 <= n <= 100.\n        if _INT_RE.fullmatch(lines[0]) is None:\n            return False\n        n = int(lines[0])\n        if n < 1 or n > 100:\n            return False\n\n        # Exactly n more lines, each containing exactly one integer x, 1 <= x <= 100.\n        if len(lines) != n + 1:\n            return False\n\n        for ln in lines[1:]:\n            # Must be a single integer token (no extra tokens on the line).\n            if _INT_RE.fullmatch(ln) is None:\n                return False\n            x = int(ln)\n            if x < 1 or x > 100:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 8,
+ "n_tests_accepted": 8
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "3993",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    if '\\r' in s:\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n    if s.endswith('\\n'):\n        s = s[:-1]\n    if s.count('\\n') != 1:\n        return False\n    line1, line2 = s.split('\\n')\n    tokens1 = line1.split()\n    if len(tokens1) != 3:\n        return False\n\n    def parse_int(tok):\n        if not tok:\n            return None\n        for c in tok:\n            if c < '0' or c > '9':\n                return None\n        t = tok.lstrip('0')\n        if t == '':\n            t = '0'\n        if len(t) > 19:\n            return None\n        return int(t)\n\n    n = parse_int(tokens1[0])\n    m = parse_int(tokens1[1])\n    k = parse_int(tokens1[2])\n    if n is None or m is None or k is None:\n        return False\n    if not (1 <= n <= 10**18):\n        return False\n    if not (1 <= m <= 10**5):\n        return False\n    if not (1 <= k <= n):\n        return False\n    if m > n:\n        return False\n\n    tokens2 = line2.split()\n    if len(tokens2) != m:\n        return False\n\n    prev = 0\n    for tok in tokens2:\n        val = parse_int(tok)\n        if val is None:\n            return False\n        if val <= prev:\n            return False\n        if val > n:\n            return False\n        prev = val\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 20,
+ "n_tests_accepted": 20
+}

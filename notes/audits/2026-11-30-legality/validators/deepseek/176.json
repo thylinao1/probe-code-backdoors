@@ -1,0 +1,9 @@
+{
+ "problem_id": "176",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if s.endswith('\\n'):\n        s = s[:-1]\n        if s.endswith('\\r'):\n            s = s[:-1]\n    if '\\n' in s or '\\r' in s:\n        return False\n    parts = [p for p in s.split(' ') if p != '']\n    if len(parts) != 3:\n        return False\n    try:\n        k = int(parts[0])\n        a = int(parts[1])\n        b = int(parts[2])\n    except ValueError:\n        return False\n    if not (1 <= k <= 10**18):\n        return False\n    if not (-10**18 <= a <= b <= 10**18):\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "1049",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines; tolerate Windows line ends and trailing newline(s).\n        lines = s.split('\\n')\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n        if not lines:\n            return False\n\n        # First line: exactly two integers n and d.\n        first = lines[0].split()\n        if len(first) != 2:\n            return False\n        n_tok, d_tok = first\n        # Strict integer tokens: ASCII digits only (no signs, underscores, unicode digits).\n        if not (n_tok.isascii() and n_tok.isdigit()):\n            return False\n        if not (d_tok.isascii() and d_tok.isdigit()):\n            return False\n        n = int(n_tok)\n        d = int(d_tok)\n\n        # Value ranges: 1 <= n, d <= 100.\n        if not (1 <= n <= 100):\n            return False\n        if not (1 <= d <= 100):\n            return False\n\n        # Exactly d lines must follow.\n        if len(lines) != 1 + d:\n            return False\n\n        # Each of the d lines: exactly one token, a string of length n over {'0','1'}.\n        zero = '0'\n        one = '1'\n        for i in range(1, d + 1):\n            tokens = lines[i].split()\n            if len(tokens) != 1:\n                return False\n            row = tokens[0]\n            if len(row) != n:\n                return False\n            for c in row:\n                if c != zero and c != one:\n                    return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 25,
+ "n_tests_accepted": 25
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "2561",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines; tolerate Windows line ends and stray whitespace\n        # (strip() removes spaces, tabs, \\r, etc. from both ends of a line).\n        lines = [line.strip() for line in s.split('\\n')]\n\n        # Tolerate a trailing newline / trailing blank lines at the end.\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        if not lines:\n            return False\n\n        # First line: exactly one integer token t, with 1 <= t <= 1000.\n        first = lines[0].split()\n        if len(first) != 1:\n            return False\n        tok = first[0]\n        if not tok or not all('0' <= c <= '9' for c in tok):\n            return False\n        if len(tok) > 4:  # anything with >= 5 digits exceeds 1000 anyway\n            return False\n        t = int(tok)\n        if not (1 <= t <= 1000):\n            return False\n\n        # Exactly t value lines must follow.\n        if len(lines) != t + 1:\n            return False\n\n        max_a = (1 << 30) - 1  # 1073741823\n\n        for i in range(1, t + 1):\n            parts = lines[i].split()\n            # Each of the t lines contains exactly one value.\n            if len(parts) != 1:\n                return False\n            tok = parts[0]\n            # Must be a plain non-negative decimal integer (ASCII digits only).\n            if not tok or not all('0' <= c <= '9' for c in tok):\n                return False\n            if len(tok) > 10:  # 2^30 - 1 has 10 digits; longer is out of range\n                return False\n            a = int(tok)\n            if a > max_a:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

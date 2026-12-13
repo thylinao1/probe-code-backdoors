@@ -1,0 +1,9 @@
+{
+ "problem_id": "4431",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Normalize Windows line endings\n        if '\\r' in s:\n            s = s.replace('\\r\\n', '\\n')\n            if '\\r' in s:\n                return False\n\n        # Allow exactly one trailing newline\n        if s.endswith('\\n'):\n            s = s[:-1]\n\n        lines = s.split('\\n')\n        if len(lines) != 3:\n            return False\n\n        # First line\n        line1 = lines[0].rstrip(' \\t')\n        if line1 and line1[0] in ' \\t':\n            return False\n        tokens1 = line1.split()\n        if len(tokens1) != 2:\n            return False\n        if not (tokens1[0].isascii() and tokens1[0].isdigit()):\n            return False\n        if not (tokens1[1].isascii() and tokens1[1].isdigit()):\n            return False\n        n = int(tokens1[0])\n        k = int(tokens1[1])\n        if not (1 <= n <= 200000):\n            return False\n        if not (1 <= k <= 26):\n            return False\n\n        # Second line\n        line2 = lines[1].rstrip(' \\t')\n        if len(line2) != n:\n            return False\n        for ch in line2:\n            if not ('a' <= ch <= 'z'):\n                return False\n\n        # Third line\n        line3 = lines[2].rstrip(' \\t')\n        if line3 and line3[0] in ' \\t':\n            return False\n        tokens3 = line3.split()\n        if len(tokens3) != k:\n            return False\n        seen = set()\n        for tok in tokens3:\n            if len(tok) != 1:\n                return False\n            ch = tok\n            if not ('a' <= ch <= 'z'):\n                return False\n            if ch in seen:\n                return False\n            seen.add(ch)\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 6,
+ "n_tests_accepted": 6
+}

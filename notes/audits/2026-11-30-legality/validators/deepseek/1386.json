@@ -1,0 +1,9 @@
+{
+ "problem_id": "1386",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    # Remove optional line ending\n    if s.endswith('\\r\\n'):\n        s = s[:-2]\n    elif s.endswith('\\n'):\n        s = s[:-1]\n    elif s.endswith('\\r'):\n        return False\n    # Check for any remaining newline or carriage return\n    if '\\n' in s or '\\r' in s:\n        return False\n    # Parse the line\n    n = len(s)\n    i = 0\n    # Parse first integer\n    if i >= n or not s[i].isdigit():\n        return False\n    start = i\n    while i < n and s[i].isdigit():\n        i += 1\n    w_str = s[start:i]\n    # Expect at least one space\n    if i >= n or s[i] != ' ':\n        return False\n    # Skip spaces\n    while i < n and s[i] == ' ':\n        i += 1\n    # Parse second integer\n    if i >= n or not s[i].isdigit():\n        return False\n    start = i\n    while i < n and s[i].isdigit():\n        i += 1\n    h_str = s[start:i]\n    # The rest must be spaces only\n    while i < n and s[i] == ' ':\n        i += 1\n    if i != n:\n        return False\n    # Helper to parse and check range\n    def check_int(t):\n        j = 0\n        while j < len(t) and t[j] == '0':\n            j += 1\n        if j == len(t):\n            return 0\n        sig = t[j:]\n        if len(sig) > 4:\n            return 1001\n        val = int(sig)\n        return val\n    w = check_int(w_str)\n    h = check_int(h_str)\n    if not (1 <= w <= 1000 and 1 <= h <= 1000):\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 18,
+ "n_tests_accepted": 18
+}

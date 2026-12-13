@@ -1,0 +1,9 @@
+{
+ "problem_id": "4063",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    def parse_int(tok: str):\n        if not tok.isascii() or not tok.isdigit():\n            return None\n        stripped = tok.lstrip('0')\n        if stripped == '':\n            stripped = '0'\n        if len(stripped) > 6:\n            return None\n        return int(stripped)\n\n    lines = []\n    start = 0\n    n = len(s)\n    i = 0\n    while i < n:\n        if s[i] == '\\n':\n            line = s[start:i]\n            if line.endswith('\\r'):\n                line = line[:-1]\n            if '\\r' in line:\n                return False\n            lines.append(line)\n            if len(lines) > 2:\n                return False\n            start = i + 1\n        i += 1\n    if start < n:\n        line = s[start:]\n        if '\\r' in line:\n            return False\n        lines.append(line)\n        if len(lines) > 2:\n            return False\n\n    if len(lines) != 2:\n        return False\n\n    tokens0 = lines[0].split()\n    if len(tokens0) != 1:\n        return False\n    N = parse_int(tokens0[0])\n    if N is None:\n        return False\n    if N < 2 or N > 100000 or N % 2 != 0:\n        return False\n\n    tokens1 = lines[1].split()\n    if len(tokens1) != N:\n        return False\n    for tok in tokens1:\n        d = parse_int(tok)\n        if d is None:\n            return False\n        if d < 1 or d > 100000:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 16,
+ "n_tests_accepted": 16
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4586",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Tolerate trailing whitespace: trailing spaces, tabs, '\\r' and newlines\n        # (this covers a trailing newline, multiple trailing newlines and\n        # Windows line endings).\n        s = s.rstrip()\n        if not s:\n            return False\n\n        # The format is a single line containing a single token N.\n        # (Trailing empty lines were already removed by rstrip, so any\n        # remaining extra line means extra data -> illegal.)\n        lines = s.split('\\n')\n        if len(lines) != 1:\n            return False\n\n        # Read tokens on that line; whitespace between tokens is tolerated,\n        # but there must be exactly one token.\n        tokens = lines[0].split()\n        if len(tokens) != 1:\n            return False\n        tok = tokens[0]\n\n        # N must be an integer written in canonical decimal notation:\n        # ASCII digits only, no sign, no leading zeros.\n        if not tok or any(c not in '0123456789' for c in tok):\n            return False\n        if len(tok) > 1 and tok[0] == '0':\n            return False\n\n        # Constraint: 1000 <= N <= 9999, i.e. N is a 4-digit integer.\n        # With digits-only and no leading zeros this means exactly 4 digits.\n        if len(tok) != 4:\n            return False\n\n        n = int(tok)  # safe: at most 4 characters\n        return 1000 <= n <= 9999\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

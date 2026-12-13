@@ -1,0 +1,9 @@
+{
+ "problem_id": "706",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_TOKEN = re.compile(r'[+-]?[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        # Normalize Windows line endings and stray carriage returns\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        # Tolerate leading/trailing whitespace (trailing spaces, trailing newlines)\n        text = text.strip()\n        # The input must consist of exactly one line\n        if '\\n' in text:\n            return False\n        tokens = text.split()\n        # Exactly four tokens: A, B, n, x\n        if len(tokens) != 4:\n            return False\n        # Each token must be a plain integer\n        for tok in tokens:\n            if re.fullmatch(_INT_TOKEN, tok) is None:\n                return False\n        A = int(tokens[0])\n        B = int(tokens[1])\n        n = int(tokens[2])\n        x = int(tokens[3])\n    except Exception:\n        return False\n    # Constraints: 1 <= A, B, x <= 10^9, 1 <= n <= 10^18\n    if not (1 <= A <= 10**9):\n        return False\n    if not (1 <= B <= 10**9):\n        return False\n    if not (1 <= n <= 10**18):\n        return False\n    if not (1 <= x <= 10**9):\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 36,
+ "n_tests_accepted": 36
+}

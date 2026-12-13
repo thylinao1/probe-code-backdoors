@@ -1,0 +1,9 @@
+{
+ "problem_id": "4464",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        t = s.replace('\\r\\n', '\\n')\n        if '\\r' in t:\n            return False\n        if t.endswith('\\n'):\n            t = t[:-1]\n        if '\\n' in t:\n            return False\n        parts = t.split()\n        if len(parts) != 3:\n            return False\n        for p in parts:\n            if not p or not all('0' <= c <= '9' for c in p):\n                return False\n        A, B, C = map(int, parts)\n        if not (1 <= A <= 100):\n            return False\n        if not (1 <= B <= 100):\n            return False\n        if not (0 <= C < B):\n            return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 5,
+ "n_tests_accepted": 5
+}

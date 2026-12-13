@@ -1,0 +1,9 @@
+{
+ "problem_id": "4652",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    s = s.replace('\\r\\n', '\\n')\n    if '\\r' in s:\n        return False\n    if s.endswith('\\n'):\n        s = s[:-1]\n    if s == '':\n        return False\n    lines = s.split('\\n')\n    idx = 0\n    if idx >= len(lines):\n        return False\n    tokens = lines[idx].split()\n    if len(tokens) != 1:\n        return False\n    tok = tokens[0]\n    if not (tok.isascii() and tok.isdigit()):\n        return False\n    q = int(tok)\n    if not (1 <= q <= 200):\n        return False\n    idx += 1\n    for _ in range(q):\n        if idx >= len(lines):\n            return False\n        tokens = lines[idx].split()\n        if len(tokens) != 1:\n            return False\n        tok = tokens[0]\n        if not (tok.isascii() and tok.isdigit()):\n            return False\n        n = int(tok)\n        if not (1 <= n <= 200):\n            return False\n        idx += 1\n        if idx >= len(lines):\n            return False\n        tokens = lines[idx].split()\n        if len(tokens) != n:\n            return False\n        vals = []\n        for tok in tokens:\n            if not (tok.isascii() and tok.isdigit()):\n                return False\n            v = int(tok)\n            if v < 1 or v > n:\n                return False\n            vals.append(v)\n        if len(set(vals)) != n:\n            return False\n        idx += 1\n    if idx != len(lines):\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

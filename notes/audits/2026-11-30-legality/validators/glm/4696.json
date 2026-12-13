@@ -1,0 +1,9 @@
+{
+ "problem_id": "4696",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    # Split into lines; tolerate Windows line endings and trailing whitespace/newlines.\n    lines = s.split('\\n')\n    # Drop trailing blank lines (caused by trailing newline(s) / trailing spaces).\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n    # The format is exactly one line: \"a b\"\n    if len(lines) != 1:\n        return False\n    tokens = lines[0].split()\n    if len(tokens) != 2:\n        return False\n    vals = []\n    for tok in tokens:\n        # Must be a plain non-negative integer literal (digits only, no sign),\n        # since a and b are positive integers.\n        if not tok or any(c not in '0123456789' for c in tok):\n            return False\n        vals.append(int(tok))\n    a, b = vals\n    # Constraints: 1 <= a, b <= 10000\n    return 1 <= a <= 10000 and 1 <= b <= 10000\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4523",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        lines = s.split('\\n')\n        if s.endswith('\\n'):\n            lines.pop()\n        idx = 0\n        def next_line():\n            nonlocal idx\n            if idx >= len(lines):\n                return None\n            line = lines[idx]\n            idx += 1\n            return line\n        \n        line = next_line()\n        if line is None:\n            return False\n        tokens = line.split()\n        if len(tokens) != 1:\n            return False\n        tok = tokens[0]\n        if not (tok.isascii() and tok.isdigit()):\n            return False\n        t = int(tok)\n        if not (1 <= t <= 1000):\n            return False\n        \n        for _ in range(t):\n            line = next_line()\n            if line is None:\n                return False\n            tokens = line.split()\n            if len(tokens) != 1:\n                return False\n            tok = tokens[0]\n            if not (tok.isascii() and tok.isdigit()):\n                return False\n            n = int(tok)\n            if not (1 <= n <= 50):\n                return False\n            \n            line = next_line()\n            if line is None:\n                return False\n            tokens = line.split()\n            if len(tokens) != n:\n                return False\n            for tok in tokens:\n                if not (tok.isascii() and tok.isdigit()):\n                    return False\n                val = int(tok)\n                if not (1 <= val <= 100):\n                    return False\n        \n        if idx != len(lines):\n            return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

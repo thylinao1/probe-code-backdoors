@@ -1,0 +1,9 @@
+{
+ "problem_id": "4581",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the ramen price problem.\n\n    Expected input format:\n        S\n    where S is a single string of length 3, each character being 'o' or 'x'.\n\n    Tolerates trailing spaces, trailing newlines, and Windows line endings,\n    but the actual token must be exactly one 3-character string of 'o'/'x'.\n    \"\"\"\n    if not isinstance(s, str):\n        return False\n\n    # Tolerate trailing whitespace: spaces, tabs, carriage returns, newlines.\n    content = s.rstrip(' \\t\\r\\n')\n\n    # There must be exactly one token: S, of length exactly 3.\n    if len(content) != 3:\n        return False\n\n    # Every character of S must be 'o' or 'x'.\n    for c in content:\n        if c != 'o' and c != 'x':\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

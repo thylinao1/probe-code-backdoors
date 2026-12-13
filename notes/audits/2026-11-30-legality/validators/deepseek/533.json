@@ -1,0 +1,9 @@
+{
+ "problem_id": "533",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    try:\n        # Normalize Windows line endings\n        if '\\r' in s:\n            s = s.replace('\\r\\n', '\\n')\n            if '\\r' in s:\n                return False\n        lines = s.split('\\n')\n        if lines and lines[-1] == '':\n            lines.pop()\n        if len(lines) != 5:\n            return False\n        vals = []\n        for line in lines:\n            i = 0\n            while i < len(line) and '0' <= line[i] <= '9':\n                i += 1\n            if i == 0:\n                return False\n            if any(c != ' ' for c in line[i:]):\n                return False\n            num_str = line[:i]\n            stripped = num_str.lstrip('0')\n            if stripped == '':\n                stripped = '0'\n            if len(stripped) > 7:\n                return False\n            vals.append(int(num_str))\n        if len(vals) != 5:\n            return False\n        a1, a2, k1, k2, n = vals\n        if not (1 <= a1 <= 1000):\n            return False\n        if not (1 <= a2 <= 1000):\n            return False\n        if not (1 <= k1 <= 1000):\n            return False\n        if not (1 <= k2 <= 1000):\n            return False\n        max_cards = a1 * k1 + a2 * k2\n        if not (1 <= n <= max_cards):\n            return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

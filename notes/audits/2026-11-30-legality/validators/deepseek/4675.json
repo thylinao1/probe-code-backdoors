@@ -1,0 +1,9 @@
+{
+ "problem_id": "4675",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    num_re = re.compile(r'^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$')\n    s = s.rstrip()\n    lines = s.splitlines()\n    if len(lines) != 2:\n        return False\n    for line in lines:\n        line = line.rstrip()\n        if line and line[0].isspace():\n            return False\n        parts = line.split()\n        if len(parts) != 2:\n            return False\n        for part in parts:\n            if not num_re.match(part):\n                return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "4602",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[+-]?[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines; splitlines handles '\\n' and '\\r\\n' line ends.\n        lines = s.splitlines()\n\n        # Tolerate trailing blank lines / trailing newline(s).\n        while lines and not lines[-1].split():\n            lines.pop()\n\n        # Format: exactly three lines: N, K, then the x values.\n        if len(lines) != 3:\n            return False\n\n        def parse_int(tok):\n            # Strict integer token: optional sign, ASCII digits only.\n            if _INT_RE.fullmatch(tok):\n                return int(tok)\n            return None\n\n        # ---- Line 1: N ----\n        t1 = lines[0].split()\n        if len(t1) != 1:\n            return False\n        n = parse_int(t1[0])\n        if n is None or not (1 <= n <= 100):\n            return False\n\n        # ---- Line 2: K ----\n        t2 = lines[1].split()\n        if len(t2) != 1:\n            return False\n        k = parse_int(t2[0])\n        if k is None or not (1 <= k <= 100):\n            return False\n\n        # ---- Line 3: x_1 x_2 ... x_N ----\n        t3 = lines[2].split()\n        if len(t3) != n:\n            return False\n        for tok in t3:\n            x = parse_int(tok)\n            if x is None:\n                return False\n            # Constraint: 0 < x_i < K\n            if not (0 < x < k):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

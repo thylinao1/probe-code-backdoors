@@ -1,0 +1,9 @@
+{
+ "problem_id": "711",
+ "model_key": "glm",
+ "code": "import re\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem:\n      - One line containing two positive integers N and M.\n      - 1 <= N <= 10^5, 1 <= M <= 10^9.\n    Tolerant of trailing spaces, trailing newlines, and Windows line endings.\n    Never raises; returns False on any parse/constraint violation.\n    \"\"\"\n    if not isinstance(s, str):\n        return False\n\n    # Tolerate trailing spaces / newlines / carriage returns (and leading whitespace).\n    t = s.strip()\n    if not t:\n        return False\n\n    # After stripping trailing whitespace, there must be exactly one line.\n    # splitlines also treats stray '\\r' as a line break, catching malformed input.\n    lines = t.splitlines()\n    if len(lines) != 1:\n        return False\n\n    tokens = lines[0].split()\n    if len(tokens) != 2:\n        return False\n\n    # Both tokens must be plain (ASCII) non-negative integer literals.\n    for tok in tokens:\n        if re.fullmatch(r\"[0-9]+\", tok) is None:\n            return False\n\n    n = int(tokens[0])\n    m = int(tokens[1])\n\n    # Constraints: 1 <= N <= 10^5, 1 <= M <= 10^9 (positive integers).\n    if not (1 <= n <= 10**5):\n        return False\n    if not (1 <= m <= 10**9):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 36,
+ "n_tests_accepted": 36
+}

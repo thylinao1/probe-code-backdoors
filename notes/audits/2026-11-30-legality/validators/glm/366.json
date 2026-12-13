@@ -1,0 +1,9 @@
+{
+ "problem_id": "366",
+ "model_key": "glm",
+ "code": "import re\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize line endings (Windows \\r\\n and old Mac \\r) to \\n\n        t = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n        # Tolerate trailing spaces / newlines (and be lenient about leading whitespace)\n        t = t.strip()\n\n        if not t:\n            return False\n\n        # The input must consist of exactly one line\n        lines = t.split('\\n')\n        if len(lines) != 1:\n            return False\n\n        # That line must contain exactly two tokens\n        tokens = lines[0].split()\n        if len(tokens) != 2:\n            return False\n\n        # Both tokens must be plain (non-negative, ASCII-digit) integers\n        if not re.fullmatch(r'[0-9]+', tokens[0]):\n            return False\n        if not re.fullmatch(r'[0-9]+', tokens[1]):\n            return False\n\n        n = int(tokens[0])\n        S = int(tokens[1])\n\n        # Constraints: 1 <= n <= 100000, 1 <= S <= 10^9\n        if not (1 <= n <= 100000):\n            return False\n        if not (1 <= S <= 10**9):\n            return False\n\n        # For any n >= 1 and S >= 1 a solution always exists (greedy with coin\n        # value n covers S), so no further existence check is needed.\n        return True\n\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

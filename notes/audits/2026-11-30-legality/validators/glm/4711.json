@@ -1,0 +1,9 @@
+{
+ "problem_id": "4711",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[0-9]+\\Z')\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        # Tolerate trailing spaces, trailing newline(s), Windows line ends\n        text = s.rstrip()\n        if not text:\n            return False\n        lines = text.splitlines()\n        # Format: exactly one line containing \"a b c\"\n        if len(lines) != 1:\n            return False\n        tokens = lines[0].split()\n        if len(tokens) != 3:\n            return False\n        for t in tokens:\n            # Must be a plain (ASCII) non-negative integer literal\n            if not _INT_RE.match(t):\n                return False\n            # Avoid huge-int conversion issues; bound digits via leading-zero strip\n            core = t.lstrip('0')\n            if len(core) > 5:\n                return False\n            v = int(core) if core else 0\n            # Constraint: 1 <= a,b,c <= 10000\n            if v < 1 or v > 10000:\n                return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

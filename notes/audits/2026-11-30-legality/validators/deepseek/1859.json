@@ -1,0 +1,9 @@
+{
+ "problem_id": "1859",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    # Normalize Windows line endings\n    if '\\r' in s:\n        s = s.replace('\\r\\n', '\\n')\n        if '\\r' in s:\n            return False\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n    if len(lines) != 1:\n        return False\n    line = lines[0]\n    # Allow trailing spaces (and other trailing whitespace)\n    line = line.rstrip()\n    # Reject any remaining whitespace (leading or internal)\n    if any(c.isspace() for c in line):\n        return False\n    if not line:\n        return False\n    try:\n        n = int(line)\n    except ValueError:\n        return False\n    return 2 <= n <= 10**10\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 10,
+ "n_tests_accepted": 10
+}

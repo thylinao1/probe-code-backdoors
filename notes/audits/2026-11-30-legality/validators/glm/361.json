@@ -1,0 +1,9 @@
+{
+ "problem_id": "361",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows line endings\n        s = s.replace('\\r\\n', '\\n')\n\n        # Tolerate trailing spaces/tabs and trailing newline(s)\n        s = s.rstrip(' \\t\\n\\r')\n\n        # The word must be non-empty\n        if not s:\n            return False\n\n        # Exactly one line of input\n        lines = s.split('\\n')\n        if len(lines) != 1:\n            return False\n\n        word = lines[0]\n\n        # Non-empty and length at most 100\n        if not (1 <= len(word) <= 100):\n            return False\n\n        # Only upper-case English letters\n        for c in word:\n            if c < 'A' or c > 'Z':\n                return False\n\n        # Guarantee: the word is not CODEFORCES\n        if word == 'CODEFORCES':\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

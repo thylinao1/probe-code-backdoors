@@ -1,0 +1,9 @@
+{
+ "problem_id": "4620",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    s = s.rstrip()\n    if not s:\n        return False\n    lines = s.splitlines()\n    \n    def parse_pos_int(tok):\n        if not tok.isascii() or not tok.isdigit():\n            return None\n        try:\n            return int(tok)\n        except ValueError:\n            return None\n    \n    first_tokens = lines[0].split()\n    if len(first_tokens) != 1:\n        return False\n    N = parse_pos_int(first_tokens[0])\n    if N is None or not (1 <= N <= 500):\n        return False\n    if len(lines) != N:\n        return False\n    for i in range(1, N):\n        tokens = lines[i].split()\n        if len(tokens) != 3:\n            return False\n        C = parse_pos_int(tokens[0])\n        S = parse_pos_int(tokens[1])\n        F = parse_pos_int(tokens[2])\n        if C is None or S is None or F is None:\n            return False\n        if not (1 <= C <= 100):\n            return False\n        if not (1 <= S <= 100000):\n            return False\n        if F < 1:\n            return False\n        if S % F != 0:\n            return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

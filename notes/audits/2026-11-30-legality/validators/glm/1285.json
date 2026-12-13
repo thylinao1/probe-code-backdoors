@@ -1,0 +1,9 @@
+{
+ "problem_id": "1285",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        HEX = frozenset('0123456789ABCDEF')\n        # Split into lines; strip surrounding whitespace on each line\n        # (tolerates trailing spaces, Windows '\\r' line ends, leading blanks).\n        lines = [ln.strip() for ln in s.split('\\n')]\n        # Tolerate trailing newline(s) / blank trailing lines at end of file.\n        while lines and lines[-1] == '':\n            lines.pop()\n        if not lines:\n            return False\n        # First line: exactly one token, which must be a non-negative integer.\n        toks = lines[0].split()\n        if len(toks) != 1:\n            return False\n        ntok = toks[0]\n        for c in ntok:\n            if c < '0' or c > '9':\n                return False\n        nz = ntok.lstrip('0')\n        if len(nz) > 4:  # valid n <= 5200 has at most 4 significant digits\n            return False\n        n = int(nz) if nz else 0\n        # Constraints: 4 <= n <= 5200, n divisible by 4 (guaranteed by statement).\n        if n < 4 or n > 5200 or n % 4 != 0:\n            return False\n        # Exactly n matrix lines must follow (no more, no fewer).\n        if len(lines) != n + 1:\n            return False\n        w = n // 4\n        for i in range(1, n + 1):\n            row = lines[i]\n            if len(row) != w:\n                return False\n            # Each line is n/4 concatenated one-digit uppercase hex numbers.\n            # This also rejects any internal whitespace or invalid character.\n            if not set(row) <= HEX:\n                return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 20,
+ "n_tests_accepted": 20
+}

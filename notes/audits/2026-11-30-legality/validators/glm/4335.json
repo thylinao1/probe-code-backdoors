@@ -1,0 +1,9 @@
+{
+ "problem_id": "4335",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines (handles Unix \\n; \\r from Windows ends removed later)\n        lines = s.split('\\n')\n\n        # Tolerate trailing newline(s) / trailing blank whitespace-only lines\n        while lines and lines[-1].rstrip(' \\r') == '':\n            lines.pop()\n\n        # Format: exactly two lines -> N, then S\n        if len(lines) != 2:\n            return False\n\n        n_line = lines[0].rstrip(' \\r')   # allow trailing spaces / CR\n        s_line = lines[1].rstrip(' \\r')   # allow trailing spaces / CR\n\n        # First line must be a positive integer (ASCII digits only)\n        if not n_line:\n            return False\n        for c in n_line:\n            if c < '0' or c > '9':\n                return False\n\n        # Avoid huge int conversions; strip leading zeros, bound the value\n        t = n_line.lstrip('0')\n        if not t:\n            return False  # value 0 -> not a positive integer\n        if len(t) > 3:\n            return False  # value >= 1000 > 100\n        n = int(t)\n        if n < 1 or n > 100:\n            return False\n\n        # Second line must be S: lowercase English letters, |S| = N\n        if len(s_line) != n:\n            return False\n        for c in s_line:\n            if c < 'a' or c > 'z':\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 11,
+ "n_tests_accepted": 11
+}

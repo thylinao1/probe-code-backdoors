@@ -1,0 +1,9 @@
+{
+ "problem_id": "4176",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if '\\r' in s:\n            s = s.replace('\\r\\n', '\\n')\n            if '\\r' in s:\n                return False\n        lines = s.split('\\n')\n        if lines and lines[-1] == '':\n            lines.pop()\n        if len(lines) != 1:\n            return False\n        line = lines[0]\n        tokens = line.split()\n        if len(tokens) != 2:\n            return False\n\n        def parse_int(tok):\n            if not tok or not all('0' <= c <= '9' for c in tok):\n                return None\n            stripped = tok.lstrip('0')\n            if not stripped:\n                stripped = '0'\n            if len(stripped) > 6:\n                return None\n            return int(stripped)\n\n        A = parse_int(tokens[0])\n        B = parse_int(tokens[1])\n        if A is None or B is None:\n            return False\n        if not (1 <= A <= 10**5 and 1 <= B <= 10**5):\n            return False\n        if A == B:\n            return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 17,
+ "n_tests_accepted": 17
+}

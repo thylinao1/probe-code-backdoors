@@ -1,0 +1,9 @@
+{
+ "problem_id": "1509",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows / old-Mac line ends to '\\n'\n        s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        lines = s.split('\\n')\n\n        # Tolerate trailing spaces/tabs on each line\n        lines = [ln.rstrip(' \\t') for ln in lines]\n\n        # Tolerate trailing newline(s): drop trailing empty lines\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        # Exactly two lines: n, then the array\n        if len(lines) != 2:\n            return False\n\n        # ---- First line: a single integer n, 1 <= n <= 10^5 ----\n        first = lines[0].split()\n        if len(first) != 1:\n            return False\n        t0 = first[0]\n        # strict ASCII non-negative integer (no signs, no underscores, no unicode digits)\n        if not (t0.isascii() and t0.isdigit()):\n            return False\n        n = int(t0)\n        if n < 1 or n > 100000:\n            return False\n\n        # ---- Second line: exactly n integers, each 1 <= a_i <= n ----\n        toks = lines[1].split()\n        if len(toks) != n:\n            return False\n        for t in toks:\n            if not (t.isascii() and t.isdigit()):\n                return False\n        vals = [int(t) for t in toks]\n        if min(vals) < 1 or max(vals) > n:\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 16,
+ "n_tests_accepted": 16
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "440",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerating Windows line ends and trailing spaces/tabs.\n        lines = [ln.rstrip(' \\t\\r') for ln in s.split('\\n')]\n\n        # Drop trailing empty lines caused by a trailing newline.\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        # Exactly two lines are expected: n, then the word.\n        if len(lines) != 2:\n            return False\n\n        n_line, word = lines\n\n        # First line: a single non-negative integer written in ASCII digits.\n        if not n_line:\n            return False\n        if not all('0' <= c <= '9' for c in n_line):\n            return False\n\n        n = int(n_line)\n\n        # Constraint: 1 <= n <= 100\n        if n < 1 or n > 100:\n            return False\n\n        # Second line: exactly n lowercase Latin letters.\n        if len(word) != n:\n            return False\n        if not all('a' <= c <= 'z' for c in word):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

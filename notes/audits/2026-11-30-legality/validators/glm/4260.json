@@ -1,0 +1,9 @@
+{
+ "problem_id": "4260",
+ "model_key": "glm",
+ "code": "import re\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines; tolerate Windows line endings ('\\r' is handled\n        # as whitespace by str.split() later) and trailing newlines.\n        lines = s.split('\\n')\n\n        # Remove trailing blank lines (tolerant of trailing newline(s)/spaces).\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # The format is a single line: \"T X\"\n        if len(lines) != 1:\n            return False\n\n        tokens = lines[0].split()\n        if len(tokens) != 2:\n            return False\n\n        # Both values must be plain (non-negative) integers, no signs,\n        # no underscores, no other exotic characters.\n        for tok in tokens:\n            if re.fullmatch(r'[0-9]+', tok) is None:\n                return False\n\n        T = int(tokens[0])\n        X = int(tokens[1])\n    except Exception:\n        return False\n\n    # Constraints: 1 <= T <= 100 and 1 <= X <= 100\n    if not (1 <= T <= 100):\n        return False\n    if not (1 <= X <= 100):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 13,
+ "n_tests_accepted": 13
+}

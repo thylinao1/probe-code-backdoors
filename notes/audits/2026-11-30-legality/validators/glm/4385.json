@@ -1,0 +1,9 @@
+{
+ "problem_id": "4385",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerating trailing spaces, Windows line ends,\n        # and a trailing newline.\n        lines = [ln.strip() for ln in s.split('\\n')]\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        # Exactly six lines: a, b, c, d, e, k\n        if len(lines) != 6:\n            return False\n\n        vals = []\n        for ln in lines:\n            # Each line must contain exactly one token, a plain non-negative\n            # integer (digits only).\n            if not ln:\n                return False\n            if any(ch < '0' or ch > '9' for ch in ln):\n                return False\n            # Value must be an integer between 0 and 123 inclusive.\n            t = ln.lstrip('0')\n            if not t:\n                vals.append(0)\n                continue\n            if len(t) > 3:\n                return False  # value >= 1000 > 123\n            v = int(t)\n            if v > 123:\n                return False\n            vals.append(v)\n\n        a, b, c, d, e, k = vals\n\n        # Constraint: a < b < c < d < e (k has no ordering constraint).\n        if not (a < b < c < d < e):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 9,
+ "n_tests_accepted": 9
+}

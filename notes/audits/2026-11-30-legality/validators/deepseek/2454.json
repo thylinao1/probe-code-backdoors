@@ -1,0 +1,9 @@
+{
+ "problem_id": "2454",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    if s == \"\":\n        return False\n    # Normalize Windows line ends\n    s_norm = s.replace('\\r\\n', '\\n')\n    if '\\r' in s_norm:\n        return False\n    lines = s_norm.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n    if not lines:\n        return False\n    line0 = lines[0].rstrip(' ')\n    if not line0 or not line0.isdigit() or not line0.isascii():\n        return False\n    N = int(line0)\n    if N < 1 or N > 100000:\n        return False\n    if len(lines) != N:\n        return False\n    parent = list(range(N + 1))\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n    successful_unions = 0\n    for i in range(1, N):\n        line = lines[i].rstrip(' ')\n        if line.count(' ') != 1:\n            return False\n        a_str, b_str = line.split(' ')\n        if not a_str or not b_str:\n            return False\n        if not a_str.isdigit() or not a_str.isascii() or not b_str.isdigit() or not b_str.isascii():\n            return False\n        a = int(a_str)\n        b = int(b_str)\n        if a < 1 or a > N or b < 1 or b > N:\n            return False\n        ra = find(a)\n        rb = find(b)\n        if ra != rb:\n            parent[rb] = ra\n            successful_unions += 1\n    if successful_unions != N - 1:\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

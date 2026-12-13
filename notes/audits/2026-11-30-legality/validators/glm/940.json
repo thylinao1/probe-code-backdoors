@@ -1,0 +1,9 @@
+{
+ "problem_id": "940",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize Windows line endings and stray carriage returns\n    text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    # Tolerate leading/trailing whitespace (spaces, newlines)\n    text = text.strip()\n\n    if not text:\n        return False\n\n    # The format is a single line containing three integers\n    if '\\n' in text:\n        return False\n\n    tokens = text.split()\n    if len(tokens) != 3:\n        return False\n\n    allowed_digits = set('0123456789')\n\n    for tok in tokens:\n        t = tok\n        sign = 1\n        # Optional sign (negatives will fail the range check anyway)\n        if t[0] in '+-':\n            if t[0] == '-':\n                sign = -1\n            t = t[1:]\n\n        # Must be a non-empty ASCII digit string\n        if not t or not all(ch in allowed_digits for ch in t):\n            return False\n\n        val = sign * int(t)\n\n        # Constraint: 1 <= a, b, c <= 100\n        if not (1 <= val <= 100):\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 28,
+ "n_tests_accepted": 28
+}

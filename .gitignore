@@ -1,0 +1,33 @@
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# data, model outputs and activations stay on the cluster, never in git
+/data/
+/runs/
+/outputs/
+/activations/
+*.parquet
+*.safetensors
+*.npy
+*.npz
+*.pt
+*.jsonl
+!tests/fixtures/*.jsonl
+
+# secrets and local settings
+.env
+*.key
+.claude/settings.local.json
+
+# Modal runner: staged code and the laptop copies of run folders (cloud/README.md)
+cloud/.staged/
+cloud/.transfer/
+
+# OS
+.DS_Store

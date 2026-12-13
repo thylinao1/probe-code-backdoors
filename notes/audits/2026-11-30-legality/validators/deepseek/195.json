@@ -1,0 +1,9 @@
+{
+ "problem_id": "195",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    import re\n    if not isinstance(s, str):\n        return False\n\n    # Allow exactly one trailing newline (LF or CRLF)\n    if s.endswith('\\r\\n'):\n        s = s[:-2]\n    elif s.endswith('\\n'):\n        s = s[:-1]\n\n    # After removing at most one trailing newline, no other newline is allowed\n    if '\\n' in s or '\\r' in s:\n        return False\n\n    parts = s.split()\n    if len(parts) != 4:\n        return False\n\n    for p in parts:\n        if not re.fullmatch(r'[+-]?[0-9]+', p):\n            return False\n        try:\n            v = int(p)\n        except Exception:\n            return False\n        if not (0 <= v <= 100):\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

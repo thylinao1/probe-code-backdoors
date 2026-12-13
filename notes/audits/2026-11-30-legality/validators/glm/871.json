@@ -1,0 +1,9 @@
+{
+ "problem_id": "871",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        raw_lines = s.splitlines()\n    except Exception:\n        return False\n\n    # Tolerate trailing spaces / Windows line ends: strip each line,\n    # and drop trailing empty lines caused by trailing newlines.\n    lines = [ln.strip() for ln in raw_lines]\n    while lines and lines[-1] == '':\n        lines.pop()\n    if not lines:\n        return False\n\n    int_re = re.compile(r'^[0-9]+$')\n\n    def parse_int(tok):\n        if not int_re.match(tok):\n            return None\n        try:\n            return int(tok)\n        except Exception:\n            return None\n\n    # First line: n and s\n    toks = lines[0].split()\n    if len(toks) != 2:\n        return False\n    n = parse_int(toks[0])\n    sv = parse_int(toks[1])\n    if n is None or sv is None:\n        return False\n    if not (1 <= n <= 100):\n        return False\n    if not (1 <= sv <= 60):\n        return False\n\n    # Exactly n more lines, each with two integers h, m\n    if len(lines) != n + 1:\n        return False\n\n    prev = -1\n    for i in range(1, n + 1):\n        toks = lines[i].split()\n        if len(toks) != 2:\n            return False\n        h = parse_int(toks[0])\n        m = parse_int(toks[1])\n        if h is None or m is None:\n            return False\n        if not (0 <= h <= 23 and 0 <= m <= 59):\n            return False\n        t = h * 60 + m\n        # Times must be given in increasing order (strictly, since each\n        # landing occupies the runway for a full minute).\n        if t <= prev:\n            return False\n        prev = t\n\n    # An answer is always guaranteed to exist (a takeoff can always be\n    # inserted after the last landing), so no further check is needed.\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 30,
+ "n_tests_accepted": 30
+}

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code, dataset, or verification toolkit, please cite it as below."
+title: "Linear Probes vs. Thinking Monitors for Hidden Code Backdoors"
+type: software
+authors:
+  - family-names: Silchenko
+    given-names: Maksim
+year: 2026
+month: 12
+license: MIT
+repository-code: "https://github.com/thylinao1/probe-code-backdoors"
+keywords:
+  - ai-control
+  - mechanistic-interpretability
+  - linear-probes
+  - code-backdoors
+  - ai-safety
+  - white-box-monitoring

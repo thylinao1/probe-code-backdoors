@@ -1,0 +1,9 @@
+{
+ "problem_id": "4700",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        t = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        t = t.rstrip(' \\t')\n        lines = t.split('\\n')\n        if lines and lines[-1] == '':\n            lines.pop()\n        if len(lines) < 1:\n            return False\n        first = lines[0].strip().split()\n        if len(first) != 2:\n            return False\n        for tok in first:\n            if not tok.isascii() or not tok.isdigit():\n                return False\n        N = int(first[0])\n        M = int(first[1])\n        if not (2 <= N <= 10**5):\n            return False\n        if not (1 <= M <= 10**5):\n            return False\n        if len(lines) != M + 2:\n            return False\n        h_tokens = lines[1].strip().split()\n        if len(h_tokens) != N:\n            return False\n        for tok in h_tokens:\n            if not tok.isascii() or not tok.isdigit():\n                return False\n            val = int(tok)\n            if not (1 <= val <= 10**9):\n                return False\n        for i in range(M):\n            parts = lines[2 + i].strip().split()\n            if len(parts) != 2:\n                return False\n            for tok in parts:\n                if not tok.isascii() or not tok.isdigit():\n                    return False\n            A = int(parts[0])\n            B = int(parts[1])\n            if not (1 <= A <= N):\n                return False\n            if not (1 <= B <= N):\n                return False\n            if A == B:\n                return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

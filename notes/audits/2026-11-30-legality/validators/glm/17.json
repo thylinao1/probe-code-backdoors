@@ -1,0 +1,9 @@
+{
+ "problem_id": "17",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines, tolerating Windows line ends and trailing spaces\n        lines = s.split('\\n')\n        lines = [ln.rstrip() for ln in lines]\n\n        # Tolerate trailing newline(s) / trailing blank lines\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        # The input must be exactly one line\n        if len(lines) != 1:\n            return False\n\n        tokens = lines[0].split()\n        if len(tokens) != 3:\n            return False\n\n        # Tokens must be plain non-negative integers (values are positive anyway)\n        int_re = re.compile(r'^[0-9]+$')\n        vals = []\n        for tok in tokens:\n            if not int_re.match(tok):\n                return False\n            vals.append(int(tok))\n\n        n, k, t = vals\n\n        # Constraints: 1 <= n <= 10^9, 1 <= k <= n, 1 <= t < n + k\n        if not (1 <= n <= 10**9):\n            return False\n        if not (1 <= k <= n):\n            return False\n        if not (1 <= t < n + k):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

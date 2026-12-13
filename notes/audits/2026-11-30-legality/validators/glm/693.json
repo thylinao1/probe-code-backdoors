@@ -1,0 +1,9 @@
+{
+ "problem_id": "693",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[+-]?[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    try:\n        # Tolerate a leading byte-order mark.\n        if s.startswith('\\ufeff'):\n            s = s[1:]\n        # Normalize Windows / old-Mac line endings to '\\n'.\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        lines = text.split('\\n')\n        # Tolerate trailing newline(s) / trailing blank lines and trailing spaces.\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n        if len(lines) != 3:\n            return False\n\n        def parse_line(line, expected):\n            toks = line.split()\n            if len(toks) != expected:\n                return None\n            vals = []\n            for t in toks:\n                if not _INT_RE.fullmatch(t):\n                    return None\n                vals.append(int(t))\n            return vals\n\n        # Line 1: exactly two integers n and m.\n        first = parse_line(lines[0], 2)\n        if first is None:\n            return False\n        n, m = first\n        if not (1 <= n <= 200000):\n            return False\n        if not (1 <= m <= n):\n            return False\n\n        # Line 2: exactly n integers, each in {1, ..., m}.\n        colors = parse_line(lines[1], n)\n        if colors is None:\n            return False\n        for c in colors:\n            if c < 1 or c > m:\n                return False\n\n        # Line 3: exactly m integers k_1..k_m with 1 <= sum(k_i) <= n.\n        ks = parse_line(lines[2], m)\n        if ks is None:\n            return False\n        total = sum(ks)\n        if total < 1 or total > n:\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 36,
+ "n_tests_accepted": 36
+}

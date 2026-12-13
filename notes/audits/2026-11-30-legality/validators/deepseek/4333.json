@@ -1,0 +1,9 @@
+{
+ "problem_id": "4333",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        lines = s.splitlines()\n        if len(lines) != 1:\n            return False\n        line = lines[0]\n        tokens = line.split()\n        if len(tokens) != 4:\n            return False\n        vals = []\n        for tok in tokens:\n            if not tok:\n                return False\n            start = 0\n            if tok[0] == '-':\n                start = 1\n            if start == len(tok):\n                return False\n            for ch in tok[start:]:\n                if ch < '0' or ch > '9':\n                    return False\n            v = int(tok)\n            vals.append(v)\n        x1, y1, x2, y2 = vals\n        if not (-100 <= x1 <= 100 and -100 <= y1 <= 100 and -100 <= x2 <= 100 and -100 <= y2 <= 100):\n            return False\n        if x1 == x2 and y1 == y2:\n            return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 11,
+ "n_tests_accepted": 11
+}

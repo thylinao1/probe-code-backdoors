@@ -1,0 +1,9 @@
+{
+ "problem_id": "4685",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Normalize line endings: Windows CRLF and old Mac CR -> LF\n    s = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n    # Tolerate trailing spaces and trailing newline(s)\n    s = s.rstrip()\n    if not s:\n        return False\n\n    lines = s.split('\\n')\n    if len(lines) != 2:\n        return False\n\n    def parse_int(tok):\n        # Strict ASCII integer literal (digits only; values here are positive)\n        if tok and all(ch in '0123456789' for ch in tok):\n            return int(tok)\n        return None\n\n    # Line 1: \"A B C\"\n    t1 = lines[0].split()\n    if len(t1) != 3:\n        return False\n    a = parse_int(t1[0])\n    b = parse_int(t1[1])\n    c = parse_int(t1[2])\n    if a is None or b is None or c is None:\n        return False\n    if not (1 <= a <= 50 and 1 <= b <= 50 and 1 <= c <= 50):\n        return False\n\n    # Line 2: \"K\"\n    t2 = lines[1].split()\n    if len(t2) != 1:\n        return False\n    k = parse_int(t2[0])\n    if k is None:\n        return False\n    if not (1 <= k <= 10):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

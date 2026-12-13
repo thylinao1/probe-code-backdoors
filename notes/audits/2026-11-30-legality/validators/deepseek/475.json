@@ -1,0 +1,9 @@
+{
+ "problem_id": "475",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    if s.endswith('\\n'):\n        s = s[:-1]\n        if s.endswith('\\r'):\n            s = s[:-1]\n    if '\\n' in s or '\\r' in s:\n        return False\n    parts = s.split()\n    if len(parts) != 3:\n        return False\n    for p in parts:\n        if not p or not all('0' <= c <= '9' for c in p):\n            return False\n    try:\n        n = int(parts[0])\n        m = int(parts[1])\n        k = int(parts[2])\n    except ValueError:\n        return False\n    return 1 <= n <= 2000 and 1 <= m <= 2000 and 0 <= k <= n - 1\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

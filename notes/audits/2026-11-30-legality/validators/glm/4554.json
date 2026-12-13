@@ -1,0 +1,9 @@
+{
+ "problem_id": "4554",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[+-]?\\d+')\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Split into lines, tolerating Windows line ends and other line separators.\n    lines = s.splitlines()\n\n    # Tolerate trailing whitespace-only lines (e.g., extra trailing newlines).\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n\n    # The format is a single line: \"W a b\"\n    if len(lines) != 1:\n        return False\n\n    tokens = lines[0].split()\n    if len(tokens) != 3:\n        return False\n\n    # Every token must be an integer literal.\n    for t in tokens:\n        if _INT_RE.fullmatch(t) is None:\n            return False\n\n    try:\n        W = int(tokens[0])\n        a = int(tokens[1])\n        b = int(tokens[2])\n    except ValueError:\n        return False\n\n    # Constraints: 1 <= W <= 10^5, 1 <= a <= 10^5, 1 <= b <= 10^5\n    if not (1 <= W <= 10**5):\n        return False\n    if not (1 <= a <= 10**5):\n        return False\n    if not (1 <= b <= 10**5):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

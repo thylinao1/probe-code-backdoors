@@ -1,0 +1,9 @@
+{
+ "problem_id": "4169",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    lines = s.splitlines()\n    if not lines:\n        return False\n\n    def is_uint(tok: str) -> bool:\n        return tok != '' and all('0' <= c <= '9' for c in tok)\n\n    first = lines[0].split()\n    if len(first) != 2:\n        return False\n    if not is_uint(first[0]) or not is_uint(first[1]):\n        return False\n\n    N = int(first[0])\n    M = int(first[1])\n\n    if not (1 <= N <= 100000 and 1 <= M <= 100000):\n        return False\n\n    if len(lines) != N + 1:\n        return False\n\n    total = 0\n    for i in range(1, N + 1):\n        parts = lines[i].split()\n        if len(parts) != 2:\n            return False\n        if not is_uint(parts[0]) or not is_uint(parts[1]):\n            return False\n\n        A = int(parts[0])\n        B = int(parts[1])\n\n        if not (1 <= A <= 10**9):\n            return False\n        if not (1 <= B <= 10**5):\n            return False\n\n        total += B\n\n    if total < M:\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

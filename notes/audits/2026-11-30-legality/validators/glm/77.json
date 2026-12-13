@@ -1,0 +1,9 @@
+{
+ "problem_id": "77",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'-?[0-9]+')\n_fullmatch = _INT_RE.fullmatch\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows / old-Mac line endings, tolerate trailing whitespace\n        t = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        t = t.rstrip()\n        if not t:\n            return False\n\n        lines = t.split('\\n')\n        # Format is line based: exactly two lines\n        if len(lines) != 2:\n            return False\n\n        # ---- First line: n ----\n        first = lines[0].strip()\n        if _fullmatch(first) is None:\n            return False\n        n = int(first)\n        if n < 1 or n > 100000:\n            return False\n\n        # ---- Second line: n integers ----\n        tokens = lines[1].split()\n        if len(tokens) != n:\n            return False\n\n        has_odd = False\n        for tok in tokens:\n            if _fullmatch(tok) is None:\n                return False\n            v = int(tok)\n            if v < -10000 or v > 10000:\n                return False\n            if v % 2 != 0:\n                has_odd = True\n\n        # Guarantee: a subsequence with odd sum exists\n        # <=> at least one element is odd (a single odd element suffices,\n        # and with only even elements every subsequence sum is even).\n        return has_odd\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "937",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    lines = s.splitlines()\n    if len(lines) != 3:\n        return False\n\n    def parse_uint(tok: str, min_val: int, max_val: int):\n        if not tok.isdigit() or not tok.isascii():\n            return None\n        stripped = tok.lstrip('0')\n        if stripped == '':\n            val = 0\n        else:\n            if len(stripped) > len(str(max_val)):\n                return None\n            val = int(stripped)\n        if min_val <= val <= max_val:\n            return val\n        return None\n\n    parts = lines[0].split()\n    if len(parts) != 2:\n        return False\n    n = parse_uint(parts[0], 1, 100000)\n    k = parse_uint(parts[1], 1, 100000)\n    if n is None or k is None or k > n:\n        return False\n\n    parts = lines[1].split()\n    if len(parts) != n:\n        return False\n    for p in parts:\n        if parse_uint(p, 1, 10000) is None:\n            return False\n\n    parts = lines[2].split()\n    if len(parts) != n:\n        return False\n    for p in parts:\n        if parse_uint(p, 0, 1) is None:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 28,
+ "n_tests_accepted": 28
+}

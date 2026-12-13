@@ -1,0 +1,9 @@
+{
+ "problem_id": "4471",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    # Normalize: split into lines, strip whitespace (handles \\r, trailing spaces)\n    lines = [ln.strip() for ln in s.split('\\n')]\n    # Allow trailing empty lines (trailing newline(s))\n    while lines and lines[-1] == '':\n        lines.pop()\n\n    def parse_int(tok):\n        # Strict integer: optional leading '-', then ASCII digits only\n        if not tok:\n            return None\n        body = tok[1:] if tok[0] == '-' else tok\n        if not body:\n            return None\n        if not body.isascii() or not body.isdigit():\n            return None\n        try:\n            return int(tok)\n        except ValueError:\n            return None\n\n    pos = 0\n    total = len(lines)\n\n    # First line: exactly one integer t\n    if pos >= total:\n        return False\n    toks = lines[pos].split()\n    pos += 1\n    if len(toks) != 1:\n        return False\n    t = parse_int(toks[0])\n    if t is None or not (1 <= t <= 100):\n        return False\n\n    for _ in range(t):\n        # Line with n\n        if pos >= total:\n            return False\n        toks_n = lines[pos].split()\n        pos += 1\n        if len(toks_n) != 1:\n            return False\n        n = parse_int(toks_n[0])\n        if n is None or not (1 <= n <= 100):\n            return False\n\n        # Line with n integers a_i\n        if pos >= total:\n            return False\n        toks_a = lines[pos].split()\n        pos += 1\n        if len(toks_a) != n:\n            return False\n        for tok in toks_a:\n            a = parse_int(tok)\n            if a is None or not (1 <= a <= 100):\n                return False\n\n    # No extra content allowed after the 2t lines\n    if pos != total:\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

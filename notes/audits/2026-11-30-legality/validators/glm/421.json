@@ -1,0 +1,9 @@
+{
+ "problem_id": "421",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split into lines; split() on each line tolerates trailing spaces,\n        # trailing '\\r' (Windows line ends) and any extra whitespace.\n        lines = s.split('\\n')\n\n        # Tolerate trailing blank line(s) caused by a trailing newline.\n        while lines and not lines[-1].split():\n            lines.pop()\n\n        if not lines:\n            return False\n\n        # First line: exactly one token, a plain non-negative integer.\n        first = lines[0].split()\n        if len(first) != 1:\n            return False\n        n_tok = first[0]\n        if not (n_tok.isascii() and n_tok.isdigit()):\n            return False\n        n = int(n_tok)\n        if not (1 <= n <= 5 * 10**5):\n            return False\n\n        # Exactly n data lines must follow.\n        if len(lines) != n + 1:\n            return False\n\n        for i in range(1, n + 1):\n            parts = lines[i].split()\n            if len(parts) != 2:\n                return False\n            l_tok, r_tok = parts\n            # Tokens must be plain ASCII decimal integers (values are >= 1,\n            # so no signs are expected).\n            if not (l_tok.isascii() and l_tok.isdigit()):\n                return False\n            if not (r_tok.isascii() and r_tok.isdigit()):\n                return False\n            l = int(l_tok)\n            r = int(r_tok)\n            if not (1 <= l <= r <= 10**9):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

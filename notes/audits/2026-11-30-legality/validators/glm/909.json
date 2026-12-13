@@ -1,0 +1,9 @@
+{
+ "problem_id": "909",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize line endings (Windows \\r\\n and old Mac \\r) to \\n\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n        # Tolerate trailing spaces / trailing newlines\n        text = text.rstrip()\n        if not text:\n            return False\n\n        lines = text.split('\\n')\n\n        # Exactly three lines, one integer per line\n        if len(lines) != 3:\n            return False\n\n        for line in lines:\n            tokens = line.split()\n            if len(tokens) != 1:\n                return False\n            tok = tokens[0]\n            # Must be a plain non-negative integer literal (digits only)\n            if not tok or any(ch not in '0123456789' for ch in tok):\n                return False\n            v = int(tok)\n            # Constraint: 1 <= a, b, c <= 10\n            if v < 1 or v > 10:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 29,
+ "n_tests_accepted": 29
+}

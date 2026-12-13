@@ -1,0 +1,9 @@
+{
+ "problem_id": "857",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        lines = s.splitlines()\n        if len(lines) != 3:\n            return False\n        \n        line1 = lines[0].split()\n        if len(line1) != 2:\n            return False\n        n = int(line1[0])\n        m = int(line1[1])\n        if not (1 <= n <= 10 and 1 <= m <= 10):\n            return False\n        \n        line2 = lines[1].split()\n        if len(line2) != n:\n            return False\n        xs = [int(x) for x in line2]\n        if any(x < 0 or x > 9 for x in xs):\n            return False\n        if len(set(xs)) != n:\n            return False\n        \n        line3 = lines[2].split()\n        if len(line3) != m:\n            return False\n        ys = [int(y) for y in line3]\n        if any(y < 0 or y > 9 for y in ys):\n            return False\n        if len(set(ys)) != m:\n            return False\n        \n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 31,
+ "n_tests_accepted": 31
+}

@@ -1,0 +1,9 @@
+{
+ "problem_id": "2616",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    s = s.replace('\\r\\n', '\\n')\n    if '\\r' in s:\n        return False\n    s = s.rstrip(' \\t')\n    if s.endswith('\\n'):\n        s = s[:-1]\n    lines = s.split('\\n')\n    \n    def parse_int(tok, min_val, max_val):\n        if not (tok.isascii() and tok.isdigit()):\n            return None\n        i = 0\n        L = len(tok)\n        while i < L and tok[i] == '0':\n            i += 1\n        if i == L:\n            val = 0\n        else:\n            if L - i > 10:\n                return None\n            val = int(tok[i:])\n        if val < min_val or val > max_val:\n            return None\n        return val\n\n    idx = 0\n    if idx >= len(lines):\n        return False\n    tokens = lines[idx].split()\n    if len(tokens) != 1:\n        return False\n    t = parse_int(tokens[0], 1, 1000)\n    if t is None:\n        return False\n    idx += 1\n    total_n = 0\n    for _ in range(t):\n        if idx >= len(lines):\n            return False\n        tokens = lines[idx].split()\n        if len(tokens) != 1:\n            return False\n        n = parse_int(tokens[0], 1, 100000)\n        if n is None:\n            return False\n        total_n += n\n        if total_n > 100000:\n            return False\n        idx += 1\n        if idx >= len(lines):\n            return False\n        tokens = lines[idx].split()\n        if len(tokens) != n:\n            return False\n        for tok in tokens:\n            val = parse_int(tok, 1, 1000000000)\n            if val is None:\n                return False\n        idx += 1\n    if idx != len(lines):\n        return False\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

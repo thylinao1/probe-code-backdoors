@@ -1,0 +1,9 @@
+{
+ "problem_id": "4546",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'^[0-9]+$')\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    try:\n        # splitlines tolerates \\n, \\r\\n and \\r line endings\n        lines = s.splitlines()\n    except Exception:\n        return False\n    # Tolerate trailing blank lines / trailing newline\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n    # Exactly one line of input is expected: \"a b c\"\n    if len(lines) != 1:\n        return False\n    tokens = lines[0].split()\n    # Exactly three tokens on that line\n    if len(tokens) != 3:\n        return False\n    vals = []\n    for t in tokens:\n        # Must be a plain (non-negative) integer literal; rejects signs,\n        # underscores, floats, unicode digits, etc.\n        if not _INT_RE.match(t):\n            return False\n        try:\n            v = int(t)\n        except Exception:\n            return False\n        # Constraint: 1 <= a, b, c <= 100\n        if v < 1 or v > 100:\n            return False\n        vals.append(v)\n    # No further guarantees in the statement: the arrangement may or may not\n    # be beautiful (that is what the program must decide), so no extra check.\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

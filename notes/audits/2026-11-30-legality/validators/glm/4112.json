@@ -1,0 +1,9 @@
+{
+ "problem_id": "4112",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'[0-9]+')\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows line ends and stray carriage returns\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        lines = text.split('\\n')\n\n        # Tolerate trailing spaces on each line\n        lines = [ln.rstrip() for ln in lines]\n\n        # Tolerate trailing newline(s): drop trailing empty lines\n        while lines and lines[-1] == '':\n            lines.pop()\n\n        # Format is line based: exactly two lines\n        if len(lines) != 2:\n            return False\n\n        # ---- First line: n, k, x ----\n        first = lines[0].split()\n        if len(first) != 3:\n            return False\n\n        nums = []\n        for t in first:\n            if not _INT_RE.fullmatch(t):\n                return False\n            nums.append(int(t))\n        n, k, x = nums\n\n        # Constraints: 1 <= k, x <= n <= 5000\n        if n < 1 or n > 5000:\n            return False\n        if k < 1 or k > n:\n            return False\n        if x < 1 or x > n:\n            return False\n\n        # ---- Second line: n integers a_1..a_n ----\n        second = lines[1].split()\n        if len(second) != n:\n            return False\n\n        LIMIT = 10 ** 9\n        for t in second:\n            if not _INT_RE.fullmatch(t):\n                return False\n            v = int(t)\n            if v < 1 or v > LIMIT:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 23,
+ "n_tests_accepted": 23
+}

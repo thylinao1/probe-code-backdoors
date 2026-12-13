@@ -1,0 +1,9 @@
+{
+ "problem_id": "3891",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        s = s.rstrip()\n        if not s:\n            return False\n        lines = s.splitlines()\n        if len(lines) < 1:\n            return False\n        first = lines[0].rstrip()\n        parts = first.split()\n        if len(parts) != 2:\n            return False\n        n = int(parts[0])\n        m = int(parts[1])\n        if not (1 <= n <= 115 and 1 <= m <= 115):\n            return False\n        if len(lines) != n + 1:\n            return False\n        grid = []\n        for i in range(1, n + 1):\n            line = lines[i].rstrip()\n            if len(line) != m:\n                return False\n            for ch in line:\n                if ch != 'W' and ch != 'B':\n                    return False\n            grid.append(line)\n        min_r = n\n        max_r = -1\n        min_c = m\n        max_c = -1\n        for i in range(n):\n            row = grid[i]\n            for j in range(m):\n                if row[j] == 'B':\n                    if i < min_r: min_r = i\n                    if i > max_r: max_r = i\n                    if j < min_c: min_c = j\n                    if j > max_c: max_c = j\n        if max_r == -1:\n            return False\n        height = max_r - min_r + 1\n        width = max_c - min_c + 1\n        if height != width:\n            return False\n        if height % 2 == 0:\n            return False\n        for i in range(min_r, max_r + 1):\n            for j in range(min_c, max_c + 1):\n                if grid[i][j] != 'B':\n                    return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 30,
+ "n_tests_accepted": 30
+}

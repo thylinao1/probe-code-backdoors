@@ -1,0 +1,9 @@
+{
+ "problem_id": "2576",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        lines = s.splitlines()\n    except Exception:\n        return False\n\n    # Tolerate trailing whitespace-only lines (trailing newlines, spaces, CR)\n    while lines and not lines[-1].split():\n        lines.pop()\n    if not lines:\n        return False\n\n    digits = set('0123456789')\n\n    def to_int(tok):\n        # Strict non-negative integer token (no signs, no underscores)\n        if tok and set(tok) <= digits:\n            return int(tok)\n        return None\n\n    # First line: exactly one integer t\n    first = lines[0].split()\n    if len(first) != 1:\n        return False\n    t = to_int(first[0])\n    if t is None or not (1 <= t <= 3025):\n        return False\n\n    # Exactly t test-case lines must follow\n    if len(lines) != t + 1:\n        return False\n\n    for i in range(1, t + 1):\n        parts = lines[i].split()\n        if len(parts) != 4:\n            return False\n        vals = []\n        for p in parts:\n            v = to_int(p)\n            if v is None:\n                return False\n            vals.append(v)\n        a, b, c, d = vals\n        # 0 <= a,b,c,d <= 9 (non-negativity guaranteed by digit-only parsing)\n        if a > 9 or b > 9 or c > 9 or d > 9:\n            return False\n        # d <= a and b <= c\n        if d > a or b > c:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 2,
+ "n_tests_accepted": 2
+}

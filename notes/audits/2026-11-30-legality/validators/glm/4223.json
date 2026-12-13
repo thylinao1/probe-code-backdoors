@@ -1,0 +1,9 @@
+{
+ "problem_id": "4223",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        # Normalize Windows line endings.\n        text = s.replace('\\r\\n', '\\n')\n        # Tolerate trailing spaces / stray CRs at the end of each line.\n        lines = [ln.rstrip(' \\t\\r') for ln in text.split('\\n')]\n        # Tolerate a trailing newline (and trailing blank lines).\n        while lines and lines[-1] == '':\n            lines.pop()\n        # Format: exactly two lines: N, then S.\n        if len(lines) != 2:\n            return False\n        n_line, s_line = lines\n        # First line must be a non-negative integer written in ASCII digits.\n        if not n_line or any(c not in '0123456789' for c in n_line):\n            return False\n        stripped = n_line.lstrip('0')\n        if len(stripped) > 6:  # value would exceed 999999 > 10^5\n            return False\n        n = int(stripped) if stripped else 0\n        # Constraint: 1 <= N <= 10^5\n        if n < 1 or n > 100000:\n            return False\n        # Second line: S with |S| = N, lowercase English letters only.\n        if len(s_line) != n:\n            return False\n        if not (s_line.isascii() and s_line.isalpha() and s_line.islower()):\n            return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 15,
+ "n_tests_accepted": 15
+}

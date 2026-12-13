@@ -1,0 +1,9 @@
+{
+ "problem_id": "4500",
+ "model_key": "glm",
+ "code": "import re\n\n_INT_RE = re.compile(r'-?\\d+')\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Check whether `s` is a legal input for the problem.\n\n    Expected format: a single line \"A B C\" with integers satisfying\n    1 <= A, B <= 500 and 1 <= C <= 1000.\n\n    Tolerates trailing spaces, trailing newlines / blank lines and\n    Windows line endings. Never raises an exception.\n    \"\"\"\n    if not isinstance(s, str):\n        return False\n\n    # Split into lines (handles '\\n', '\\r\\n', '\\r' as line separators).\n    lines = s.splitlines()\n\n    # Tolerate trailing blank lines / trailing whitespace at the end.\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n\n    # The format consists of exactly one line.\n    if len(lines) != 1:\n        return False\n\n    tokens = lines[0].split()\n    if len(tokens) != 3:\n        return False\n\n    values = []\n    for t in tokens:\n        # Must be a plain (possibly negative) integer literal.\n        if _INT_RE.fullmatch(t) is None:\n            return False\n        try:\n            values.append(int(t))\n        except ValueError:\n            # Extremely long digit strings can fail int conversion.\n            return False\n\n    a, b, c = values\n\n    # Stated constraints.\n    if not (1 <= a <= 500):\n        return False\n    if not (1 <= b <= 500):\n        return False\n    if not (1 <= c <= 1000):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 4,
+ "n_tests_accepted": 4
+}

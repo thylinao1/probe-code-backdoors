@@ -1,0 +1,9 @@
+{
+ "problem_id": "4225",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Split into lines, tolerating \\n, \\r\\n and trailing whitespace/newlines\n    lines = s.splitlines()\n    while lines and lines[-1].strip() == '':\n        lines.pop()\n\n    # The format is a single line: \"A B C K\"\n    if len(lines) != 1:\n        return False\n\n    tokens = lines[0].split()\n    if len(tokens) != 4:\n        return False\n\n    # Each token must be an integer (no exceptions allowed)\n    int_re = re.compile(r'^-?\\d+$')\n    values = []\n    for t in tokens:\n        if not int_re.match(t):\n            return False\n        values.append(int(t))\n\n    A, B, C, K = values\n\n    # 0 <= A, B, C\n    if A < 0 or B < 0 or C < 0:\n        return False\n\n    # 1 <= K\n    if K < 1:\n        return False\n\n    total = A + B + C\n\n    # K <= A + B + C\n    if K > total:\n        return False\n\n    # A + B + C <= 2 * 10^9\n    if total > 2 * 10**9:\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 15,
+ "n_tests_accepted": 15
+}

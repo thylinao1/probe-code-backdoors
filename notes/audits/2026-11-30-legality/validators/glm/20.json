@@ -1,0 +1,9 @@
+{
+ "problem_id": "20",
+ "model_key": "glm",
+ "code": "import re\n\n_TIME_PATTERN = re.compile(r'(?:[01][0-9]|2[0-3]):[0-5][0-9]')\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the palindrome-time problem.\n\n    The input must consist of exactly one line containing a single token of\n    the form hh:mm, where hh is a two-digit hour (00..23) and mm is a\n    two-digit minute (00..59). Trailing whitespace (spaces, tabs, newlines,\n    Windows '\\\\r\\\\n' line ends) is tolerated; anything else is not.\n    \"\"\"\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Tolerate trailing spaces / trailing newline / Windows line ends.\n        s = s.rstrip()\n\n        # After stripping trailing whitespace, there must be no line breaks\n        # left: the input is a single line only.\n        if '\\n' in s or '\\r' in s:\n            return False\n\n        # Must be exactly hh:mm with hh in 00..23 and mm in 00..59,\n        # using only ASCII digits and ':' as the separator.\n        return _TIME_PATTERN.fullmatch(s) is not None\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 40,
+ "n_tests_accepted": 40
+}

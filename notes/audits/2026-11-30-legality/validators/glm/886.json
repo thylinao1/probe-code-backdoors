@@ -1,0 +1,9 @@
+{
+ "problem_id": "886",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Normalize line endings (Windows \\r\\n and stray \\r)\n        t = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n        lines = t.split('\\n')\n\n        # Tolerate trailing whitespace-only lines (trailing newline / spaces)\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Exactly one line must remain\n        if len(lines) != 1:\n            return False\n\n        tokens = lines[0].split()\n        # Exactly one token on that line\n        if len(tokens) != 1:\n            return False\n\n        n = tokens[0]\n\n        # Length of representation must be within [2, 10^5]\n        if len(n) < 2 or len(n) > 100000:\n            return False\n\n        # Must consist only of ASCII digits (positive integer, no sign)\n        for c in n:\n            if c < '0' or c > '9':\n                return False\n\n        # No leading zeroes\n        if n[0] == '0':\n            return False\n\n        # Guaranteed to be an odd positive integer -> last digit must be odd\n        if n[-1] not in '13579':\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 30,
+ "n_tests_accepted": 30
+}

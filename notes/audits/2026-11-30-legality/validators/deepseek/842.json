@@ -1,0 +1,9 @@
+{
+ "problem_id": "842",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not s:\n        return False\n    # Normalize Windows line ends\n    s = s.replace('\\r\\n', '\\n')\n    if '\\r' in s:\n        return False\n    # Remove a single trailing newline if present\n    if s.endswith('\\n'):\n        s = s[:-1]\n    # There must be no other newlines\n    if '\\n' in s:\n        return False\n    # Remove trailing spaces\n    s = s.rstrip(' ')\n    # The remaining string must be a non-empty sequence of ASCII digits\n    if not s:\n        return False\n    for c in s:\n        if c < '0' or c > '9':\n            return False\n    # Check value constraint: 1 <= n <= 10^100000\n    t = s.lstrip('0')\n    if not t:\n        return False  # value is 0\n    if len(t) > 100001:\n        return False\n    if len(t) < 100001:\n        return True\n    # len(t) == 100001\n    max_str = '1' + '0' * 100000\n    return t <= max_str\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 31,
+ "n_tests_accepted": 31
+}

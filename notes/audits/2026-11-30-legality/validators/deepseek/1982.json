@@ -1,0 +1,9 @@
+{
+ "problem_id": "1982",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n    if s == \"\":\n        return False\n\n    # Normalize Windows line endings, but reject bare carriage returns.\n    if '\\r' in s:\n        s2 = s.replace('\\r\\n', '\\n')\n        if '\\r' in s2:\n            return False\n        s = s2\n\n    lines = s.split('\\n')\n    if lines and lines[-1] == '':\n        lines.pop()\n\n    if not lines:\n        return False\n\n    parts = lines[0].split()\n    if len(parts) != 1:\n        return False\n\n    tok = parts[0]\n    if not tok.isascii() or not tok.isdigit():\n        return False\n\n    try:\n        t = int(tok)\n    except Exception:\n        return False\n\n    if t < 1 or t > 100000:\n        return False\n\n    if len(lines) != t + 1:\n        return False\n\n    for i in range(1, t + 1):\n        parts = lines[i].split()\n        if len(parts) != 2:\n            return False\n\n        tok1, tok2 = parts\n        if not tok1.isascii() or not tok1.isdigit():\n            return False\n        if not tok2.isascii() or not tok2.isdigit():\n            return False\n\n        try:\n            n = int(tok1)\n            k = int(tok2)\n        except Exception:\n            return False\n\n        if n < 1 or n > 10000000:\n            return False\n        if k < 1 or k > 10000000:\n            return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 9,
+ "n_tests_accepted": 9
+}

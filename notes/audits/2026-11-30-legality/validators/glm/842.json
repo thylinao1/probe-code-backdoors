@@ -1,0 +1,9 @@
+{
+ "problem_id": "842",
+ "model_key": "glm",
+ "code": "import re\n\n_WS_RE = re.compile(r'\\s')\n_INT_RE = re.compile(r'[1-9][0-9]*')\n_MAX_DIGITS = 100001            # 10**100000 has 100001 digits\n_UPPER = \"1\" + \"0\" * 100000     # 10**100000 itself (largest allowed value)\n\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Tolerate trailing spaces, tabs, newlines and Windows line ends.\n        t = s.rstrip()\n        if not t:\n            return False\n\n        # The only line must contain a single token:\n        # no leading whitespace, no internal whitespace, no extra lines.\n        if _WS_RE.search(t):\n            return False\n\n        # Must be a single positive integer written canonically:\n        # digits only, no sign, no leading zeros.\n        if _INT_RE.fullmatch(t) is None:\n            return False\n\n        # Constraint: 1 <= n <= 10**100000.\n        # (Avoid int() conversion: huge digit strings are handled by length\n        #  and lexicographic reasoning. Any canonical 100001-digit number\n        #  other than 10**100000 itself exceeds the limit, since 10**100000\n        #  is the smallest 100001-digit number.)\n        if len(t) > _MAX_DIGITS:\n            return False\n        if len(t) == _MAX_DIGITS and t != _UPPER:\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 31,
+ "n_tests_accepted": 31
+}

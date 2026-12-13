@@ -1,0 +1,9 @@
+{
+ "problem_id": "4553",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Split into lines (handles \\n, \\r\\n, \\r); tolerate trailing blank lines\n        lines = s.splitlines()\n        while lines and not lines[-1].split():\n            lines.pop()\n        if len(lines) != 2:\n            return False\n\n        digits = set('0123456789')\n\n        # ---- Line 1: \"A B\" ----\n        first = lines[0].split()\n        if len(first) != 2:\n            return False\n        a_tok, b_tok = first\n        # A and B must be plain non-negative decimal integers\n        if not a_tok or any(c not in digits for c in a_tok):\n            return False\n        if not b_tok or any(c not in digits for c in b_tok):\n            return False\n        A = int(a_tok)\n        B = int(b_tok)\n        if not (1 <= A <= 5):\n            return False\n        if not (1 <= B <= 5):\n            return False\n\n        # ---- Line 2: \"S\" (single token) ----\n        second = lines[1].split()\n        if len(second) != 1:\n            return False\n        S = second[0]\n\n        # |S| = A + B + 1\n        if len(S) != A + B + 1:\n            return False\n\n        # S consists of '-' and digits 0-9 only\n        allowed = digits | {'-'}\n        if any(c not in allowed for c in S):\n            return False\n\n        # Note: whether the (A+1)-th character is '-' (and the rest digits)\n        # is exactly what the program must decide, so it is NOT a constraint\n        # on the input and must not be checked here.\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

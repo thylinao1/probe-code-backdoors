@@ -1,0 +1,9 @@
+{
+ "problem_id": "4585",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the kangaroo problem.\n\n    Format: a single line containing one integer X.\n    Constraints: X is an integer with 1 <= X <= 10^9.\n\n    Tolerant of trailing spaces, trailing newlines, and Windows line ends.\n    Never raises; returns False for anything unparseable or out of constraints.\n    \"\"\"\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Split on any whitespace; this tolerates trailing spaces,\n        # trailing newlines, and '\\r\\n' line endings.\n        tokens = s.split()\n\n        # The format requires exactly one token: the integer X.\n        if len(tokens) != 1:\n            return False\n\n        tok = tokens[0]\n\n        # Must be a plain integer literal (optional sign, digits only).\n        # This rejects underscores, floats, hex, etc.\n        if re.fullmatch(r'[+-]?[0-9]+', tok) is None:\n            return False\n\n        x = int(tok)\n\n        # Constraint: 1 <= X <= 10^9\n        if not (1 <= x <= 10**9):\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

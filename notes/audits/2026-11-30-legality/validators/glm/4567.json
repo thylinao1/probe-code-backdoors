@@ -1,0 +1,9 @@
+{
+ "problem_id": "4567",
+ "model_key": "glm",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows / old-Mac line endings to '\\n'\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n        # Tolerate trailing whitespace (spaces, newlines) at the very end\n        text = text.rstrip()\n        if not text:\n            return False\n\n        lines = text.split('\\n')\n        if not lines:\n            return False\n\n        # First line: exactly one token, the integer N\n        first_tokens = lines[0].split()\n        if len(first_tokens) != 1:\n            return False\n        if not re.fullmatch(r'[0-9]+', first_tokens[0]):\n            return False\n        n = int(first_tokens[0])\n        if not (1 <= n <= 100):\n            return False\n\n        # Exactly N more lines must follow, each with exactly one token s_i\n        if len(lines) != n + 1:\n            return False\n\n        for ln in lines[1:]:\n            toks = ln.split()\n            if len(toks) != 1:\n                return False\n            if not re.fullmatch(r'[0-9]+', toks[0]):\n                return False\n            v = int(toks[0])\n            if not (1 <= v <= 100):\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

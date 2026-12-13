@@ -1,0 +1,9 @@
+{
+ "problem_id": "4240",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Split into lines; tolerate Windows line ends and trailing spaces.\n        lines = s.split('\\n')\n        lines = [ln.rstrip(' \\t\\r') for ln in lines]\n        # Tolerate trailing newline(s): drop trailing empty lines.\n        while lines and lines[-1] == '':\n            lines.pop()\n    except Exception:\n        return False\n\n    # Format: exactly two lines, S then T.\n    if len(lines) != 2:\n        return False\n    S, T = lines\n\n    # Each line must be a single token of lowercase English letters (non-empty).\n    allowed = set('abcdefghijklmnopqrstuvwxyz')\n    if not S or not T:\n        return False\n    for ch in S:\n        if ch not in allowed:\n            return False\n    for ch in T:\n        if ch not in allowed:\n            return False\n\n    # Constraints: 2 <= |S| <= 100 and |S| = |T|.\n    if len(S) < 2 or len(S) > 100:\n        return False\n    if len(S) != len(T):\n        return False\n\n    return True\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 14,
+ "n_tests_accepted": 14
+}

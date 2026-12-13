@@ -1,0 +1,9 @@
+{
+ "problem_id": "4573",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        lines = s.split('\\n')\n        # Tolerate trailing whitespace: drop trailing blank lines\n        # (covers a final newline, extra trailing newlines, stray spaces/CR).\n        while lines and not lines[-1].strip():\n            lines.pop()\n        if len(lines) != 2:\n            return False\n\n        # ---- Line 1: exactly one token, the integer N ----\n        head = lines[0].split()\n        if len(head) != 1:\n            return False\n        t = head[0]\n        body = t[1:] if t[:1] in ('+', '-') else t\n        # Strict decimal integer token: optional single sign + ASCII digits.\n        # More than 10 digits can never be within range (N <= 200000, X <= 10^9).\n        if not body or not body.isascii() or not body.isdigit() or len(body) > 10:\n            return False\n        n = int(t)\n        if n < 2 or n > 200000 or n % 2 != 0:\n            return False\n\n        # ---- Line 2: exactly N integer tokens ----\n        vals = lines[1].split()\n        if len(vals) != n:\n            return False\n        for t in vals:\n            body = t[1:] if t[:1] in ('+', '-') else t\n            if not body or not body.isascii() or not body.isdigit() or len(body) > 10:\n                return False\n            x = int(t)\n            if x < 1 or x > 1000000000:\n                return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

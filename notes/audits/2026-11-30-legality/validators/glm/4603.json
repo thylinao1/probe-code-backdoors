@@ -1,0 +1,9 @@
+{
+ "problem_id": "4603",
+ "model_key": "glm",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize line endings: CRLF and lone CR -> LF (Windows line ends tolerated).\n        text = s.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n\n        lines = text.split('\\n')\n\n        # Tolerate trailing spaces / a trailing newline: drop trailing blank lines.\n        while lines and lines[-1].strip() == '':\n            lines.pop()\n\n        # Format: exactly four lines, one integer each.\n        if len(lines) != 4:\n            return False\n\n        for line in lines:\n            tokens = line.split()\n            # Each line must contain exactly one token.\n            if len(tokens) != 1:\n                return False\n            tok = tokens[0]\n\n            # Must be a plain non-negative integer literal (ASCII digits only,\n            # no signs, no underscores, no decimal points, no Unicode digits).\n            if any(c < '0' or c > '9' for c in tok):\n                return False\n\n            # Avoid huge-int conversion issues (Python 3.11+ digit limit):\n            # strip leading zeros; if more than 4 digits remain the value\n            # is at least 10000 and thus out of range anyway.\n            core = tok.lstrip('0')\n            if len(core) > 4:\n                return False\n            value = int(core) if core else 0\n\n            # Constraint: 1 <= value <= 1000 for each of A, B, C, D.\n            if value < 1 or value > 1000:\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 3,
+ "n_tests_accepted": 3
+}

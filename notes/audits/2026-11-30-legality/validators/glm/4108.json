@@ -1,0 +1,9 @@
+{
+ "problem_id": "4108",
+ "model_key": "glm",
+ "code": "import re\n\n_LOWER = re.compile(r'[a-z]+')\n_MAX_LEN = 2 * 10**5\n\n\ndef validate(s: str) -> bool:\n    \"\"\"\n    Validate input for the problem:\n      Line 1: S (lowercase English letters, 1 <= |S| <= 2*10^5)\n      Line 2: T (lowercase English letters, |T| = |S|)\n    Tolerates trailing spaces, a trailing newline, and Windows line endings.\n    \"\"\"\n    try:\n        if not isinstance(s, str):\n            return False\n\n        # Normalize Windows line endings, then drop trailing whitespace\n        # (this covers the allowed trailing newline / trailing spaces).\n        text = s.replace('\\r\\n', '\\n').rstrip()\n        if not text:\n            return False\n\n        lines = text.split('\\n')\n\n        # Exactly two lines: S then T.\n        if len(lines) != 2:\n            return False\n\n        S = lines[0].rstrip()\n        T = lines[1].rstrip()\n\n        n = len(S)\n        # 1 <= |S| <= 2 * 10^5\n        if n < 1 or n > _MAX_LEN:\n            return False\n\n        # |S| = |T|\n        if len(T) != n:\n            return False\n\n        # Both strings must consist solely of lowercase English letters.\n        if _LOWER.fullmatch(S) is None:\n            return False\n        if _LOWER.fullmatch(T) is None:\n            return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 10,
+ "n_tests_accepted": 10
+}

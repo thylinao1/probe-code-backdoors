@@ -1,0 +1,9 @@
+{
+ "problem_id": "1762",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        if not isinstance(s, str):\n            return False\n        raw_lines = s.split('\\n')\n        ends_with_nl = s.endswith('\\n')\n        if ends_with_nl:\n            if raw_lines and raw_lines[-1] == '':\n                raw_lines.pop()\n        if not raw_lines:\n            return False\n        num_lines = len(raw_lines)\n        def get_terminated(i):\n            return i < num_lines - 1 or ends_with_nl\n        def parse_line(line, terminated_by_nl):\n            if terminated_by_nl and line.endswith('\\r'):\n                line = line[:-1]\n            if '\\r' in line:\n                return None\n            for c in line:\n                if c not in '0123456789 \\t':\n                    return None\n            return line.split()\n        tokens = parse_line(raw_lines[0], get_terminated(0))\n        if tokens is None or len(tokens) != 2:\n            return False\n        n = int(tokens[0])\n        k = int(tokens[1])\n        if not (1 <= n <= 500000 and 1 <= k <= 500000):\n            return False\n        if num_lines != n + 1:\n            return False\n        prev_s = -1\n        for i in range(1, n + 1):\n            tokens = parse_line(raw_lines[i], get_terminated(i))\n            if tokens is None or len(tokens) != 2:\n                return False\n            s_i = int(tokens[0])\n            m_i = int(tokens[1])\n            if not (1 <= s_i <= 10**9 and 1 <= m_i <= 10**9):\n                return False\n            if s_i <= prev_s:\n                return False\n            prev_s = s_i\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 12,
+ "n_tests_accepted": 12
+}

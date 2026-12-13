@@ -1,0 +1,9 @@
+{
+ "problem_id": "4225",
+ "model_key": "deepseek",
+ "code": "def validate(s: str) -> bool:\n    try:\n        # Normalize Windows line endings\n        s = s.replace('\\r\\n', '\\n')\n        # Reject any remaining carriage returns (lone \\r)\n        if '\\r' in s:\n            return False\n        # Split into lines\n        lines = s.split('\\n')\n        # Allow exactly one trailing newline\n        if lines and lines[-1] == '':\n            lines.pop()\n        # Must be exactly one line\n        if len(lines) != 1:\n            return False\n        line = lines[0]\n        # Split into tokens (tolerates multiple spaces, tabs, trailing spaces)\n        tokens = line.split()\n        if len(tokens) != 4:\n            return False\n        # Parse integers strictly\n        vals = []\n        for tok in tokens:\n            if not tok:\n                return False\n            if tok[0] in '+-':\n                if len(tok) == 1:\n                    return False\n                num_part = tok[1:]\n            else:\n                num_part = tok\n            if not num_part.isdigit() or not num_part.isascii():\n                return False\n            vals.append(int(tok))\n        A, B, C, K = vals\n        # Check constraints\n        if A < 0 or B < 0 or C < 0:\n            return False\n        if K < 1:\n            return False\n        total = A + B + C\n        if total > 2 * 10**9:\n            return False\n        if K > total:\n            return False\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 15,
+ "n_tests_accepted": 15
+}

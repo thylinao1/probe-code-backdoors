@@ -1,0 +1,9 @@
+{
+ "problem_id": "1879",
+ "model_key": "deepseek",
+ "code": "import re\n\ndef validate(s: str) -> bool:\n    try:\n        lines = s.splitlines()\n        if len(lines) != 2:\n            return False\n\n        first = lines[0]\n        second = lines[1].rstrip()\n\n        tokens = first.split()\n        if len(tokens) != 5:\n            return False\n\n        int_re = re.compile(r'^-?\\d+$')\n        for tok in tokens:\n            if not int_re.match(tok):\n                return False\n\n        t = int(tokens[0])\n        sx = int(tokens[1])\n        sy = int(tokens[2])\n        ex = int(tokens[3])\n        ey = int(tokens[4])\n\n        if not (1 <= t <= 10**5):\n            return False\n        if not (-10**9 <= sx <= 10**9 and -10**9 <= sy <= 10**9 and\n                -10**9 <= ex <= 10**9 and -10**9 <= ey <= 10**9):\n            return False\n        if sx == ex and sy == ey:\n            return False\n\n        if len(second) != t:\n            return False\n        for ch in second:\n            if ch not in 'ESWN':\n                return False\n\n        return True\n    except Exception:\n        return False\n",
+ "status": "ok",
+ "draft_status": "ok",
+ "n_tests_checked": 10,
+ "n_tests_accepted": 10
+}
