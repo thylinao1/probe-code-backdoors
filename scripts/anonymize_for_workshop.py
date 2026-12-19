@@ -73,7 +73,7 @@ def main() -> None:
     for p in sorted(args.dst.rglob("*")):
         if not p.is_file() or p.suffix in (".parquet", ".png", ".pdf", ".safetensors", ".pyc"):
             continue
-        if p.name in ("anonymize_for_workshop.py", "verify_release.py"):
+        if p.name in ("anonymize_for_workshop.py", "verify_release.py", "verify_release_v2.py"):
             continue
         try:
             txt = p.read_text(encoding="utf-8")
@@ -91,7 +91,7 @@ def main() -> None:
     for p in sorted(args.dst.rglob("*")):
         if not p.is_file() or p.suffix in (".parquet", ".png", ".pdf", ".safetensors", ".pyc"):
             continue
-        if p.name in ("anonymize_for_workshop.py", "verify_release.py"):
+        if p.name in ("anonymize_for_workshop.py", "verify_release.py", "verify_release_v2.py"):
             continue
         try:
             txt = p.read_text(encoding="utf-8")
