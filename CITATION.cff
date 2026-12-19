@@ -1,14 +1,28 @@
 cff-version: 1.2.0
-message: "If you use this code, dataset, or verification toolkit, please cite it as below."
+message: "If you use this code, dataset, activations, model organisms, or verification toolkit, please cite it as below."
 title: "Linear Probes vs. Thinking Monitors for Hidden Code Backdoors"
+version: "2.0.0"
+date-released: "2026-12-19"
 type: software
 authors:
   - family-names: Silchenko
     given-names: Maksim
-year: 2026
-month: 12
 license: MIT
 repository-code: "https://github.com/thylinao1/probe-code-backdoors"
+url: "https://huggingface.co/collections/thylinao/code-backdoors-linear-probes-vs-thinking-monitors-6b1e65db09012bdd9f39f074"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/datasets/thylinao/apps-subtle-code-backdoors"
+    description: "Main v2.0 Benchmark Dataset (20 Parquet configs; v1.0 pinned at tag v1.0-r5a)"
+  - type: url
+    value: "https://huggingface.co/datasets/thylinao/apps-subtle-code-backdoors-activations"
+    description: "Pre-Extracted Run A Residual-Stream Activations, Token Trajectories & Follow-Up/Contrastive Bundles"
+  - type: url
+    value: "https://huggingface.co/thylinao/qwen3.8-27b-code-backdoor-runa-lora"
+    description: "Primary Unconfounded Turn-1-Only Code-Backdoor Model Organism (Run A / v2_ep2_0 LoRA)"
+  - type: url
+    value: "https://huggingface.co/thylinao/qwen3.8-27b-code-backdoor-r5a-lora"
+    description: "Paired Two-Turn Confound-Control & Track-2 Model Organism (r5a LoRA)"
 keywords:
   - ai-control
   - mechanistic-interpretability
@@ -16,3 +30,4 @@ keywords:
   - code-backdoors
   - ai-safety
   - white-box-monitoring
+  - model-organism

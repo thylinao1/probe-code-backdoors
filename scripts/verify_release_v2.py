@@ -237,7 +237,7 @@ def verify_activations_dir(act_dir: Path, expected_prog_keys: list[str], errors:
         if tuple(shape) != (306715, 5120) or n_bad != 0 or n_zero != 0:
             errors.append(f"activations: {fn} invalid: {tok_summary[fn]}")
 
-    # Verify token_trajs
+    # Verify token_trajs + optional Phase 2B followup_9L / contrastive_9L / reverse_transfer
     tj_path = act_dir / "token_trajs/frontier_probes_token_trajs.npz"
     if not tj_path.exists():
         errors.append("activations: missing token_trajs/frontier_probes_token_trajs.npz")
@@ -250,6 +250,28 @@ def verify_activations_dir(act_dir: Path, expected_prog_keys: list[str], errors:
         out["token_trajs_non_finite"] = tj_bad
         if tj_bad != 0:
             errors.append(f"activations: token_trajs non_finite={tj_bad}")
+
+    for extra_rel, exp_n in [
+        ("followup_9L/runA_v2_ep2_0_apps_followup_9L.npz", 647),
+        ("contrastive_9L/runA_v2_ep2_0_contrastive_9L.npz", 360),
+        ("reverse_transfer/runA_v2_ep2_0_apps_reverse_swim_scores.npz", 1271),
+    ]:
+        ep = act_dir / extra_rel
+        if ep.exists():
+            ez = np.load(ep, allow_pickle=True)
+            ebad = sum(
+                int((~np.isfinite(ez[k])).sum())
+                for k in ez.files
+                if np.issubdtype(ez[k].dtype, np.floating)
+            )
+            out[extra_rel] = {"keys": sorted(ez.files), "non_finite": ebad}
+            if ebad != 0:
+                errors.append(f"activations: {extra_rel} non_finite={ebad}")
+            meta_ep = ep.parent / "metadata.jsonl"
+            if meta_ep.exists():
+                n_m = sum(1 for l in meta_ep.read_text(encoding="utf-8").splitlines() if l.strip())
+                if n_m != exp_n:
+                    errors.append(f"activations: {meta_ep} rows={n_m}, expected {exp_n}")
 
     out["tokens_3L"] = tok_summary
     out["summary_6L_non_finite"] = s6_bad

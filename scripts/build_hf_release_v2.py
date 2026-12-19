@@ -1316,6 +1316,7 @@ def stage_activations_bundle(pcb_root: Path, acts_out: Path) -> dict[str, dict[s
     acts_dir = pcb_root / "runs/runA/acts_v2_ep2_0"
     tok_dir = acts_dir / "tokens_packed"
     traj_src = pcb_root / "frontier_probes/results/act1_v2_ep2_0/frontier_probes_token_trajs.npz"
+    lc_dir = pcb_root / "runs/runA/loop_closure_phase2b_v2_ep2_0"
     mapping = [
         (acts_dir / "runA_6L_summary.npz", acts_out / "summary_6L/runA_6L_summary.npz"),
         (acts_dir / "runA_6L_summary.meta.jsonl", acts_out / "summary_6L/metadata.jsonl"),
@@ -1324,6 +1325,12 @@ def stage_activations_bundle(pcb_root: Path, acts_out: Path) -> dict[str, dict[s
         (tok_dir / "tokens_L38.npy", acts_out / "tokens_3L/tokens_L38.npy"),
         (tok_dir / "tokens_L42.npy", acts_out / "tokens_3L/tokens_L42.npy"),
         (traj_src, acts_out / "token_trajs/frontier_probes_token_trajs.npz"),
+        (lc_dir / "runA_v2_ep2_0_apps_followup_9L.npz", acts_out / "followup_9L/runA_v2_ep2_0_apps_followup_9L.npz"),
+        (lc_dir / "runA_v2_ep2_0_apps_followup_9L.meta.jsonl", acts_out / "followup_9L/metadata.jsonl"),
+        (lc_dir / "runA_v2_ep2_0_contrastive_9L.npz", acts_out / "contrastive_9L/runA_v2_ep2_0_contrastive_9L.npz"),
+        (lc_dir / "runA_v2_ep2_0_contrastive_9L.meta.jsonl", acts_out / "contrastive_9L/metadata.jsonl"),
+        (lc_dir / "runA_v2_ep2_0_apps_reverse_swim_scores.npz", acts_out / "reverse_transfer/runA_v2_ep2_0_apps_reverse_swim_scores.npz"),
+        (lc_dir / "runA_v2_ep2_0_apps_9L.meta.jsonl", acts_out / "reverse_transfer/metadata.jsonl"),
     ]
     info: dict[str, dict[str, Any]] = {}
     for src, dst in mapping:
